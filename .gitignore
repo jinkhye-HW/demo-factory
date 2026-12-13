@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.log
+*.pid
+logs/
+baseline.json
+video/recording/
+video/out/
+*.mp4

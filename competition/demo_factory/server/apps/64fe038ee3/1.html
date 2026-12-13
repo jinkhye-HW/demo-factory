@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refinance Pre-Check · Public Bank</title>
+<style>
+@font-face{font-family:"IBM Plex Sans";src:url(/d/fonts/ibm-plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/d/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+:root{
+  --blue:#0B3B72;
+  --blue-ink:#0A2F5C;
+  --red:#D8232A;
+  --breach:#C0392B;
+  --warn:#B26A00;
+  --pass:#1E7A46;
+  --surface:#FFFFFF;
+  --rail:#F5F5F2;
+  --hair:#E3E3DE;
+  --ink:#16181C;
+  --sec:#5C626B;
+  --faint:#8A9099;
+  --breach-bg:#FBEDEB;
+  --warn-bg:#FBF3E3;
+  --pass-bg:#EAF4EE;
+  --blue-bg:#EAF0F7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  background:var(--rail);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer}
+svg.i{width:16px;height:16px;display:inline-block;vertical-align:middle;flex:none}
+
+/* ---------- top bar ---------- */
+.topbar{
+  height:56px;background:var(--blue);color:#fff;
+  display:flex;align-items:center;padding:0 20px;gap:18px;
+  position:relative;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:15px;letter-spacing:.2px}
+.brand .mark{
+  width:26px;height:26px;border-radius:6px;background:#fff;color:var(--blue);
+  display:grid;place-items:center;font-weight:700;font-size:14px;
+}
+.brand .sub{font-weight:400;opacity:.72;font-size:13px;letter-spacing:.3px;padding-left:2px}
+.topbar .spacer{flex:1}
+.appid{display:flex;align-items:center;gap:9px;font-size:13px;color:rgba(255,255,255,.72)}
+.appid b{color:#fff;font-weight:600;font-size:13.5px;letter-spacing:.4px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
+  background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);
+}
+.status-pill .dot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85}
+.status-pill.breach{background:#fff;color:var(--breach);border-color:#fff}
+.status-pill.breach .dot{background:var(--breach)}
+.status-pill.pass{background:#fff;color:var(--pass);border-color:#fff}
+.status-pill.pass .dot{background:var(--pass)}
+.status-pill.review{background:#fff;color:var(--warn);border-color:#fff}
+.status-pill.review .dot{background:var(--warn)}
+
+/* ---------- run strip ---------- */
+.runstrip{
+  height:44px;background:#fff;border-bottom:1px solid var(--hair);
+  display:flex;align-items:stretch;padding:0 20px;gap:0;position:relative;z-index:10;
+}
+.seg{
+  display:flex;align-items:center;gap:9px;padding:0 20px 0 18px;
+  font-size:13px;color:var(--sec);font-weight:500;position:relative;
+  background:none;border:0;border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.seg .num{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid var(--faint);
+  display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--faint);
+  font-family:"JetBrains Mono",monospace;flex:none;
+}
+.seg.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.seg.active .num{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg.done{color:var(--ink)}
+.seg.done .num{background:var(--pass);border-color:var(--pass);color:#fff}
+.seg:disabled{cursor:default}
+.seg .chev{color:var(--hair);margin-left:2px}
+.runstrip .spacer{flex:1}
+.runstrip .right{display:flex;align-items:center;gap:10px}
+.ghost-btn{
+  border:1px solid var(--hair);background:#fff;color:var(--ink);
+  border-radius:7px;padding:6px 12px;font-size:13px;font-weight:500;
+  display:inline-flex;align-items:center;gap:7px;transition:background .12s,border-color .12s;
+}
+.ghost-btn:hover{background:var(--rail);border-color:#cfcfc9}
+.ghost-btn:disabled{opacity:.5;cursor:default}
+
+/* ---------- body ---------- */
+.body{display:flex;height:calc(100vh - 100px);overflow:hidden}
+
+/* ---------- left docs rail ---------- */
+.docs{
+  width:288px;flex:none;background:var(--rail);border-right:1px solid var(--hair);
+  padding:18px 16px;overflow-y:auto;
+}
+.rail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rail-head h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--sec);font-weight:600;margin:0}
+.rail-head .count{font-size:12.5px;color:var(--faint);font-family:"JetBrains Mono",monospace}
+.doc-row{
+  background:#fff;border:1px solid var(--hair);border-radius:9px;padding:11px 12px;
+  margin-bottom:8px;display:flex;gap:11px;align-items:flex-start;cursor:pointer;
+  transition:border-color .13s,box-shadow .13s,background .13s;position:relative;
+}
+.doc-row:hover{border-color:#cfcfc9;box-shadow:0 1px 3px rgba(20,25,40,.05)}
+.doc-row.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.doc-row .dicon{
+  width:30px;height:34px;border-radius:5px;background:var(--blue-bg);color:var(--blue);
+  display:grid;place-items:center;flex:none;position:relative;
+}
+.doc-row .dicon svg{width:16px;height:16px}
+.doc-row .dmeta{flex:1;min-width:0}
+.doc-row .dname{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-row .dsub{font-size:13px;color:var(--faint);margin-top:3px;display:flex;gap:7px;align-items:center}
+.doc-row .dsub .pg{font-family:"JetBrains Mono",monospace}
+.doc-row .xstate{font-size:12.5px;margin-top:6px;display:inline-flex;align-items:center;gap:5px;font-weight:500}
+.doc-row .xstate.ready{color:var(--faint)}
+.doc-row .xstate.extracted{color:var(--pass)}
+.doc-row .xstate .spinner{width:11px;height:11px;border:1.5px solid var(--hair);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.doc-row .badge-new{
+  position:absolute;top:8px;right:8px;font-size:12px;font-weight:700;letter-spacing:.5px;
+  background:var(--blue);color:#fff;border-radius:4px;padding:2px 6px;
+}
+.upload-btn{
+  width:100%;border:1px dashed #c7c7c0;background:transparent;color:var(--sec);
+  border-radius:9px;padding:10px;font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;gap:7px;margin-top:4px;
+  transition:background .12s,border-color .12s,color .12s;
+}
+.upload-btn:hover{background:#fff;border-color:var(--blue);color:var(--blue)}
+.upload-btn:disabled{opacity:.6;cursor:default}
+.sample-tag{
+  position:fixed;bottom:10px;left:12px;font-size:12.5px;color:var(--faint);
+  background:rgba(255,255,255,.85);border:1px solid var(--hair);border-radius:5px;
+  padding:3px 8px;letter-spacing:.4px;z-index:30;font-weight:500;
+}
+
+/* ---------- centre rules ---------- */
+.center{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--surface);overflow:hidden}
+.center-head{
+  padding:16px 24px 12px;border-bottom:1px solid var(--hair);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+}
+.center-head .title{font-size:21px;font-weight:600;letter-spacing:-.2px;margin:0}
+.center-head .subtitle{font-size:13px;color:var(--sec);margin-top:3px}
+.center-head .subtitle b{color:var(--ink);font-weight:600}
+.rules-scroll{flex:1;overflow-y:auto;padding:16px 24px 28px}
+
+/* fact strip — one inline line of mono key-values */
+.factstrip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:0;
+  border-bottom:1px solid var(--hair);padding:0 0 12px;margin-bottom:14px;
+  font-size:13px;color:var(--sec);
+}
+.fact{display:inline-flex;align-items:baseline;gap:6px;padding:0 14px;border-right:1px solid var(--hair)}
+.fact:first-child{padding-left:0}
+.fact:last-child{border-right:0}
+.fact .k{font-size:12.5px;color:var(--faint);font-weight:500}
+.fact .v{font-size:13.5px;font-weight:600;color:var(--ink);font-family:"JetBrains Mono",monospace;letter-spacing:-.2px}
+.fact .v.sm{font-family:"IBM Plex Sans",sans-serif;font-size:13px}
+
+/* rule rows */
+.rules-label{font-size:12.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--sec);font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.rules-label .tag{font-size:10px;letter-spacing:.4px;text-transform:none;background:var(--rail);border:1px solid var(--hair);color:var(--sec);padding:2px 7px;border-radius:5px;font-weight:500}
+.rule{
+  border:1px solid var(--hair);border-radius:10px;background:#fff;margin-bottom:8px;
+  overflow:hidden;transition:box-shadow .18s,border-color .18s;
+}
+.rule.fail{border-color:#E7C4BE}
+.rule .rule-main{display:flex;align-items:center;gap:14px;padding:10px 16px;min-height:64px}
+.rule .rcode{
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--sec);
+  background:var(--rail);border-radius:6px;padding:5px 8px;flex:none;min-width:46px;text-align:center;
+}
+.rule .rbody{flex:1;min-width:0}
+.rule .rname{font-size:17px;font-weight:600;letter-spacing:-.2px;line-height:1.2}
+.rule .rthresh{font-size:13px;color:var(--sec);margin-top:2px}
+.rule .rthresh .mono{color:var(--ink);font-weight:500}
+.rule .rright{display:flex;align-items:center;gap:12px;flex:none}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:12.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;
+}
+.chip svg{width:13px;height:13px}
+.chip.pending{background:var(--rail);color:var(--sec);border:1px solid var(--hair)}
+.chip.pass{background:var(--pass);color:#fff}
+.chip.fail{background:var(--breach);color:#fff}
+.chip.warn{background:var(--warn);color:#fff}
+.chip.running{background:var(--blue-bg);color:var(--blue)}
+.chip.running .spinner{width:11px;height:11px;border:1.5px solid #b9cbe0;border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+.expand-hint{color:var(--faint);display:flex;align-items:center;transition:transform .2s}
+.rule.open .expand-hint{transform:rotate(90deg)}
+.rule .evidence{
+  display:none;padding:11px 16px 13px 72px;font-size:13.5px;color:var(--sec);
+  border-top:1px solid var(--hair);margin-top:0;
+}
+.rule.open .evidence{display:block}
+.evidence .ev-line{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px}
+.evidence .ev-line:last-child{margin-bottom:0}
+.evidence .ev-line svg{width:13px;height:13px;margin-top:2px;color:var(--breach);flex:none}
+.evidence .ev-line.ok svg{color:var(--pass)}
+.evidence .mono{color:var(--ink);font-weight:500}
+
+/* DSR hero moment */
+.rule.dsr.open{border-color:#E7C4BE;box-shadow:0 4px 18px rgba(192,57,43,.08)}
+.rule.dsr.open .rule-main{padding-bottom:2px;min-height:0}
+.dsr-hero{display:none;padding:0 16px 14px 72px}
+.rule.dsr.open .dsr-hero{display:block}
+.dsr-hero .bigrow{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.dsr-hero .ratio{font-family:"JetBrains Mono",monospace;font-size:40px;font-weight:700;color:var(--breach);letter-spacing:-1.5px;line-height:1}
+.dsr-hero .cap{font-size:13px;color:var(--sec)}
+.dsr-hero .cap b{color:var(--breach);font-weight:600}
+.dsr-bar{position:relative;height:12px;background:var(--rail);border-radius:6px;overflow:visible;margin-bottom:8px}
+.dsr-bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#E07A6E,#C0392B);width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.dsr-bar .cap-tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:70%}
+.dsr-bar .cap-tick::after{content:"70% cap";position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--sec);white-space:nowrap;font-weight:600;letter-spacing:.3px}
+.dsr-hero .sentence{font-size:13.5px;color:var(--sec);margin-top:12px;line-height:1.5;max-width:540px}
+.dsr-hero .sentence b{color:var(--ink);font-weight:600}
+.dsr-hero .sentence .mono{color:var(--breach);font-weight:600}
+.src-chips{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.src-chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;
+  color:var(--blue);background:var(--blue-bg);border-radius:6px;padding:3px 9px;cursor:pointer;
+  transition:background .12s;
+}
+.src-chip:hover{background:#dbe6f2}
+.src-chip svg{width:12px;height:12px}
+
+/* name overlay */
+.nameoverlay{display:flex;gap:24px;margin-top:8px;flex-wrap:wrap}
+.namecol .nl{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);font-weight:600;margin-bottom:5px}
+.namecol .chars{display:flex;gap:1px;font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600}
+.namecol .ch{padding:1px 2px;border-radius:3px}
+.namecol .ch.diff{background:var(--breach-bg);color:var(--breach);box-shadow:0 0 0 1.5px var(--breach) inset}
+
+/* AI provenance */
+.ai-note{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--faint);margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.ai-note svg{width:13px;height:13px;color:var(--faint)}
+.ai-note b{color:var(--sec);font-weight:600}
+.ai-issues{margin-top:12px}
+.ai-issues .ai-head{font-size:12.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--sec);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ai-issues .ai-head svg{width:14px;height:14px;color:var(--blue)}
+.ai-issues ul{margin:0;padding:0;list-style:none}
+.ai-issues li{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--hair);font-size:13.5px;color:var(--ink);line-height:1.45}
+.ai-issues li:last-child{border-bottom:0}
+.ai-issues li .mk{color:var(--breach);flex:none;margin-top:1px}
+.ai-issues li .mk svg{width:14px;height:14px}
+
+/* empty / error states */
+.state-box{text-align:center;padding:40px 20px;color:var(--sec)}
+.state-box .ic{width:44px;height:44px;border-radius:50%;background:var(--rail);display:grid;place-items:center;margin:0 auto 14px;color:var(--faint)}
+.state-box h3{font-size:16px;color:var(--ink);margin:0 0 6px;font-weight:600}
+.state-box p{font-size:13px;margin:0 0 16px;max-width:340px;margin-left:auto;margin-right:auto;line-height:1.5}
+.primary-btn{
+  background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 18px;
+  font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;
+  transition:background .12s;
+}
+.primary-btn:hover{background:var(--blue-ink)}
+.primary-btn:disabled{opacity:.5;cursor:default}
+.primary-btn svg{width:15px;height:15px}
+
+/* ---------- right actions ---------- */
+.actions{
+  width:344px;flex:none;background:var(--rail);border-left:1px solid var(--hair);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.act-section{padding:16px 18px;border-bottom:1px solid var(--hair)}
+.act-section h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--sec);font-weight:600;margin:0 0 12px}
+.action-card{
+  background:#fff;border:1px solid var(--hair);border-radius:9px;padding:12px 13px;margin-bottom:9px;
+  display:flex;gap:11px;align-items:flex-start;cursor:pointer;transition:border-color .13s,box-shadow .13s;
+}
+.action-card:hover{border-color:#cfcfc9;box-shadow:0 1px 3px rgba(20,25,40,.05)}
+.action-card.done{border-color:#cfe3d6;background:#fbfdfb}
+.action-card .aicon{width:30px;height:30px;border-radius:7px;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;flex:none}
+.action-card.done .aicon{background:var(--pass-bg);color:var(--pass)}
+.action-card .abody{flex:1;min-width:0}
+.action-card .atitle{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.action-card .adesc{font-size:12.5px;color:var(--sec);margin-top:3px;line-height:1.4}
+.action-card .astate{font-size:12.5px;font-weight:600;margin-top:6px;display:inline-flex;align-items:center;gap:5px}
+.action-card .astate.pending{color:var(--warn)}
+.action-card .astate.done{color:var(--pass)}
+.action-card .astate svg{width:12px;height:12px}
+
+.notes-box{background:#fff;border:1px solid var(--hair);border-radius:9px;padding:11px 12px}
+.notes-box textarea{
+  width:100%;border:0;resize:none;font-family:inherit;font-size:13.5px;color:var(--ink);
+  outline:none;min-height:60px;line-height:1.5;background:transparent;
+}
+.notes-box textarea::placeholder{color:var(--faint)}
+
+.send-wrap{margin-top:auto;padding:16px 18px;border-top:1px solid var(--hair);background:var(--rail)}
+.send-btn{
+  width:100%;background:var(--blue);color:#fff;border:0;border-radius:9px;padding:13px;
+  font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.send-btn:disabled{background:#C9CDD3;color:#fff;cursor:default}
+.send-reason{font-size:12.5px;color:var(--warn);margin-top:9px;display:flex;gap:7px;align-items:flex-start;line-height:1.45}
+.send-reason svg{width:13px;height:13px;flex:none;margin-top:1px;color:var(--warn)}
+.send-reason.ok{color:var(--pass)}
+.send-reason.ok svg{color:var(--pass)}
+
+/* doc viewer modal */
+.viewer{
+  position:fixed;inset:0;background:rgba(16,20,28,.5);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:32px;
+}
+.viewer.open{display:flex}
+.viewer-panel{
+  background:#fff;border-radius:12px;width:min(920px,100%);height:100%;max-height:100%;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.3);
+}
+.viewer-bar{
+  height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;
+  border-bottom:1px solid var(--hair);background:#fff;
+}
+.viewer-bar .vtitle{font-size:14px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-bar .pdf-link{font-size:13px;color:var(--blue);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;border:1px solid var(--hair)}
+.viewer-bar .pdf-link:hover{background:var(--rail)}
+.viewer-bar .close-btn{border:0;background:var(--rail);width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--sec)}
+.viewer-bar .close-btn:hover{background:#e8e8e3}
+.docview{flex:1;overflow:hidden;background:#5b6068}
+.docview iframe{width:794px;border:0;display:block;background:#fff}
+
+/* toast */
+.toast{
+  position:fixed;bottom:22px;right:22px;transform:translateY(20px);
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:9px;font-size:13px;
+  z-index:200;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  display:flex;align-items:center;gap:9px;box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast svg{width:15px;height:15px}
+
+.rec-list-wrap{padding:0}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+  <symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 2H8.6a2 2 0 0 0-2 2v12.4a2 2 0 0 0 2 2h9.8a2 2 0 0 0 2-2V6.5z"/><path d="M15.5 2v4.5H20"/><path d="M6 8H4.6a2 2 0 0 0-2 2v10.4a2 2 0 0 0 2 2h9.8a2 2 0 0 0 2-2V18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-circle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-loader-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h10M11 12h10M11 18h10"/><polyline points="3 6 4.5 7.5 7 5"/><polyline points="3 12 4.5 13.5 7 11"/><polyline points="3 18 4.5 19.5 7 17"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 15 14"/></symbol>
+  <symbol id="i-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8M16 12H8M13 16H8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
+<!-- top bar -->
+<div class="topbar">
+  <div class="brand">
+    <span class="mark">PB</span>
+    <span>Public Bank</span>
+    <span class="sub">Retail Lending Centre KL</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="appid">Application <b class="mono" id="topAppId">RF-2025-0347</b></div>
+  <div class="status-pill" id="topStatus"><span class="dot"></span><span id="topStatusText">Not checked</span></div>
+</div>
+
+<!-- run strip -->
+<div class="runstrip">
+  <button class="seg" data-scene="0" id="seg0"><span class="num">1</span>Documents</button>
+  <button class="seg" data-scene="1" id="seg1"><span class="num">2</span>Extract</button>
+  <button class="seg" data-scene="2" id="seg2"><span class="num">3</span>Rules</button>
+  <button class="seg" data-scene="3" id="seg3"><span class="num">4</span>Review</button>
+  <div class="spacer"></div>
+  <div class="right">
+    <button class="ghost-btn" id="backBtn" title="Previous application"><svg class="i"><use href="#i-arrow-left"/></svg>All applications</button>
+    <button class="ghost-btn" id="nextBtn" title="Next application">Next<svg class="i"><use href="#i-arrow-right"/></svg></button>
+  </div>
+</div>
+
+<!-- body -->
+<div class="body">
+  <!-- left docs -->
+  <aside class="docs">
+    <div class="rail-head">
+      <h2>Documents</h2>
+      <span class="count" id="docCount">4 files</span>
+    </div>
+    <div id="docList"></div>
+    <button class="upload-btn" id="uploadBtn"><svg class="i"><use href="#i-upload"/></svg>Upload document</button>
+    <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,image/*" style="display:none">
+  </aside>
+
+  <!-- centre -->
+  <main class="center">
+    <div class="center-head">
+      <div>
+        <h1 class="title" id="centerTitle">Application RF-2025-0347</h1>
+        <div class="subtitle" id="centerSub">Lim Wei Ming · Refinance · <b>RM 650,000</b> valuation</div>
+      </div>
+    </div>
+    <div class="rules-scroll">
+      <div class="factstrip" id="factStrip"></div>
+      <div class="rules-label">Policy checks <span class="tag" id="ruleTag">Not run</span></div>
+      <div id="ruleList"></div>
+      <div id="aiBlock"></div>
+    </div>
+  </main>
+
+  <!-- right actions -->
+  <aside class="actions">
+    <div class="act-section">
+      <h3>Follow-up actions</h3>
+      <div class="action-card" data-action="reval">
+        <div class="aicon"><svg class="i"><use href="#i-refresh-cw"/></svg></div>
+        <div class="abody">
+          <div class="atitle">Request updated valuation</div>
+          <div class="adesc">Report dated 10/04/2025 is 609 days old</div>
+          <div class="astate pending" data-state><svg class="i"><use href="#i-clock"/></svg>Pending</div>
+        </div>
+      </div>
+      <div class="action-card" data-action="sp">
+        <div class="aicon"><svg class="i"><use href="#i-pencil"/></svg></div>
+        <div class="abody">
+          <div class="atitle">Request corrected S&amp;P</div>
+          <div class="adesc">Name mismatch: Ming vs Min</div>
+          <div class="astate pending" data-state><svg class="i"><use href="#i-clock"/></svg>Pending</div>
+        </div>
+      </div>
+      <div class="action-card" data-action="dsr">
+        <div class="aicon"><svg class="i"><use href="#i-wallet"/></svg></div>
+        <div class="abody">
+          <div class="atitle">Ask for debt reduction</div>
+          <div class="adesc">DSR 74% vs 70% cap — RM 6,300 debt</div>
+          <div class="astate pending" data-state><svg class="i"><use href="#i-clock"/></svg>Pending</div>
+        </div>
+      </div>
+    </div>
+    <div class="act-section">
+      <h3>Processor notes</h3>
+      <div class="notes-box">
+        <textarea id="notes" placeholder="Add a note for credit…"></textarea>
+      </div>
+    </div>
+    <div class="send-wrap">
+      <button class="send-btn" id="sendBtn" disabled><svg class="i"><use href="#i-send"/></svg>Send to credit</button>
+      <div class="send-reason" id="sendReason"><svg class="i"><use href="#i-triangle-alert"/></svg><span>Resolve the four policy breaches before sending.</span></div>
+    </div>
+  </aside>
+</div>
+
+<div class="sample-tag">Sample data · not real customer records</div>
+
+<!-- doc viewer -->
+<div class="viewer" id="viewer">
+  <div class="viewer-panel">
+    <div class="viewer-bar">
+      <div class="vtitle" id="vTitle">Document</div>
+      <a class="pdf-link" id="vPdf" href="#" target="_blank"><svg class="i"><use href="#i-download"/></svg>PDF</a>
+      <button class="close-btn" id="vClose"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="docview" id="docview"><iframe id="vFrame" title="Document"></iframe></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg class="i"><use href="#i-check"/></svg><span id="toastText"></span></div>
+
+<script>
+/* ============ sample data ============ */
+const HERO = {
+  id:"RF-2025-0347",
+  name:"Lim Wei Ming",
+  icName:"Lim Wei Min",
+  icNo:"820514-10-5531",
+  gross:8500, epf:1020, valuation:650000,
+  valuationDate:"2025-04-10",
+  spName:"Lim Wei Ming",
+  spDate:"2025-03-15",
+  tenure:15, age:62, debt:6300, dsr:"74%",
+  address:"No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor",
+  employer:"Syarikat Maju Jaya Sdn Bhd",
+  account:"1234567890",
+  months:["January 2025","February 2025","March 2025"],
+  docs:[
+    {key:"salary_slips", name:"Salary Slips (3 months)", pages:3},
+    {key:"epf_statement", name:"EPF Statement", pages:2},
+    {key:"valuation_report", name:"Valuation Report", pages:6},
+    {key:"sale_purchase_agreement", name:"Sale & Purchase Agreement", pages:14}
+  ]
+};
+
+/* other plain records */
+const RECORDS = [
+  HERO,
+  {id:"RF-2025-0348", name:"Tan Mei Ling", icName:"Tan Mei Ling", icNo:"880922-14-6021",
+   gross:11200, epf:1344, valuation:880000, valuationDate:"2025-09-02", spName:"Tan Mei Ling",
+   spDate:"2025-08-20", tenure:25, age:37, debt:4900, dsr:"44%",
+   address:"18, Jalan Bukit Bintang 5, 55100 Kuala Lumpur", employer:"Aurora Tech Sdn Bhd",
+   account:"2233445566", months:["July 2025","August 2025","September 2025"],
+   docs:[{key:"salary_slips",name:"Salary Slips (3 months)",pages:3},{key:"epf_statement",name:"EPF Statement",pages:2},{key:"valuation_report",name:"Valuation Report",pages:5},{key:"sale_purchase_agreement",name:"Sale & Purchase Agreement",pages:12}]},
+  {id:"RF-2025-0349", name:"Muhammad Faiz bin Ahmad", icName:"Muhammad Faiz bin Ahmad", icNo:"900312-08-5517",
+   gross:9600, epf:1152, valuation:720000, valuationDate:"2025-10-01", spName:"Muhammad Faiz bin Ahmad",
+   spDate:"2025-09-10", tenure:30, age:35, debt:6200, dsr:"65%",
+   address:"77, Jalan Ampang Hilir, 55000 Kuala Lumpur", employer:"Seri Murni Holdings Bhd",
+   account:"3344556677", months:["August 2025","September 2025","October 2025"],
+   docs:[{key:"salary_slips",name:"Salary Slips (3 months)",pages:3},{key:"epf_statement",name:"EPF Statement",pages:2},{key:"valuation_report",name:"Valuation Report",pages:6},{key:"sale_purchase_agreement",name:"Sale & Purchase Agreement",pages:15}]},
+  {id:"RF-2025-0350", name:"Nurul Aisyah binti Hassan", icName:"Nurul Aisyah binti Hassan", icNo:"850607-06-7204",
+   gross:7300, epf:876, valuation:540000, valuationDate:"2025-08-15", spName:"Nurul Aisyah binti Hassan",
+   spDate:"2025-08-01", tenure:20, age:40, debt:3100, dsr:"42%",
+   address:"5, Jalan SS2/24, 47300 Petaling Jaya, Selangor", employer:"Kinta Medical Group Sdn Bhd",
+   account:"4455667788", months:["June 2025","July 2025","August 2025"],
+   docs:[{key:"salary_slips",name:"Salary Slips (3 months)",pages:3},{key:"epf_statement",name:"EPF Statement",pages:2},{key:"valuation_report",name:"Valuation Report",pages:5},{key:"sale_purchase_agreement",name:"Sale & Purchase Agreement",pages:11}]},
+  {id:"RF-2025-0351", name:"Kumar Raj a/l Selvam", icName:"Kumar Raj a/l Selvam", icNo:"790118-10-4519",
+   gross:12800, epf:1536, valuation:1100000, valuationDate:"2025-09-20", spName:"Kumar Raj a/l Selvam",
+   spDate:"2025-09-01", tenure:25, age:46, debt:7300, dsr:"57%",
+   address:"22, Jalan Damai 4, Taman Tun Dr Ismail, 60000 Kuala Lumpur", employer:"Northgate Logistics Sdn Bhd",
+   account:"5566778899", months:["July 2025","August 2025","September 2025"],
+   docs:[{key:"salary_slips",name:"Salary Slips (3 months)",pages:3},{key:"epf_statement",name:"EPF Statement",pages:2},{key:"valuation_report",name:"Valuation Report",pages:6},{key:"sale_purchase_agreement",name:"Sale & Purchase Agreement",pages:13}]}
+];
+
+/* ============ state ============ */
+let curIdx = 0;
+let scene = 0;
+const state = {}; // per record id: {extracted, facts, check, docs:[...], actions:{}, notes}
+function recState(id){
+  if(!state[id]) state[id] = {extracted:false, facts:null, check:null, docs:null, actions:{}, notes:"", uploaded:[]};
+  return state[id];
+}
+function curRec(){ return RECORDS[curIdx]; }
+function curDocs(){
+  const r = curRec(); const s = recState(r.id);
+  return (s.docs || r.docs).concat(s.uploaded.map(u=>({key:u.key,name:u.name,pages:u.pages||1,pdf:u.pdf,isUpload:true})));
+}
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const el = (tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const fmtRM = n => "RM " + Number(n).toLocaleString("en-MY");
+const fmtDate = d => { const [y,m,dd]=d.split("-"); return dd+"/"+m+"/"+y; };
+
+function toast(msg, ok=true){
+  const t=$("#toast"); $("#toastText").textContent=msg;
+  t.querySelector("use").setAttribute("href", ok?"#i-check":"#i-circle-alert");
+  t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+/* ============ render docs ============ */
+function renderDocs(){
+  const list = $("#docList"); list.innerHTML="";
+  const docs = curDocs();
+  const s = recState(curRec().id);
+  $("#docCount").textContent = docs.length + " files";
+  docs.forEach((d,i)=>{
+    const row = el("div","doc-row");
+    const extracted = s.extracted;
+    row.innerHTML = `
+      <div class="dicon"><svg class="i"><use href="#i-file-text"/></svg></div>
+      <div class="dmeta">
+        <div class="dname">${d.name}</div>
+        <div class="dsub"><span class="pg">${d.pages} ${d.pages===1?"page":"pages"}</span> · <span>PDF</span></div>
+        <div class="xstate ${extracted?"extracted":"ready"}">
+          ${extracted
+            ? `<svg class="i" style="width:12px;height:12px"><use href="#i-check"/></svg>Facts extracted`
+            : `<svg class="i" style="width:12px;height:12px"><use href="#i-clock"/></svg>Awaiting extraction`}
+        </div>
+      </div>
+      ${d.isUpload?'<span class="badge-new">NEW</span>':''}
+    `;
+    row.addEventListener("click",()=>openViewer(d));
+    list.appendChild(row);
+  });
+}
+
+/* ============ fact strip ============ */
+function renderFacts(){
+  const r = curRec(); const s = recState(r.id);
+  const fs = $("#factStrip");
+  const f = s.facts;
+  const items = [
+    ["Gross", f?fmtRM(f.monthly_gross_income):fmtRM(r.gross)],
+    ["Debt", f?fmtRM(f.monthly_debt_obligations):fmtRM(r.debt)],
+    ["Valuation", f?fmtRM(f.property_valuation):fmtRM(r.valuation)],
+    ["Age", f?(f.borrower_age+" yrs"):(r.age+" yrs")],
+    ["Tenure", f?(f.loan_tenure_years+" yrs"):(r.tenure+" yrs")],
+    ["Val. date", f?fmtDate(f.valuation_date):fmtDate(r.valuationDate)]
+  ];
+  fs.innerHTML = items.map(([k,v])=>`<span class="fact"><span class="k">${k}</span><span class="v">${v}</span></span>`).join("");
+}
+
+/* ============ rules ============ */
+const RULE_DEFS = [
+  {id:"R1", code:"CP-4.2", name:"Debt Service Ratio", thresh:"DSR must be ≤ 70%", dsr:true},
+  {id:"R2", code:"CP-5.1", name:"Valuation age", thresh:"Report within 6 months (180 days)"},
+  {id:"R3", code:"CP-6.3", name:"Age plus tenure", thresh:"Borrower age + tenure ≤ 70"},
+  {id:"R4", code:"CP-7.4", name:"Name consistency", thresh:"S&P name must match IC"}
+];
+
+function renderRules(){
+  const r = curRec(); const s = recState(r.id);
+  const list = $("#ruleList"); list.innerHTML="";
+  const check = s.check;
+  const running = s._running;
+  $("#ruleTag").textContent = check ? (check.verdict==="pass"?"All passed":"4 breaches") : (running?"Checking…":"Not run");
+
+  RULE_DEFS.forEach((def,idx)=>{
+    const c = check && check.checks ? check.checks[idx] : null;
+    const rule = el("div","rule"+(def.dsr?" dsr":""));
+    if(c && c.result==="fail") rule.classList.add("fail");
+    if(def.dsr && check && c && c.result==="fail") rule.classList.add("open");
+
+    let chipHtml;
+    if(running && !c){ chipHtml = `<span class="chip running"><span class="spinner"></span>Checking</span>`; }
+    else if(!c){ chipHtml = `<span class="chip pending"><svg class="i"><use href="#i-clock"/></svg>Not run</span>`; }
+    else if(c.result==="pass"){ chipHtml = `<span class="chip pass"><svg class="i"><use href="#i-check"/></svg>Pass</span>`; }
+    else if(c.result==="fail"){ chipHtml = `<span class="chip fail"><svg class="i"><use href="#i-x"/></svg>Breach</span>`; }
+    else { chipHtml = `<span class="chip warn"><svg class="i"><use href="#i-circle-alert"/></svg>Review</span>`; }
+
+    rule.innerHTML = `
+      <div class="rule-main">
+        <div class="rcode">${def.code}</div>
+        <div class="rbody">
+          <div class="rname">${def.name}</div>
+          <div class="rthresh">${def.thresh}</div>
+        </div>
+        <div class="rright">
+          ${chipHtml}
+          <span class="expand-hint"><svg class="i"><use href="#i-chevron-right"/></svg></span>
+        </div>
+      </div>
+      <div class="evidence"></div>
+    `;
+
+    // evidence + hero
+    if(c){
+      if(def.dsr){
+        const dsr = check.dsr!=null?check.dsr:0.74;
+        const pct = Math.round(dsr*100);
+        const hero = el("div","dsr-hero");
+        hero.innerHTML = `
+          <div class="bigrow">
+            <div class="ratio">${pct}%</div>
+            <div class="cap">Debt Service Ratio · cap <b>70%</b></div>
+          </div>
+          <div class="dsr-bar"><div class="fill" data-w="${Math.min(pct,100)}"></div><div class="cap-tick"></div></div>
+          <div class="sentence">Monthly debt of <b class="mono">${fmtRM(r.debt)}</b> against gross income of <b class="mono">${fmtRM(r.gross)}</b> gives a DSR of <span class="mono">${pct}%</span> — <b>${pct-70} points over</b> the 70% ceiling.</div>
+          <div class="src-chips">
+            <span class="src-chip" data-doc="salary_slips"><svg class="i"><use href="#i-file-text"/></svg>Salary Slips · p.2</span>
+            <span class="src-chip" data-doc="epf_statement"><svg class="i"><use href="#i-file-text"/></svg>EPF Statement · p.1</span>
+          </div>
+        `;
+        rule.appendChild(hero);
+        setTimeout(()=>{ const f=hero.querySelector(".fill"); if(f) f.style.width=f.dataset.w+"%"; },60);
+        hero.querySelectorAll(".src-chip").forEach(chip=>{
+          const k = chip.dataset.doc;
+          chip.addEventListener("mouseenter",()=>highlightDoc(k,true));
+          chip.addEventListener("mouseleave",()=>highlightDoc(k,false));
+          chip.addEventListener("click",()=>{ const d=curDocs().find(x=>x.key===k); if(d) openViewer(d); });
+        });
+      } else {
+        const ev = rule.querySelector(".evidence");
+        ev.innerHTML = `<div class="ev-line ${c.result==='pass'?'ok':''}"><svg class="i"><use href="#i-${c.result==='pass'?'check':'x'}"/></svg><span>${c.evidence}</span></div>`;
+      }
+      if(def.id==="R4"){
+        // name overlay
+        const ev = rule.querySelector(".evidence");
+        ev.innerHTML = nameOverlayHTML(r);
+      }
+    } else {
+      rule.querySelector(".evidence").innerHTML = `<div class="ev-line" style="color:var(--faint)">Run the rules check to see evidence.</div>`;
+    }
+
+    // toggle open (non-dsr only; dsr stays open when fail)
+    rule.querySelector(".rule-main").addEventListener("click",()=>{
+      if(!c) return;
+      rule.classList.toggle("open");
+    });
+    list.appendChild(rule);
+  });
+}
+
+function nameOverlayHTML(r){
+  const a = (r.spName||"Lim Wei Ming");
+  const b = (r.icName||"Lim Wei Min");
+  const A=a.split(""), B=b.split("");
+  const maxLen=Math.max(A.length,B.length);
+  const charsA=[], charsB=[];
+  for(let i=0;i<maxLen;i++){
+    const ca=A[i]||"", cb=B[i]||"";
+    const diff = ca!==cb;
+    charsA.push(`<span class="ch ${diff?'diff':''}">${ca===" "?"&nbsp;":ca}</span>`);
+    charsB.push(`<span class="ch ${diff?'diff':''}">${cb===" "?"&nbsp;":cb}</span>`);
+  }
+  return `
+    <div class="nameoverlay">
+      <div class="namecol"><div class="nl">Name on S&amp;P</div><div class="chars">${charsA.join("")}</div></div>
+      <div class="namecol"><div class="nl">Name on IC</div><div class="chars">${charsB.join("")}</div></div>
+    </div>
+    <div class="ev-line" style="margin-top:10px"><svg class="i"><use href="#i-x"/></svg><span>Name on S&amp;P (<span class="mono">${a}</span>) does not match name on IC (<span class="mono">${b}</span>)</span></div>
+  `;
+}
+
+/* ============ AI block ============ */
+function renderAI(){
+  const r = curRec(); const s = recState(r.id);
+  const block = $("#aiBlock"); block.innerHTML="";
+  if(s._aiError){
+    block.innerHTML = `<div class="state-box"><div class="ic"><svg class="i"><use href="#i-circle-alert"/></svg></div>
+      <h3>Couldn't reach the rules engine</h3><p>${s._aiError}</p>
+      <button class="primary-btn" id="retryAI"><svg class="i"><use href="#i-refresh-cw"/></svg>Retry</button></div>`;
+    $("#retryAI").addEventListener("click",()=>runPipeline(true));
+    return;
+  }
+  if(s.check && s.check.issues && s.check.issues.length){
+    const issues = s.check.issues;
+    block.innerHTML = `
+      <div class="ai-issues">
+        <div class="ai-head"><svg class="i"><use href="#i-sparkles"/></svg>What credit needs to know</div>
+        <ul>${issues.map(i=>`<li><span class="mk"><svg class="i"><use href="#i-triangle-alert"/></svg></span><span>${i}</span></li>`).join("")}</ul>
+      </div>
+      <div class="ai-note"><svg class="i"><use href="#i-shield-check"/></svg>Rules checked by code · facts extracted on <b>Agent Studio</b>${s._secs?` · ${s._secs}s`:""}</div>
+    `;
+  } else if(s.check && s.check.verdict==="pass"){
+    block.innerHTML = `<div class="ai-note"><svg class="i"><use href="#i-shield-check"/></svg>All four policy checks passed · facts extracted on <b>Agent Studio</b>${s._secs?` · ${s._secs}s`:""}</div>`;
+  }
+}
+
+/* ============ status / header ============ */
+function renderStatus(){
+  const r = curRec(); const s = recState(r.id);
+  const pill = $("#topStatus"), txt = $("#topStatusText");
+  pill.className="status-pill";
+  if(s.check){
+    if(s.check.verdict==="pass"){ pill.classList.add("pass"); txt.textContent="Ready for credit"; }
+    else if(s.check.verdict==="needs_action"){ pill.classList.add("breach"); txt.textContent="Needs action"; }
+    else { pill.classList.add("review"); txt.textContent="Needs review"; }
+  } else if(s._running){ txt.textContent="Checking…"; }
+  else { txt.textContent="Not checked"; }
+  $("#topAppId").textContent = r.id;
+  $("#centerTitle").textContent = "Application "+r.id;
+  $("#centerSub").innerHTML = `${r.name} · Refinance · <b>${fmtRM(r.valuation)}</b> valuation`;
+}
+
+/* ============ scenes ============ */
+function setScene(n){
+  scene = n;
+  document.querySelectorAll(".seg").forEach((s,i)=>{
+    s.classList.toggle("active", i===n);
+    s.classList.toggle("done", i<n);
+  });
+  const s = recState(curRec().id);
+  // scene 1: documents shown, rules not run. scene 2+: ensure extraction
+  if(n>=1 && !s.extracted && !s._running){
+    // auto-run extraction when presenter moves to Extract
+    runPipeline(false);
+  }
+  if(n>=2 && s.extracted && !s.check && !s._running){
+    runPipeline(false);
+  }
+}
+
+/* ============ pipeline: extract + rules ============ */
+function factsText(r, docs){
+  return `Application ${r.id}. Applicant: ${r.name}. IC name: ${r.icName}. IC number: ${r.icNo}. `+
+    `Monthly gross income: ${fmtRM(r.gross)}. Monthly debt obligations: ${fmtRM(r.debt)}. `+
+    `EPF monthly contribution: ${fmtRM(r.epf)}. Borrower age: ${r.age}. Loan tenure: ${r.tenure} years. `+
+    `Property valuation: ${fmtRM(r.valuation)}. Valuation report date: ${fmtDate(r.valuationDate)}. `+
+    `Sale and Purchase Agreement borrower name: ${r.spName}. S&P date: ${fmtDate(r.spDate)}. `+
+    `Property address: ${r.address}. Employer: ${r.employer}. Bank account: ${r.account}. `+
+    `Salary slip months: ${r.months.join(", ")}. Documents: ${docs.map(d=>d.name).join(", ")}.`;
+}
+
+async function runPipeline(force){
+  const r = curRec(); const s = recState(r.id);
+  if(s._running) return;
+  if(s.check && !force) return;
+  s._running = true; s._aiError=null;
+  renderStatus(); renderRules(); renderDocs();
+
+  const docs = curDocs();
+  const docKeys = docs.map(d=>d.key);
+  try{
+    // 1. extract facts
+    const body1 = { documents: factsText(r, docs), _docs: docKeys };
+    const res1 = await fetch('api/extract_facts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body1)});
+    const d1 = await res1.json();
+    if(!d1.ok) throw new Error(d1.error||"Extract step failed");
+    s.facts = d1.result;
+    s.extracted = true;
+    renderDocs(); renderFacts();
+
+    // 2. check rules
+    const factsJson = JSON.stringify({
+      monthly_debt_obligations: s.facts.monthly_debt_obligations,
+      monthly_gross_income: s.facts.monthly_gross_income,
+      valuation_date: s.facts.valuation_date,
+      age_plus_tenure: (s.facts.borrower_age||r.age)+(s.facts.loan_tenure_years||r.tenure),
+      sp_name: s.facts.sp_name,
+      ic_name: s.facts.ic_name
+    });
+    const res2 = await fetch('api/check_rules',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({facts:factsJson})});
+    const d2 = await res2.json();
+    if(!d2.ok) throw new Error(d2.error||"Rules step failed");
+    s.check = d2.result;
+    s._secs = (d1.secs||0)+(d2.secs||0);
+    s._running = false;
+    renderStatus(); renderRules(); renderAI();
+    setScene(3);
+    updateSendState();
+  }catch(err){
+    s._running = false;
+    s._aiError = err.message || "Network error";
+    renderStatus(); renderRules(); renderAI();
+  }
+}
+
+/* ============ actions ============ */
+function updateSendState(){
+  const r = curRec(); const s = recState(r.id);
+  const btn = $("#sendBtn"); const reason = $("#sendReason");
+  const breaches = s.check && s.check.checks ? s.check.checks.filter(c=>c.result==="fail").length : 0;
+  const resolved = Object.values(s.actions||{}).filter(Boolean).length;
+  if(s.check && s.check.verdict==="pass"){
+    btn.disabled=false; reason.className="send-reason ok";
+    reason.innerHTML=`<svg class="i"><use href="#i-circle-check"/></svg><span>All checks passed — ready to send to credit.</span>`;
+  } else if(s.check){
+    const remaining = Math.max(breaches - resolved, 0);
+    btn.disabled = remaining>0;
+    reason.className="send-reason";
+    if(remaining>0){
+      reason.innerHTML=`<svg class="i"><use href="#i-triangle-alert"/></svg><span>${remaining} breach${remaining>1?"es":""} still open — resolve before sending.</span>`;
+    } else {
+      btn.disabled=false; reason.className="send-reason ok";
+      reason.innerHTML=`<svg class="i"><use href="#i-circle-check"/></svg><span>All breaches actioned — ready to send to credit.</span>`;
+    }
+  } else {
+    btn.disabled=true; reason.className="send-reason";
+    reason.innerHTML=`<svg class="i"><use href="#i-triangle-alert"/></svg><span>Run the policy checks before sending.</span>`;
+  }
+}
+
+function renderActions(){
+  const r = curRec(); const s = recState(r.id);
+  document.querySelectorAll(".action-card").forEach(card=>{
+    const key = card.dataset.action;
+    const done = s.actions && s.actions[key];
+    card.classList.toggle("done", !!done);
+    const st = card.querySelector("[data-state]");
+    if(done){ st.className="astate done"; st.innerHTML=`<svg class="i"><use href="#i-check"/></svg>Requested`; }
+    else { st.className="astate pending"; st.innerHTML=`<svg class="i"><use href="#i-clock"/></svg>Pending`; }
+  });
+  $("#notes").value = s.notes||"";
+}
+
+document.querySelectorAll(".action-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const r = curRec(); const s = recState(r.id);
+    if(!s.check){ toast("Run the policy checks first", false); return; }
+    const key = card.dataset.action;
+    s.actions[key] = !s.actions[key];
+    renderActions(); updateSendState();
+    toast(s.actions[key]?"Follow-up requested":"Follow-up cleared");
+  });
+});
+$("#notes").addEventListener("input",e=>{ recState(curRec().id).notes = e.target.value; });
+
+$("#sendBtn").addEventListener("click",()=>{
+  toast("Sent to credit for review");
+  $("#sendBtn").innerHTML = `<svg class="i"><use href="#i-check"/></svg>Sent to credit`;
+  $("#sendBtn").disabled = true;
+});
+
+/* ============ doc viewer ============ */
+function openViewer(d){
+  $("#vTitle").textContent = d.name;
+  const frame = $("#vFrame");
+  frame.src = "docs/"+d.key+".html";
+  const pdf = $("#vPdf");
+  if(d.pdf===false || d.isUpload && d.pdf===false){ pdf.style.display="none"; }
+  else { pdf.style.display="inline-flex"; pdf.href = "docs/"+d.key+".pdf"; }
+  $("#viewer").classList.add("open");
+  fitFrame();
+}
+function fitFrame(){
+  const view = $("#docview"); const frame = $("#vFrame");
+  if(!view || !view.clientWidth) return;
+  const k = view.clientWidth / 794;
+  frame.style.zoom = k;
+  frame.style.height = (view.clientHeight / k) + "px";
+}
+$("#vClose").addEventListener("click",()=>{ $("#viewer").classList.remove("open"); $("#vFrame").src="about:blank"; });
+$("#viewer").addEventListener("click",e=>{ if(e.target.id==="viewer"){ $("#viewer").classList.remove("open"); $("#vFrame").src="about:blank"; }});
+window.addEventListener("resize",fitFrame);
+
+/* ============ upload ============ */
+$("#uploadBtn").addEventListener("click",()=>$("#fileInput").click());
+$("#fileInput").addEventListener("change",async e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const r = curRec(); const s = recState(r.id);
+  const btn = $("#uploadBtn");
+  btn.disabled=true; btn.innerHTML=`<span class="spinner" style="width:12px;height:12px;border:1.5px solid #ccc;border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite"></span>Reading…`;
+  try{
+    const fd = new FormData(); fd.append("file", file);
+    const res = await fetch('upload',{method:'POST',body:fd});
+    const d = await res.json();
+    if(!d.ok) throw new Error(d.detail||"Upload failed");
+    s.uploaded.push({key:d.key, name:d.name||file.name, pages:1, pdf:d.pdf});
+    renderDocs();
+    toast("Document added");
+    openViewer({key:d.key, name:d.name||file.name, pdf:d.pdf, isUpload:true});
+  }catch(err){
+    toast(err.message||"Upload failed", false);
+  }finally{
+    btn.disabled=false; btn.innerHTML=`<svg class="i"><use href="#i-upload"/></svg>Upload document`;
+    e.target.value="";
+  }
+});
+
+/* ============ nav ============ */
+document.querySelectorAll(".seg").forEach((s,i)=>{
+  s.addEventListener("click",()=>{
+    const st = recState(curRec().id);
+    if(i>=1 && !st.extracted && !st._running){ runPipeline(false); return; }
+    if(i>=2 && st.extracted && !st.check && !st._running){ runPipeline(false); return; }
+    setScene(i);
+  });
+});
+$("#nextBtn").addEventListener("click",()=>{ if(curIdx<RECORDS.length-1){ curIdx++; loadRecord(); }});
+$("#backBtn").addEventListener("click",()=>{ if(curIdx>0){ curIdx--; loadRecord(); } else { toast("This is the first application in the sample"); }});
+
+/* ============ load record ============ */
+function loadRecord(){
+  const r = curRec(); const s = recState(r.id);
+  renderStatus(); renderDocs(); renderFacts(); renderRules(); renderAI(); renderActions(); updateSendState();
+  if(s.check) setScene(3); else setScene(0);
+}
+
+/* init */
+loadRecord();
+</script>
+</body>
+</html>

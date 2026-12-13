@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SME DocCheck — RHB SME Financing</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; src: url(/d/fonts/ibm-plex-sans.woff2) format("woff2"); font-weight: 100 700; font-style: normal; }
+@font-face { font-family: "JetBrains Mono"; src: url(/d/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-style: normal; }
+
+:root{
+  --blue:#003A70; --blue-2:#0a4b8c; --red:#ED1C24; --amber:#B26B00;
+  --ink:#101418; --hair:#E3E0DA; --paper:#FAF8F5; --white:#ffffff;
+  --muted:#5c636b; --muted-2:#7d838b; --rail-ink:#cfd8e3; --rail-muted:#9db0c6;
+  --green:#1f7a4d;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  color:var(--ink); background:var(--paper);
+  font-size:15px; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer}
+.i{width:16px;height:16px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:260px 660px 1fr;height:100vh;overflow:hidden}
+@media (max-width:1180px){ .shell{grid-template-columns:230px 1fr 340px} }
+
+/* ---------- left rail ---------- */
+.rail{background:var(--blue);color:#fff;display:flex;flex-direction:column;min-height:0}
+.rail-top{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.10)}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:22px}
+.brand .mark{width:26px;height:26px;border-radius:5px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:-.5px}
+.brand .name{font-weight:600;font-size:15px;letter-spacing:.2px}
+.brand .name b{color:#fff}
+.brand .name span{color:var(--rail-muted);font-weight:400}
+.applicant{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.2px}
+.appid{margin-top:6px;font-size:13.5px;color:var(--rail-muted)}
+.appid b{color:#fff;font-weight:500}
+.rail-sub{margin-top:14px;font-size:13px;color:var(--rail-muted);display:flex;gap:6px;align-items:center}
+.rail-sub .dot{width:5px;height:5px;border-radius:50%;background:#5fd39a}
+
+.rail-docs{padding:14px 12px;overflow:auto;flex:1;min-height:0}
+.rail-label{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rail-muted);padding:6px 8px 10px;font-weight:600}
+.docrow{display:flex;gap:11px;align-items:flex-start;padding:11px 10px;border-radius:8px;cursor:pointer;transition:background .15s;position:relative}
+.docrow:hover{background:rgba(255,255,255,.06)}
+.docrow.active{background:rgba(255,255,255,.12)}
+.docrow .di{color:var(--rail-ink);margin-top:1px;flex:none}
+.docrow .dmeta{min-width:0;flex:1}
+.docrow .dname{font-size:14px;color:#fff;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docrow .dstat{font-size:12.5px;color:var(--rail-muted);margin-top:2px;display:flex;align-items:center;gap:5px}
+.dstat.ok{color:#7fe0ab}.dstat.flag{color:#f3c56b}.dstat.miss{color:#ff8a8f}
+.dstat .i{width:12px;height:12px}
+.monthstrip{display:flex;gap:3px;margin-top:7px}
+.monthstrip i{width:13px;height:5px;border-radius:2px;background:rgba(255,255,255,.16)}
+.monthstrip i.on{background:#7fe0ab}
+.monthstrip i.short{background:rgba(243,197,107,.55)}
+
+.rail-foot{padding:12px;border-top:1px solid rgba(255,255,255,.10)}
+.rail-foot button{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:9px;font-size:13.5px;font-weight:500;transition:background .15s}
+.rail-foot button:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- centre ---------- */
+.centre{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--paper);border-right:1px solid var(--hair)}
+.centre-head{padding:16px 22px 0;flex:none}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.crumb button{background:none;border:0;color:var(--blue);font-size:13px;padding:0;display:inline-flex;align-items:center;gap:4px;font-weight:500}
+.crumb button:hover{text-decoration:underline}
+.crumb .sep{color:var(--muted-2)}
+.centre-title-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;gap:12px}
+.centre-title{font-size:18px;font-weight:600;letter-spacing:-.2px}
+.centre-title small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px;letter-spacing:0}
+.tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--hair)}
+.tab{padding:8px 12px;font-size:13.5px;color:var(--muted);border:0;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.tab .i{width:14px;height:14px}
+
+.viewer-wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 22px 18px}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;flex:none;margin-bottom:9px}
+.viewer-bar .vname{font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}
+.viewer-bar .vname .i{color:var(--blue)}
+.viewer-bar .vactions{display:flex;gap:8px;align-items:center}
+.pdf-link{font-size:12.5px;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid var(--hair);border-radius:6px;background:#fff}
+.pdf-link:hover{border-color:var(--blue)}
+.docview{flex:1;min-height:0;overflow:hidden;background:#e9e7e2;border-radius:6px;position:relative}
+.docview iframe{width:794px;border:0;display:block;background:#fff}
+
+/* empty viewer */
+.viewer-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);gap:10px;border:1px dashed var(--hair);border-radius:8px;background:#fff}
+.viewer-empty .i{width:34px;height:34px;color:var(--muted-2);stroke-width:1.4}
+.viewer-empty b{color:var(--ink);font-weight:600;font-size:15px}
+.viewer-empty p{margin:0;font-size:13px;max-width:320px}
+
+/* ---------- right ledger ---------- */
+.ledger{display:flex;flex-direction:column;min-height:0;background:var(--white)}
+.ledger-head{padding:18px 20px 14px;border-bottom:1px solid var(--hair);flex:none}
+.ledger-head .lh-top{display:flex;align-items:center;justify-content:space-between}
+.ledger-head h2{font-size:14px;font-weight:600;margin:0;letter-spacing:.01em}
+.status-chip{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:20px;display:inline-flex;align-items:center;gap:5px;letter-spacing:.02em}
+.status-chip .i{width:12px;height:12px}
+.st-needs{background:#fdecec;color:#b3151b}
+.st-pass{background:#e7f5ec;color:var(--green)}
+.st-review{background:#fbf1de;color:var(--amber)}
+.st-idle{background:#eef0f2;color:var(--muted)}
+.ledger-head .lh-sub{font-size:12.5px;color:var(--muted);margin-top:8px}
+.ledger-body{flex:1;overflow:auto;min-height:0}
+
+.ledger-empty{padding:40px 24px;text-align:center;color:var(--muted);font-size:13.5px}
+.ledger-empty .i{width:30px;height:30px;color:var(--muted-2);stroke-width:1.4;margin-bottom:10px}
+
+/* AI run button */
+.ai-cta{padding:16px 20px;border-bottom:1px solid var(--hair)}
+.btn-primary{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:11px;font-size:14px;font-weight:600;transition:background .15s}
+.btn-primary:hover{background:var(--blue-2)}
+.btn-primary:disabled{opacity:.6;cursor:default}
+.btn-primary .i{width:15px;height:15px}
+.btn-ghost{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--blue);border:1px solid var(--hair);border-radius:8px;padding:10px;font-size:13.5px;font-weight:600;margin-top:8px}
+.btn-ghost:hover{border-color:var(--blue)}
+.spin{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.ai-working{padding:26px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+.ai-working .i{width:22px;height:22px;color:var(--blue);margin-bottom:8px}
+.ai-error{padding:18px 20px;background:#fdf3f3;border-bottom:1px solid #f6d9d9}
+.ai-error p{margin:0 0 10px;font-size:13.5px;color:#8a1c1c}
+.ai-error button{background:#fff;border:1px solid #e7b9b9;color:#8a1c1c;border-radius:7px;padding:7px 14px;font-size:13px;font-weight:600}
+
+/* checks */
+.section-label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:16px 20px 8px;display:flex;align-items:center;gap:6px}
+.section-label .i{width:13px;height:13px;color:var(--blue)}
+.check{padding:13px 20px;border-bottom:1px solid var(--hair)}
+.check-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.check-rule{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.35}
+.mark{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.mark .i{width:12px;height:12px;stroke-width:2.4}
+.mark.fail{background:#fdecec;color:#c81e26}
+.mark.pass{background:#e7f5ec;color:var(--green)}
+.mark.unknown{background:#eef0f2;color:var(--muted)}
+.check-draw{margin-top:10px}
+
+/* bar draw */
+.bar{position:relative;height:8px;border-radius:5px;background:#ece9e3;margin:14px 0 6px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.bar .fill.fail{background:var(--amber)}
+.bar .fill.pass{background:var(--green)}
+.bar .limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:2px}
+.bar .limit::after{content:attr(data-l);position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap;font-family:"JetBrains Mono",monospace}
+.bar-cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.bar-cap b{font-family:"JetBrains Mono",monospace;color:var(--ink);font-weight:600}
+
+/* revenue compare — the moment */
+.rev{display:flex;flex-direction:column;gap:0;margin-top:12px;border:1px solid var(--hair);border-radius:8px;overflow:hidden;background:#fff}
+.rev-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px}
+.rev-row .rl{font-size:12.5px;color:var(--muted);font-weight:500}
+.rev-row .rv{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.3px;white-space:nowrap}
+.rev-row.fs{border-bottom:1px solid var(--hair)}
+.rev-delta{display:flex;align-items:center;gap:7px;padding:7px 12px;background:#fdf6e9;border-top:1px solid #f0e2c4}
+.rev-delta .dchip{background:var(--amber);color:#fff;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:11px;white-space:nowrap}
+.rev-delta .dtxt{font-size:12.5px;color:var(--amber);font-weight:500}
+
+/* month strip draw */
+.mdraw{margin-top:12px}
+.mdraw .mrow{display:flex;gap:5px}
+.mdraw .mcell{flex:1;text-align:center}
+.mdraw .mbar{height:22px;border-radius:4px;background:#ece9e3;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted-2)}
+.mdraw .mbar.on{background:#e7f5ec;color:var(--green);font-weight:600}
+.mdraw .mbar.short{background:#fbf1de;color:var(--amber);font-weight:600}
+.mdraw .mcap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:7px}
+.mdraw .mcap b{font-family:"JetBrains Mono",monospace;color:var(--ink)}
+
+/* compare draw — name diff */
+.cmp{display:flex;flex-direction:column;gap:7px;background:#fbfaf8;border:1px solid var(--hair);border-radius:7px;padding:11px 12px;margin-top:10px}
+.cmp-row{display:flex;align-items:baseline;gap:10px}
+.cmp-row .src{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);width:38px;flex:none;font-weight:600}
+.cmp-val{font-family:"JetBrains Mono",monospace;font-size:15px;letter-spacing:.2px;color:var(--ink)}
+.cmp-val .hl{background:#fbe6b8;border-radius:2px;padding:0 1px;color:#7a4a00;font-weight:700}
+.cmp-val .miss{background:#fbe6b8;border-radius:2px;padding:0 4px;color:#7a4a00;font-weight:700;font-style:italic}
+.cmp-note{font-size:12.5px;color:var(--amber);margin-top:3px;padding-left:48px}
+
+/* status draw */
+.statusdraw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:8px}
+.statusdraw .i{width:15px;height:15px;color:var(--green)}
+
+/* AI words */
+.ai-words{padding:6px 20px 18px}
+.ai-words .section-label{padding-left:0;padding-right:0}
+.issue{padding:10px 0;border-bottom:1px dashed var(--hair);display:flex;gap:10px}
+.issue:last-child{border-bottom:0}
+.sev{flex:none;width:6px;border-radius:3px;margin-top:2px}
+.sev.high{background:var(--red)} .sev.medium{background:var(--amber)} .sev.low{background:var(--muted-2)}
+.issue .itxt{font-size:13.5px;color:var(--ink);line-height:1.45}
+.issue .itxt b{font-weight:600}
+.summary{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:10px;padding-top:10px;border-top:1px solid var(--hair)}
+.ran-note{font-size:12.5px;color:var(--muted-2);margin-top:14px;display:flex;align-items:center;gap:5px}
+.ran-note .i{width:12px;height:12px}
+
+/* request checklist */
+.req{padding:16px 20px}
+.req h3{font-size:13.5px;margin:0 0 10px;font-weight:600}
+.req-item{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--hair);font-size:13.5px}
+.req-item:last-of-type{border-bottom:0}
+.req-item .i{width:15px;height:15px;color:var(--red);flex:none;margin-top:1px}
+.req-item .ri-t{font-weight:500}
+.req-item .ri-s{font-size:12.5px;color:var(--muted);margin-top:1px}
+.req-actions{margin-top:14px;display:flex;gap:8px}
+.req-actions button{flex:1}
+.req-done{background:#e7f5ec;color:var(--green);border-radius:8px;padding:12px;font-size:13.5px;display:flex;gap:8px;align-items:center;font-weight:500}
+.req-done .i{width:16px;height:16px}
+
+/* ---------- list view ---------- */
+.listview{position:fixed;inset:0;background:var(--paper);z-index:50;display:flex;flex-direction:column;overflow:auto}
+.list-head{padding:22px 40px 0;max-width:1080px;width:100%;margin:0 auto}
+.list-brandline{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.list-brand{display:flex;align-items:center;gap:10px}
+.list-brand .mark{width:30px;height:30px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.list-brand .name{font-weight:600;font-size:16px}
+.list-brand .name span{color:var(--muted);font-weight:400}
+.list-title{font-size:26px;font-weight:600;letter-spacing:-.4px;margin:0}
+.list-sub{color:var(--muted);font-size:14px;margin-top:6px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.list-sub .counters{display:flex;gap:14px;align-items:center}
+.cnt{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.cnt b{font-family:"JetBrains Mono",monospace}
+.cnt .d{width:7px;height:7px;border-radius:50%}
+.list-tools{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:6px}
+.fchip{font-size:13px;padding:6px 12px;border-radius:20px;border:1px solid var(--hair);background:#fff;color:var(--muted)}
+.fchip.active{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}
+.checkall{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--hair);color:var(--blue);border-radius:8px;padding:8px 14px;font-size:13.5px;font-weight:600}
+.checkall:hover{border-color:var(--blue)}
+.checkall:disabled{opacity:.6;cursor:default}
+.checkall .i{width:14px;height:14px}
+.checkall-summary{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+
+.list-table{max-width:1080px;width:100%;margin:8px auto 40px;padding:0 40px}
+.lt-head{display:grid;grid-template-columns:1.6fr 1.1fr .9fr 1.15fr 1.15fr 118px;gap:12px;padding:10px 14px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--hair)}
+.lrow{display:grid;grid-template-columns:1.6fr 1.1fr .9fr 1.15fr 1.15fr 118px;gap:12px;padding:14px;align-items:center;border-bottom:1px solid var(--hair);cursor:pointer;transition:background .12s;background:#fff}
+.lrow:hover{background:#fbfaf8}
+.lrow .lname{font-weight:600;font-size:14.5px}
+.lrow .lid{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);margin-top:2px}
+.lrow .lcell{font-size:13.5px;color:var(--ink)}
+.lrow .lcell .lsub{font-size:12.5px;color:var(--muted);margin-top:1px}
+.lrow .lstatus{justify-self:start}
+.rowstrip{display:flex;gap:3px;margin-top:5px}
+.rowstrip i{width:12px;height:5px;border-radius:2px;background:#e3e0da}
+.rowstrip i.on{background:var(--green)}
+.rowstrip i.short{background:#e7c98a}
+.rowdocs{display:flex;flex-direction:column;gap:3px}
+.rdline{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
+.rdline .i{width:12px;height:12px}
+.rdline.ok{color:var(--green)} .rdline.flag{color:var(--amber)} .rdline.miss{color:var(--red)}
+.sample-tag{position:fixed;bottom:12px;right:14px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.9);border:1px solid var(--hair);border-radius:6px;padding:4px 9px;z-index:60;letter-spacing:.02em}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="i-check"><polyline points="4 12 9 17 20 6"/></g>
+<g id="i-x"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></g>
+<g id="i-triangle-alert"><path d="M12 3 22 20H2z"/><line x1="12" y1="10" x2="12" y2="15"/><circle cx="12" cy="18" r=".6" fill="currentColor" stroke="none"/></g>
+<g id="i-circle-alert"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16.5" r=".6" fill="currentColor" stroke="none"/></g>
+<g id="i-info"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r=".6" fill="currentColor" stroke="none"/></g>
+<g id="i-search"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></g>
+<g id="i-funnel"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></g>
+<g id="i-chevron-right"><polyline points="9 6 15 12 9 18"/></g>
+<g id="i-chevron-down"><polyline points="6 9 12 15 18 9"/></g>
+<g id="i-arrow-left"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 6 5 12 11 18"/></g>
+<g id="i-arrow-right"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></g>
+<g id="i-file-text"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></g>
+<g id="i-files"><path d="M15 3H8a2 2 0 0 0-2 2v12"/><path d="M18 7H11a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></g>
+<g id="i-user"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></g>
+<g id="i-users"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M17 5a3.5 3.5 0 0 1 0 7"/><path d="M18 21c0-2.5-1-4-2.5-5"/></g>
+<g id="i-clock"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></g>
+<g id="i-calendar"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></g>
+<g id="i-sparkles"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M18 15l.9 2.2L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.8z"/></g>
+<g id="i-send"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9"/></g>
+<g id="i-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g>
+<g id="i-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 8 12 3 17 8"/><line x1="12" y1="3" x2="12" y2="15"/></g>
+<g id="i-refresh-cw"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/></g>
+<g id="i-languages"><path d="M5 8h9M9 4v4c0 4-3 7-6 8"/><path d="M7 12c1 3 3 5 6 6"/><path d="M13 21l4-10 4 10M14.5 18h5"/></g>
+<g id="i-shield-check"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><polyline points="8.5 12 11 14.5 15.5 10"/></g>
+<g id="i-loader-circle"><path d="M21 12a9 9 0 1 1-6.2-8.5"/></g>
+<g id="i-pencil"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></g>
+<g id="i-trash-2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></g>
+<g id="i-plus"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></g>
+<g id="i-circle-check"><circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/></g>
+<g id="i-circle-x"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></g>
+<g id="i-list-checks"><polyline points="3 6 5 8 9 4"/><line x1="12" y1="6" x2="21" y2="6"/><polyline points="3 13 5 15 9 11"/><line x1="12" y1="13" x2="21" y2="13"/><polyline points="3 20 5 22 9 18"/><line x1="12" y1="20" x2="21" y2="20"/></g>
+<g id="i-history"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/><polyline points="12 7 12 12 15 14"/></g>
+<g id="i-building-2"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="9" y1="7" x2="9" y2="7"/><line x1="15" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="9" y2="11"/><line x1="15" y1="11" x2="15" y2="11"/><path d="M10 21v-4h4v4"/></g>
+<g id="i-wallet"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="17" cy="13" r="1.2" fill="currentColor" stroke="none"/></g>
+<g id="i-receipt"><path d="M5 3v18l2-1.5L9 21l2-1.5L13 21l2-1.5L17 21l2-1.5V3l-2 1.5L15 3l-2 1.5L11 3 9 4.5 7 3z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></g>
+<g id="i-package"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><line x1="12" y1="13" x2="12" y2="21"/></g>
+<g id="i-eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></g>
+<g id="i-printer"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></g>
+<g id="i-settings"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.3 1a7 7 0 0 0-1.7-1l-.3-2.5h-4l-.3 2.5a7 7 0 0 0-1.7 1l-2.3-1-2 3.5 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.3-1a7 7 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7 7 0 0 0 1.7-1l2.3 1 2-3.5-2-1.5a7 7 0 0 0 .1-1z"/></g>
+</defs>
+</svg>
+
+<div id="app"></div>
+<div class="sample-tag">Sample data</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const DOC_DEFS = [
+  {key:'ssm_registration', name:'SSM — Section 14', short:'SSM Registration', icon:'building-2'},
+  {key:'bank_statements', name:'Bank statement', short:'Bank Statements', icon:'wallet'},
+  {key:'financial_statements', name:'Audited FS', short:'Financial Statements', icon:'receipt'}
+];
+
+const HERO_FACTS = {
+  "SSM Registration": {"Company Name": "Aiman Trading Sdn Bhd", "Registration Number": "123456-X", "Directors": "Aiman bin Ismail", "Incorporation Date": "2010-01-01", "Registered Address": "No. 12, Jalan Perdagangan 3, Taman Industri, 47100 Puchong, Selangor", "Business Address": "No. 12, Jalan Perdagangan 3, Taman Industri, 47100 Puchong, Selangor", "Company Type": "Sdn Bhd", "Status": "Active", "Paid-up Capital": "RM 500,000", "Financial Year End": "31 December"},
+  "Bank Statements": {"Account Holder": "Aiman Trading Sdn Bhd", "Account Number": "1234567890", "Bank Name": "Maybank", "Branch": "Puchong Jaya", "Statement Period Start": "2024-01-01", "Statement Period End": "2024-04-30", "Total Credits": "RM 900,000", "Total Debits": "RM 850,000", "Closing Balance": "RM 150,000", "Currency": "MYR"},
+  "Financial Statements": {"Company Name": "Aiman Trading Sdn Bhd", "Director Name": "Aiman Ismail", "Revenue": "RM 1,200,000", "Period End Date": "2023-12-31", "Net Profit": "RM 200,000", "Total Assets": "RM 1,500,000", "Total Liabilities": "RM 800,000", "Shareholders' Equity": "RM 700,000", "Auditor": "Fictional Audit Firm", "Currency": "MYR"}
+};
+
+/* 5 records: hero has planted problems, 4 clean */
+const RECORDS = [
+  {
+    id:'SME-2024-001', applicant:'Aiman bin Ismail', company:'Aiman Trading Sdn Bhd',
+    sector:'Wholesale trade', amount:'RM 500,000', submitted:'Mon 08:12', hero:true,
+    docs:['ssm_registration','bank_statements','financial_statements'],
+    facts:HERO_FACTS,
+    bankMonths:4,
+    // planted problems
+    problems:{revenue:true, director:true, shortBank:true, missingSSM:false}
+  },
+  {
+    id:'SME-2024-002', applicant:'Tan Wei Ming', company:'Seri Murni Furniture Sdn Bhd',
+    sector:'Furniture retail', amount:'RM 350,000', submitted:'Mon 08:40',
+    docs:['ssm_registration','bank_statements','financial_statements'],
+    facts:{
+      "SSM Registration":{"Company Name":"Seri Murni Furniture Sdn Bhd","Registration Number":"884210-K","Directors":"Tan Wei Ming","Incorporation Date":"2014-06-18","Registered Address":"Lot 8, Jalan Industri 2, 81100 Johor Bahru, Johor","Business Address":"Lot 8, Jalan Industri 2, 81100 Johor Bahru, Johor","Company Type":"Sdn Bhd","Status":"Active","Paid-up Capital":"RM 400,000","Financial Year End":"30 June"},
+      "Bank Statements":{"Account Holder":"Seri Murni Furniture Sdn Bhd","Account Number":"5120047788","Bank Name":"CIMB Bank","Branch":"Johor Bahru","Statement Period Start":"2024-01-01","Statement Period End":"2024-06-30","Total Credits":"RM 1,050,000","Total Debits":"RM 980,000","Closing Balance":"RM 220,000","Currency":"MYR"},
+      "Financial Statements":{"Company Name":"Seri Murni Furniture Sdn Bhd","Director Name":"Tan Wei Ming","Revenue":"RM 1,080,000","Period End Date":"2023-12-31","Net Profit":"RM 180,000","Total Assets":"RM 1,200,000","Total Liabilities":"RM 600,000","Shareholders' Equity":"RM 600,000","Auditor":"Fictional Audit Firm","Currency":"MYR"}
+    },
+    bankMonths:6, problems:{}
+  },
+  {
+    id:'SME-2024-003', applicant:'Nurul Aisyah binti Rahman', company:'Kedai Runcit Aisyah Sdn Bhd',
+    sector:'Grocery retail', amount:'RM 180,000', submitted:'Mon 09:05',
+    docs:['ssm_registration','bank_statements','financial_statements'],
+    facts:{
+      "SSM Registration":{"Company Name":"Kedai Runcit Aisyah Sdn Bhd","Registration Number":"1023345-M","Directors":"Nurul Aisyah binti Rahman","Incorporation Date":"2017-03-22","Registered Address":"No. 5, Jalan Melati 4, 43000 Kajang, Selangor","Business Address":"No. 5, Jalan Melati 4, 43000 Kajang, Selangor","Company Type":"Sdn Bhd","Status":"Active","Paid-up Capital":"RM 150,000","Financial Year End":"31 March"},
+      "Bank Statements":{"Account Holder":"Kedai Runcit Aisyah Sdn Bhd","Account Number":"7041122390","Bank Name":"Public Bank","Branch":"Kajang","Statement Period Start":"2024-01-01","Statement Period End":"2024-06-30","Total Credits":"RM 620,000","Total Debits":"RM 590,000","Closing Balance":"RM 95,000","Currency":"MYR"},
+      "Financial Statements":{"Company Name":"Kedai Runcit Aisyah Sdn Bhd","Director Name":"Nurul Aisyah binti Rahman","Revenue":"RM 640,000","Period End Date":"2023-12-31","Net Profit":"RM 72,000","Total Assets":"RM 480,000","Total Liabilities":"RM 210,000","Shareholders' Equity":"RM 270,000","Auditor":"Fictional Audit Firm","Currency":"MYR"}
+    },
+    bankMonths:6, problems:{}
+  },
+  {
+    id:'SME-2024-004', applicant:'Lim Chee Keong', company:'Lim & Sons Hardware Sdn Bhd',
+    sector:'Hardware supply', amount:'RM 720,000', submitted:'Mon 09:33',
+    docs:['ssm_registration','bank_statements','financial_statements'],
+    facts:{
+      "SSM Registration":{"Company Name":"Lim & Sons Hardware Sdn Bhd","Registration Number":"665901-V","Directors":"Lim Chee Keong","Incorporation Date":"2009-11-02","Registered Address":"No. 88, Jalan Besar, 30000 Ipoh, Perak","Business Address":"No. 88, Jalan Besar, 30000 Ipoh, Perak","Company Type":"Sdn Bhd","Status":"Active","Paid-up Capital":"RM 750,000","Financial Year End":"30 September"},
+      "Bank Statements":{"Account Holder":"Lim & Sons Hardware Sdn Bhd","Account Number":"3088551247","Bank Name":"Hong Leong Bank","Branch":"Ipoh","Statement Period Start":"2024-01-01","Statement Period End":"2024-06-30","Total Credits":"RM 1,980,000","Total Debits":"RM 1,860,000","Closing Balance":"RM 410,000","Currency":"MYR"},
+      "Financial Statements":{"Company Name":"Lim & Sons Hardware Sdn Bhd","Director Name":"Lim Chee Keong","Revenue":"RM 2,050,000","Period End Date":"2023-12-31","Net Profit":"RM 320,000","Total Assets":"RM 2,400,000","Total Liabilities":"RM 1,100,000","Shareholders' Equity":"RM 1,300,000","Auditor":"Fictional Audit Firm","Currency":"MYR"}
+    },
+    bankMonths:6, problems:{}
+  },
+  {
+    id:'SME-2024-005', applicant:'Kavitha Subramaniam', company:'Kavitha Textiles Sdn Bhd',
+    sector:'Textile trading', amount:'RM 260,000', submitted:'Mon 10:02',
+    docs:['ssm_registration','bank_statements','financial_statements'],
+    facts:{
+      "SSM Registration":{"Company Name":"Kavitha Textiles Sdn Bhd","Registration Number":"1190220-T","Directors":"Kavitha Subramaniam","Incorporation Date":"2019-08-14","Registered Address":"No. 21, Jalan Pasar, 50000 Kuala Lumpur","Business Address":"No. 21, Jalan Pasar, 50000 Kuala Lumpur","Company Type":"Sdn Bhd","Status":"Active","Paid-up Capital":"RM 300,000","Financial Year End":"31 December"},
+      "Bank Statements":{"Account Holder":"Kavitha Textiles Sdn Bhd","Account Number":"9902334810","Bank Name":"RHB Bank","Branch":"Kuala Lumpur","Statement Period Start":"2024-01-01","Statement Period End":"2024-06-30","Total Credits":"RM 880,000","Total Debits":"RM 820,000","Closing Balance":"RM 130,000","Currency":"MYR"},
+      "Financial Statements":{"Company Name":"Kavitha Textiles Sdn Bhd","Director Name":"Kavitha Subramaniam","Revenue":"RM 905,000","Period End Date":"2023-12-31","Net Profit":"RM 110,000","Total Assets":"RM 640,000","Total Liabilities":"RM 300,000","Shareholders' Equity":"RM 340,000","Auditor":"Fictional Audit Firm","Currency":"MYR"}
+    },
+    bankMonths:6, problems:{}
+  }
+];
+
+/* per-record runtime state */
+const state = {
+  view:'list',          // 'list' | 'detail'
+  currentId:null,
+  activeDoc:null,
+  results:{},           // id -> {extract?, compare?}
+  running:{},           // id -> 'extract'|'compare'
+  errors:{},            // id -> msg
+  requested:{},         // id -> true (checklist sent)
+  uploads:{},           // id -> [{key,name,pdf}]
+  filter:'all',
+  checkAllRunning:false
+};
+
+function rec(id){ return RECORDS.find(r=>r.id===id); }
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function icon(name,cls){ return `<svg class="i ${cls||''}"><use href="#i-${name}"/></svg>`; }
+function fmtDate(d){ if(!d) return ''; const [y,m,day]=d.split('-'); const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]; return `${+day} ${mo} ${y}`; }
+
+/* status of a record: idle | needs_action | pass | review */
+function recordStatus(id){
+  const r=state.results[id];
+  if(r && r.compare && r.compare.verdict) return r.compare.verdict;
+  return 'idle';
+}
+function statusChip(st){
+  if(st==='needs_action') return `<span class="status-chip st-needs">${icon('circle-alert')}Needs action</span>`;
+  if(st==='pass') return `<span class="status-chip st-pass">${icon('circle-check')}Pass</span>`;
+  if(st==='review') return `<span class="status-chip st-review">${icon('info')}To review</span>`;
+  return `<span class="status-chip st-idle">${icon('clock')}Not checked</span>`;
+}
+
+/* doc status label for the rail */
+function docStatus(rec, key){
+  const r=state.results[rec.id];
+  if(!r || !r.compare) {
+    if(key==='ssm_registration' && rec.problems.missingSSM) return {cls:'miss',txt:'Missing',icon:'circle-x'};
+    return {cls:'',txt:'Uploaded',icon:'file-text'};
+  }
+  const checks=r.compare.checks||[];
+  if(key==='ssm_registration'){
+    const c=checks.find(x=>x.id==='R4');
+    if(c && c.result==='fail') return {cls:'miss',txt:'Missing',icon:'circle-x'};
+    return {cls:'ok',txt:'Extracted',icon:'circle-check'};
+  }
+  if(key==='bank_statements'){
+    const c=checks.find(x=>x.id==='R3');
+    if(c && c.result==='fail') return {cls:'flag',txt:'1 flag',icon:'triangle-alert'};
+    return {cls:'ok',txt:'Extracted',icon:'circle-check'};
+  }
+  if(key==='financial_statements'){
+    const fails=checks.filter(x=>x.result==='fail');
+    if(fails.length) return {cls:'flag',txt:`${fails.length} flags`,icon:'triangle-alert'};
+    return {cls:'ok',txt:'Extracted',icon:'circle-check'};
+  }
+  return {cls:'ok',txt:'Extracted',icon:'circle-check'};
+}
+
+/* ============================================================
+   LIST VIEW
+   ============================================================ */
+function renderList(){
+  const counts={pass:0,needs_action:0,review:0,idle:0};
+  RECORDS.forEach(r=>counts[recordStatus(r.id)]++);
+  const filtered = RECORDS.filter(r=>{
+    if(state.filter==='all') return true;
+    if(state.filter==='action') return recordStatus(r.id)==='needs_action';
+    if(state.filter==='pass') return recordStatus(r.id)==='pass';
+    if(state.filter==='idle') return recordStatus(r.id)==='idle';
+    return true;
+  });
+
+  const rows = filtered.map(r=>{
+    const st=recordStatus(r.id);
+    const running = state.running[r.id];
+    let statusHtml;
+    if(running) statusHtml=`<span class="status-chip st-idle">${icon('loader-circle','spin')}Checking…</span>`;
+    else statusHtml=statusChip(st);
+    // month strip
+    const strip='<div class="rowstrip">'+Array.from({length:6},(_,i)=>{
+      const on=i<r.bankMonths; const short=!on&&r.bankMonths<6;
+      return `<i class="${on?'on':(short?'short':'')}"></i>`;
+    }).join('')+'</div>';
+    // doc statuses
+    const res=state.results[r.id];
+    let docLines;
+    if(res && res.compare){
+      const checks=res.compare.checks||[];
+      const ssmF=checks.find(x=>x.id==='R4'&&x.result==='fail');
+      const bankF=checks.find(x=>x.id==='R3'&&x.result==='fail');
+      const fsFails=checks.filter(x=>x.result==='fail'&&(x.id==='R1'||x.id==='R2'));
+      docLines=`
+        <div class="rdline ${ssmF?'miss':'ok'}">${icon(ssmF?'circle-x':'circle-check')}${ssmF?'SSM missing':'SSM extracted'}</div>
+        <div class="rdline ${bankF?'flag':'ok'}">${icon(bankF?'triangle-alert':'circle-check')}${bankF?'Bank 4 of 6 mo':'Bank 6 of 6 mo'}</div>
+        <div class="rdline ${fsFails.length?'flag':'ok'}">${icon(fsFails.length?'triangle-alert':'circle-check')}${fsFails.length?'FS '+fsFails.length+' flags':'FS extracted'}</div>`;
+    } else {
+      docLines=`<div class="rdline">${icon('file-text')}3 documents</div>`;
+    }
+    return `<div class="lrow" data-open="${r.id}">
+      <div><div class="lname">${esc(r.company)}</div><div class="lid">${esc(r.id)}</div></div>
+      <div class="lcell">${esc(r.applicant)}<div class="lsub">${esc(r.sector)}</div></div>
+      <div class="lcell mono">${esc(r.amount)}<div class="lsub">${esc(r.submitted)}</div></div>
+      <div class="lcell">${r.bankMonths} of 6 months${strip}</div>
+      <div class="rowdocs">${docLines}</div>
+      <div class="lstatus">${statusHtml}</div>
+    </div>`;
+  }).join('');
+
+  const checkAllDisabled = state.checkAllRunning ? 'disabled' : '';
+  const checkAllLabel = state.checkAllRunning ? `${icon('loader-circle','spin')}Checking…` : `${icon('list-checks')}Check all`;
+
+  document.getElementById('app').innerHTML = `
+  <div class="listview">
+    <div class="list-head">
+      <div class="list-brandline">
+        <div class="list-brand">
+          <div class="mark">R</div>
+          <div class="name">SME DocCheck <span>· RHB SME Financing</span></div>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted)">Monday · 13 May 2024</div>
+      </div>
+      <h1 class="list-title">Applications to review</h1>
+      <div class="list-sub">
+        <span>${RECORDS.length} applications this morning</span>
+        <span class="counters">
+          <span class="cnt"><span class="d" style="background:var(--green)"></span><b>${counts.pass}</b> pass</span>
+          <span class="cnt"><span class="d" style="background:var(--red)"></span><b>${counts.needs_action}</b> need action</span>
+          <span class="cnt"><span class="d" style="background:var(--amber)"></span><b>${counts.review}</b> to review</span>
+        </span>
+      </div>
+      <div class="list-tools">
+        <div class="filters">
+          <button class="fchip ${state.filter==='all'?'active':''}" data-filter="all">All</button>
+          <button class="fchip ${state.filter==='action'?'active':''}" data-filter="action">Needs action</button>
+          <button class="fchip ${state.filter==='pass'?'active':''}" data-filter="pass">Pass</button>
+          <button class="fchip ${state.filter==='idle'?'active':''}" data-filter="idle">Not checked</button>
+        </div>
+        <button class="checkall" id="checkAll" ${checkAllDisabled}>${checkAllLabel}</button>
+      </div>
+      <div class="checkall-summary" id="checkAllSummary"></div>
+    </div>
+    <div class="list-table">
+      <div class="lt-head">
+        <div>Company</div><div>Applicant</div><div>Requested</div><div>Coverage</div><div>Documents</div><div>Status</div>
+      </div>
+      ${rows || `<div style="padding:40px;text-align:center;color:var(--muted)">No applications in this filter.</div>`}
+    </div>
+  </div>`;
+
+  document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openRecord(el.dataset.open));
+  document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{state.filter=el.dataset.filter;renderList();});
+  const ca=document.getElementById('checkAll');
+  if(ca) ca.onclick=checkAll;
+}
+
+/* ============================================================
+   DETAIL VIEW
+   ============================================================ */
+function openRecord(id){
+  state.view='detail'; state.currentId=id;
+  const r=rec(id);
+  state.activeDoc = r.docs[0];
+  renderDetail();
+}
+
+function renderDetail(){
+  const r=rec(state.currentId);
+  const st=recordStatus(r.id);
+  const res=state.results[r.id]||{};
+  const running=state.running[r.id];
+  const err=state.errors[r.id];
+
+  // rail docs
+  const railDocs = r.docs.map(key=>{
+    const def=DOC_DEFS.find(d=>d.key===key);
+    const ds=docStatus(r,key);
+    let strip='';
+    if(key==='bank_statements'){
+      strip='<div class="monthstrip">'+Array.from({length:6},(_,i)=>{
+        const on=i<r.bankMonths;
+        const short=(!on && r.bankMonths<6 && i<6);
+        return `<i class="${on?'on':(short?'short':'')}"></i>`;
+      }).join('')+'</div>';
+    }
+    return `<div class="docrow ${state.activeDoc===key?'active':''}" data-doc="${key}">
+      <span class="di">${icon(def.icon)}</span>
+      <div class="dmeta">
+        <div class="dname">${esc(def.name)}</div>
+        <div class="dstat ${ds.cls}">${icon(ds.icon)}${ds.txt}</div>
+        ${strip}
+      </div>
+    </div>`;
+  }).join('');
+
+  // uploads in rail
+  const upDocs = (state.uploads[r.id]||[]).map(u=>`<div class="docrow" data-upload="${u.key}">
+      <span class="di">${icon('file-text')}</span>
+      <div class="dmeta"><div class="dname">${esc(u.name)}</div>
+      <div class="dstat ok">${icon('circle-check')}Uploaded</div></div>
+    </div>`).join('');
+
+  // centre viewer
+  const activeDef = DOC_DEFS.find(d=>d.key===state.activeDoc);
+  const activeUpload = (state.uploads[r.id]||[]).find(u=>u.key===state.activeDoc);
+  let viewerHtml;
+  if(activeDef){
+    viewerHtml=`<div class="viewer-bar">
+        <div class="vname">${icon(activeDef.icon)}${esc(activeDef.name)}</div>
+        <div class="vactions">
+          <a class="pdf-link" href="docs/${state.activeDoc}.pdf" target="_blank">${icon('download')}PDF</a>
+        </div>
+      </div>
+      <div class="docview" id="docview"><iframe src="docs/${state.activeDoc}.html" title="${esc(activeDef.name)}"></iframe></div>`;
+  } else if(activeUpload){
+    viewerHtml=`<div class="viewer-bar">
+        <div class="vname">${icon('file-text')}${esc(activeUpload.name)}</div>
+        <div class="vactions">${activeUpload.pdf?`<a class="pdf-link" href="docs/${activeUpload.key}.pdf" target="_blank">${icon('download')}PDF</a>`:''}</div>
+      </div>
+      <div class="docview" id="docview"><iframe src="docs/${activeUpload.key}.html" title="${esc(activeUpload.name)}"></iframe></div>`;
+  } else {
+    viewerHtml=`<div class="viewer-empty">${icon('files')}<b>No document selected</b><p>Choose a document from the left to read it here.</p></div>`;
+  }
+
+  // tabs
+  const tabs = r.docs.map(key=>{
+    const def=DOC_DEFS.find(d=>d.key===key);
+    return `<button class="tab ${state.activeDoc===key?'active':''}" data-doc="${key}">${icon(def.icon)}${esc(def.name)}</button>`;
+  }).join('') + (state.uploads[r.id]||[]).map(u=>`<button class="tab ${state.activeDoc===u.key?'active':''}" data-upload="${u.key}">${icon('file-text')}${esc(u.name)}</button>`).join('');
+
+  // ledger body
+  const ledgerBody = renderLedger(r,res,running,err,st);
+
+  document.getElementById('app').innerHTML = `
+  <div class="shell">
+    <!-- LEFT RAIL -->
+    <aside class="rail">
+      <div class="rail-top">
+        <div class="brand">
+          <div class="mark">R</div>
+          <div class="name">SME DocCheck <span>· RHB</span></div>
+        </div>
+        <div class="applicant">${esc(r.applicant)}</div>
+        <div class="appid">Application <b class="mono">${esc(r.id)}</b></div>
+        <div class="rail-sub"><span class="dot"></span>${esc(r.company)}</div>
+      </div>
+      <div class="rail-docs">
+        <div class="rail-label">Documents</div>
+        ${railDocs}
+        ${upDocs}
+        <button class="docrow" id="uploadBtn" style="width:100%;background:none;border:0;text-align:left;margin-top:4px">
+          <span class="di">${icon('upload')}</span>
+          <div class="dmeta"><div class="dname" style="color:var(--rail-ink)">Upload document</div>
+          <div class="dstat" style="color:var(--rail-muted)">PDF, Word, text or photo</div></div>
+        </button>
+        <input type="file" id="fileInput" class="hidden" accept=".pdf,.doc,.docx,.txt,image/*">
+      </div>
+      <div class="rail-foot">
+        <button id="backBtn">${icon('arrow-left')}All applications</button>
+      </div>
+    </aside>
+
+    <!-- CENTRE -->
+    <main class="centre">
+      <div class="centre-head">
+        <div class="crumb">
+          <button id="crumbBack">${icon('arrow-left')}Applications</button>
+          <span class="sep">/</span>
+          <span class="mono">${esc(r.id)}</span>
+        </div>
+        <div class="centre-title-row">
+          <div class="centre-title">${esc(r.company)}<small>${esc(r.sector)} · Requested ${esc(r.amount)}</small></div>
+        </div>
+        <div class="tabs">${tabs}</div>
+      </div>
+      <div class="viewer-wrap">
+        ${viewerHtml}
+      </div>
+    </main>
+
+    <!-- RIGHT LEDGER -->
+    <aside class="ledger">
+      <div class="ledger-head">
+        <div class="lh-top">
+          <h2>Findings</h2>
+          ${statusChip(st)}
+        </div>
+        <div class="lh-sub">${ledgerSubtitle(r,res)}</div>
+      </div>
+      <div class="ledger-body" id="ledgerBody">${ledgerBody}</div>
+    </aside>
+  </div>`;
+
+  // wire
+  document.getElementById('backBtn').onclick=()=>{state.view='list';renderList();};
+  document.getElementById('crumbBack').onclick=()=>{state.view='list';renderList();};
+  document.querySelectorAll('[data-doc]').forEach(el=>el.onclick=()=>{state.activeDoc=el.dataset.doc;renderDetail();});
+  document.querySelectorAll('[data-upload]').forEach(el=>el.onclick=()=>{state.activeDoc=el.dataset.upload;renderDetail();});
+  document.getElementById('uploadBtn').onclick=()=>document.getElementById('fileInput').click();
+  document.getElementById('fileInput').onchange=handleUpload;
+  wireLedger(r);
+  scaleViewer();
+}
+
+function ledgerSubtitle(r,res){
+  if(state.running[r.id]) return 'Running on Agent Studio…';
+  if(res.compare) return 'Checked by rule, then read by the model.';
+  return 'Run the check to compare revenue, names and coverage.';
+}
+
+function renderLedger(r,res,running,err,st){
+  // error
+  if(err){
+    return `<div class="ai-error"><p>${esc(err)}</p><button id="retryBtn">${icon('refresh-cw')} Retry</button></div>`;
+  }
+  // working
+  if(running){
+    return `<div class="ai-working">${icon('loader-circle','spin')}<div>${running==='compare'?'Comparing documents…':'Extracting fields…'}</div>
+      <div style="font-size:11.5px;margin-top:4px;color:var(--muted-2)">Running on Agent Studio</div></div>`;
+  }
+  // no result yet
+  if(!res.compare){
+    return `<div class="ai-cta">
+        <button class="btn-primary" id="runBtn">${icon('sparkles')}Run document check</button>
+        <div style="font-size:12.5px;color:var(--muted-2);margin-top:8px;text-align:center">Extracts fields, then compares revenue, names and coverage.</div>
+      </div>
+      <div class="ledger-empty">${icon('list-checks')}<div>No findings yet.<br>Run the check to review this application.</div></div>`;
+  }
+
+  const cmp=res.compare;
+  const checks=cmp.checks||[];
+  const issues=cmp.issues||[];
+
+  // checks section
+  let html='';
+  if(checks.length){
+    html+=`<div class="section-label">${icon('shield-check')}Checked by rule</div>`;
+    html+=checks.map(c=>renderCheck(c)).join('');
+  }
+  // AI words
+  if(issues.length || cmp.summary){
+    html+=`<div class="ai-words"><div class="section-label">${icon('sparkles')}Model notes</div>`;
+    html+=issues.map(is=>`<div class="issue"><span class="sev ${is.severity||'low'}"></span><div class="itxt"><b>${esc(is.field)}.</b> ${esc(is.description)}</div></div>`).join('');
+    if(cmp.summary) html+=`<div class="summary">${esc(cmp.summary)}</div>`;
+    html+=`<div class="ran-note">${icon('shield-check')}Ran on Huawei Agent Studio</div></div>`;
+  }
+
+  // request checklist action (if needs action)
+  if(st==='needs_action' || st==='review'){
+    html+=renderRequestBlock(r,checks);
+  } else if(st==='pass'){
+    html+=`<div class="req"><div class="req-done">${icon('circle-check')}All checks passed. Ready for credit assessment.</div></div>`;
+  }
+  return html;
+}
+
+function renderCheck(c){
+  const mark = c.result==='pass'?`<span class="mark pass">${icon('check')}</span>`
+    : c.result==='fail'?`<span class="mark fail">${icon('x')}</span>`
+    : `<span class="mark unknown">${icon('info')}</span>`;
+  const d=c.draw||{show:'status'};
+  let drawHtml='';
+  if(d.show==='bar' && c.id==='R1'){
+    // revenue vs bank credits — the moment: side by side, amber delta rule
+    const rev=1200000, cred=900000; // hero facts (from parts)
+    const parts=(d.parts||[]).map(Number);
+    const a=parts[0]||rev, b=parts[1]||cred;
+    const delta=a-b;
+    const pct=((delta/b)*100).toFixed(1);
+    drawHtml=`<div class="check-draw"><div class="rev">
+      <div class="rev-row fs"><span class="rl">Financial statements · revenue</span><span class="rv">RM ${a.toLocaleString('en-MY')}</span></div>
+      <div class="rev-row"><span class="rl">Bank statements · total credits</span><span class="rv">RM ${b.toLocaleString('en-MY')}</span></div>
+      <div class="rev-delta"><span class="dchip">+RM ${delta.toLocaleString('en-MY')}</span><span class="dtxt">${pct}% over — beyond 10% tolerance</span></div>
+    </div></div>`;
+  } else if(d.show==='bar' && c.id==='R3'){
+    // coverage — six-cell month strip
+    const months=['Jan','Feb','Mar','Apr','May','Jun'];
+    const covered=Math.round(d.value);
+    drawHtml=`<div class="check-draw"><div class="mdraw">
+      <div class="mrow">${months.map((m,i)=>{
+        const on=i<covered; const short=!on&&i<6;
+        return `<div class="mcell"><div class="mbar ${on?'on':(short?'short':'')}">${m}</div></div>`;
+      }).join('')}</div>
+      <div class="mcap"><span>Coverage</span><span><b>${covered}</b> of 6 months · min 6</span></div>
+    </div></div>`;
+  } else if(d.show==='bar'){
+    // generic bar fallback
+    const max=Math.max(d.value,d.limit);
+    const pct=Math.min(100,(d.value/(max*1.15))*100);
+    const limPct=Math.min(100,(d.limit/(max*1.15))*100);
+    const fail=c.result==='fail';
+    drawHtml=`<div class="check-draw">
+      <div class="bar"><div class="fill ${fail?'fail':'pass'}" style="width:${pct}%"></div>
+        <div class="limit" data-l="limit ${fmtNum(d.limit)}" style="left:${limPct}%"></div></div>
+      <div class="bar-cap"><span>${d.side==='min'?'Actual':'Ratio'}</span><span><b>${fmtNum(d.value)}</b> · limit ${fmtNum(d.limit)}</span></div>
+    </div>`;
+  } else if(d.show==='compare'){
+    // name diff — full lines, character-aligned, missing token highlighted
+    drawHtml=`<div class="check-draw"><div class="cmp">
+      <div class="cmp-row"><span class="src">SSM</span><span class="cmp-val">${diffName(d.a,d.b,'a')}</span></div>
+      <div class="cmp-row"><span class="src">FS</span><span class="cmp-val">${diffName(d.a,d.b,'b')}</span></div>
+      <div class="cmp-note">${missingToken(d.a,d.b)?`“${esc(missingToken(d.a,d.b))}” missing on FS — as per SSM`:'Values differ'}</div>
+    </div></div>`;
+  } else if(d.show==='status'){
+    drawHtml=`<div class="check-draw"><div class="statusdraw">${icon('file-text')}Document on file${c.evidence?` · ${esc(c.evidence)}`:''}</div></div>`;
+  }
+  return `<div class="check">
+    <div class="check-top"><div class="check-rule">${esc(c.rule)}</div>${mark}</div>
+    ${drawHtml}
+  </div>`;
+}
+
+function fmtNum(n){
+  if(n===undefined||n===null) return '';
+  if(Math.abs(n)>=1000) return n.toLocaleString('en-MY');
+  return (Math.round(n*100)/100).toString();
+}
+// diff two names; highlight the differing token(s)
+function diffName(a,b,side){
+  const aw=a.split(' '), bw=b.split(' ');
+  // find tokens in a not in b (by index alignment simple)
+  const maxLen=Math.max(aw.length,bw.length);
+  let out='';
+  for(let i=0;i<maxLen;i++){
+    const ta=aw[i], tb=bw[i];
+    const val = side==='a'?ta:tb;
+    if(val===undefined){ out+=`<span class="miss">—</span> `; continue; }
+    const other = side==='a'?tb:ta;
+    if(ta!==tb && !(side==='a'&&tb===undefined) ) out+=`<span class="hl">${esc(val)}</span> `;
+    else out+=`${esc(val)} `;
+  }
+  return out.trim();
+}
+function missingToken(a,b){
+  const aw=a.split(' '), bw=b.split(' ');
+  const missing=aw.filter(t=>!bw.includes(t));
+  return missing.join(' ');
+}
+
+function renderRequestBlock(r,checks){
+  if(state.requested[r.id]){
+    return `<div class="req"><div class="req-done">${icon('circle-check')}Request sent to ${esc(r.applicant)}. Awaiting documents.</div></div>`;
+  }
+  // build checklist from failing checks
+  const items=[];
+  checks.forEach(c=>{
+    if(c.result!=='fail') return;
+    if(c.id==='R4') items.push({t:'SSM Registration — Section 14',s:'Not in the application — required to verify directors'});
+    else if(c.id==='R3') items.push({t:'Bank statements for Mar & Apr 2024',s:'Only 4 of 6 months received (Jan–Apr)'});
+    else if(c.id==='R1') items.push({t:'Explanation of revenue vs bank credits',s:'RM 1.2M revenue against RM 0.9M credits'});
+    else if(c.id==='R2') items.push({t:'Director identity confirmation',s:'“Aiman bin Ismail” on SSM vs “Aiman Ismail” on FS'});
+  });
+  if(!items.length) return '';
+  return `<div class="req">
+    <h3>Request from applicant</h3>
+    ${items.map(it=>`<div class="req-item">${icon('circle-alert')}<div><div class="ri-t">${esc(it.t)}</div><div class="ri-s">${esc(it.s)}</div></div></div>`).join('')}
+    <div class="req-actions">
+      <button class="btn-primary" id="sendReqBtn">${icon('send')}Request documents</button>
+    </div>
+  </div>`;
+}
+
+function wireLedger(r){
+  const runBtn=document.getElementById('runBtn');
+  if(runBtn) runBtn.onclick=()=>runCheck(r.id);
+  const retry=document.getElementById('retryBtn');
+  if(retry) retry.onclick=()=>runCheck(r.id);
+  const send=document.getElementById('sendReqBtn');
+  if(send) send.onclick=()=>{state.requested[r.id]=true;renderDetail();};
+}
+
+/* ============================================================
+   VIEWER SCALING
+   ============================================================ */
+function scaleViewer(){
+  const view=document.getElementById('docview');
+  if(!view) return;
+  const frame=view.querySelector('iframe');
+  if(!frame) return;
+  const k=view.clientWidth/794;
+  frame.style.zoom=k;
+  frame.style.height=(view.clientHeight/k)+'px';
+}
+window.addEventListener('resize',()=>{ if(state.view==='detail') scaleViewer(); });
+
+/* ============================================================
+   AI CALLS
+   ============================================================ */
+function factsToText(r){
+  // readable text of every fact the screen shows
+  let parts=[];
+  Object.entries(r.facts).forEach(([docName,fields])=>{
+    parts.push(`--- ${docName} ---`);
+    Object.entries(fields).forEach(([k,v])=>parts.push(`${k}: ${v}`));
+  });
+  parts.push(`Bank statement months covered: ${r.bankMonths}`);
+  parts.push(`SSM document present: ${r.problems.missingSSM?'false':'true'}`);
+  return parts.join('\n');
+}
+
+function buildCompareInputs(r){
+  const ssm=r.facts["SSM Registration"], bank=r.facts["Bank Statements"], fin=r.facts["Financial Statements"];
+  const ssm_data=JSON.stringify({company_name:ssm["Company Name"], directors:[ssm["Directors"]], registration_number:ssm["Registration Number"]});
+  const bank_data=JSON.stringify({account_holder:bank["Account Holder"], statement_period_start:bank["Statement Period Start"], statement_period_end:bank["Statement Period End"], total_credits:parseMoney(bank["Total Credits"])});
+  const financial_data=JSON.stringify({company_name:fin["Company Name"], director_name:fin["Director Name"], revenue:parseMoney(fin["Revenue"]), period_end_date:fin["Period End Date"]});
+  return {ssm_data, bank_data, financial_data};
+}
+function parseMoney(s){ const n=String(s).replace(/[^0-9.]/g,''); return n?Number(n):0; }
+
+async function runCheck(id){
+  const r=rec(id);
+  state.errors[id]=null;
+  // step 1: extract
+  state.running[id]='extract';
+  if(state.view==='detail'&&state.currentId===id) renderDetail();
+  if(state.view==='list') renderList();
+  try{
+    const ex = await fetch('api/extract_fields',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({document_text:factsToText(r), document_type:'mixed', _docs:r.docs})
+    });
+    const exd = await ex.json();
+    if(!exd.ok) throw new Error(exd.error||'Extraction failed');
+    state.results[id]=state.results[id]||{};
+    state.results[id].extract=exd.result;
+  }catch(e){
+    state.running[id]=null; state.errors[id]=e.message||'Could not reach Agent Studio.';
+    if(state.view==='detail'&&state.currentId===id) renderDetail();
+    if(state.view==='list') renderList();
+    return;
+  }
+  // step 2: compare
+  state.running[id]='compare';
+  if(state.view==='detail'&&state.currentId===id) renderDetail();
+  if(state.view==='list') renderList();
+  try{
+    const inputs=buildCompareInputs(r);
+    const cp = await fetch('api/compare_documents',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ssm_data:inputs.ssm_data, bank_data:inputs.bank_data, financial_data:inputs.financial_data, _docs:r.docs})
+    });
+    const cpd = await cp.json();
+    if(!cpd.ok) throw new Error(cpd.error||'Comparison failed');
+    state.results[id].compare=cpd.result;
+    state.running[id]=null;
+  }catch(e){
+    state.running[id]=null; state.errors[id]=e.message||'Could not reach Agent Studio.';
+  }
+  if(state.view==='detail'&&state.currentId===id) renderDetail();
+  if(state.view==='list') renderList();
+}
+
+/* check all: run main step on every unchecked record, 2 at a time */
+async function checkAll(){
+  if(state.checkAllRunning) return;
+  state.checkAllRunning=true;
+  const pending=RECORDS.filter(r=>!state.results[r.id]||!state.results[r.id].compare);
+  renderList();
+  const summaryEl=()=>document.getElementById('checkAllSummary');
+  const queue=[...pending];
+  let done=0;
+  async function worker(){
+    while(queue.length){
+      const r=queue.shift();
+      await runCheck(r.id);
+      done++;
+      const s=summaryEl();
+      if(s) s.textContent=`Checking ${done} of ${pending.length}…`;
+      if(state.view==='list') renderList();
+    }
+  }
+  await Promise.all([worker(),worker()]);
+  state.checkAllRunning=false;
+  // final summary
+  const counts={pass:0,needs_action:0,review:0};
+  RECORDS.forEach(r=>{const st=recordStatus(r.id); if(counts[st]!==undefined)counts[st]++;});
+  renderList();
+  const s=document.getElementById('checkAllSummary');
+  if(s) s.textContent=`${counts.pass} pass · ${counts.needs_action} need action · ${counts.review} to review`;
+}
+
+/* ============================================================
+   UPLOAD
+   ============================================================ */
+async function handleUpload(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const r=rec(state.currentId);
+  const btn=document.getElementById('uploadBtn');
+  const orig=btn.innerHTML;
+  btn.innerHTML=`<span class="di">${icon('loader-circle','spin')}</span><div class="dmeta"><div class="dname" style="color:var(--rail-ink)">Reading…</div><div class="dstat" style="color:var(--rail-muted)">${esc(file.name)}</div></div>`;
+  try{
+    const fd=new FormData(); fd.append('file',file);
+    const res=await fetch('upload',{method:'POST',body:fd});
+    const d=await res.json();
+    if(!d.ok) throw new Error(d.detail||'Upload failed');
+    state.uploads[r.id]=state.uploads[r.id]||[];
+    state.uploads[r.id].push({key:d.key,name:d.name||file.name,pdf:!!d.pdf});
+    state.activeDoc=d.key;
+    renderDetail();
+  }catch(err){
+    btn.innerHTML=orig;
+    state.errors[r.id]=err.message||'Upload failed.';
+    renderDetail();
+  }
+  e.target.value='';
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderList();
+</script>
+</body>
+</html>

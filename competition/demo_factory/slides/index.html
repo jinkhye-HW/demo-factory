@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>演示工厂 Demo Factory</title>
+<style>
+  :root { --red: #c8283d; --ink: #121419; --txt: #444a55; --dim: #8a909b; --rule: #e4e7ec;
+          --night: #0c0e12; --nt: #e9ecf1; --nd: #8d94a1;
+          --pre: #e0762b; --live: #13a06f; --post: #6a5cf0; --llm: #8b5cf6; --code: #0ea5b7; --kb: #e0a02b }
+  * { box-sizing: border-box }
+  html, body { margin: 0; height: 100%; background: #c9ccd2; overflow: hidden }
+  body { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; color: var(--ink) }
+  .deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0 }
+  section { position: absolute; inset: 0; background: #fff; display: none; overflow: hidden }
+  section.on { display: block }
+  section.dark { background: radial-gradient(1200px 700px at 78% 30%, #1b1f29, var(--night) 70%); color: var(--nt) }
+  .a { position: absolute }
+  /* header: section label, statement, one supporting line */
+  .lab { position: absolute; left: 100px; top: 64px; font-size: 17px; font-weight: 700; letter-spacing: 3px; color: var(--red) }
+  .lab span { color: var(--dim); font-weight: 400; margin-left: 10px; letter-spacing: 1px }
+  h2 { position: absolute; left: 100px; right: 100px; top: 94px; margin: 0; font-size: 46px; font-weight: 800; letter-spacing: .5px; line-height: 1.25 }
+  .sub { position: absolute; left: 100px; right: 300px; top: 162px; margin: 0; font-size: 22px; color: var(--txt); line-height: 1.5 }
+  .dark .sub { color: var(--nd) } .dark .lab span { color: var(--nd) }
+  .pg { position: absolute; right: 100px; bottom: 40px; font-size: 15px; color: var(--dim); letter-spacing: 2px }
+  .brand { position: absolute; left: 100px; bottom: 40px; font-size: 15px; color: var(--dim) }
+  /* screenshots */
+  .shot { display: block; border-radius: 12px; box-shadow: 0 2px 0 rgba(255,255,255,.06) inset, 0 24px 60px rgba(15, 20, 35, .28), 0 0 0 1px rgba(0,0,0,.18) }
+  .dark .shot { box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12) }
+  .crop { overflow: hidden; border-radius: 12px; box-shadow: 0 24px 60px rgba(15, 20, 35, .26), 0 0 0 1px rgba(0,0,0,.18); background: #1b1c1f }
+  .crop img { display: block; width: 100%; height: 100%; object-fit: cover }
+  /* small type */
+  .k { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: var(--red) }
+  .t1 { font-size: 26px; font-weight: 700; line-height: 1.35 }
+  .p { font-size: 20px; line-height: 1.65; color: var(--txt) }
+  .dark .p { color: #b9bfca }
+  .n { font-size: 15px; color: var(--dim); line-height: 1.5 }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 18px; flex: none }
+  .ring { position: absolute; border: 2.5px solid var(--red); border-radius: 12px; box-shadow: 0 0 0 5px rgba(208,16,27,.22), 0 0 24px rgba(208,16,27,.35) }
+  .dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(208,16,27,.3) }
+  svg.ov { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: visible }
+  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.12em }
+  .stat b { display: block; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -1px }
+  .stat span { display: block; font-size: 18px; color: var(--txt); margin-top: 12px; line-height: 1.5 }
+  .dark .stat span { color: var(--nd) }
+  .vr { position: absolute; width: 1px; background: var(--rule) }
+  .bubble { display: inline-block; padding: 12px 22px; border-radius: 26px 26px 26px 6px; background: var(--ink); color: #fff; font-size: 21px; box-shadow: 0 12px 30px rgba(0,0,0,.2) }
+  .node { position: absolute; border-radius: 12px; background: #fff; border: 1.5px solid #d5d9e0; box-shadow: 0 6px 18px rgba(15,20,35,.08); padding: 14px 16px; text-align: center }
+  .node i { display: block; font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 1.5px }
+  .node b { display: block; font-size: 20px; margin-top: 4px }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 cover -->
+<section style="background:#f5f6f8">
+  <svg class="ov"><defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="rgba(0,0,0,.045)"/></pattern></defs><rect width="1920" height="1080" fill="url(#g)"/></svg>
+  <div class="a" style="left:0; top:0; bottom:0; width:10px; background:var(--red)"></div>
+  <div class="a" style="left:110px; top:170px; width:820px">
+    <div class="k" style="letter-spacing:4px">亚太企业AI智能体大赛 · 内部效率提升赛道</div>
+    <div style="font-size:120px; font-weight:800; margin-top:30px; letter-spacing:6px; line-height:1.05">演示工厂</div>
+    <div style="font-size:40px; color:var(--dim); margin-top:10px; letter-spacing:1px">Demo Factory</div>
+    <div style="font-size:27px; line-height:1.7; margin-top:46px; color:var(--txt)">基于 openJiuwen 的客户演示智能体<br>贴入会议纪要，得到一个能直接操作的客户演示</div>
+  </div>
+  <div class="a" style="left:110px; top:800px; display:flex; gap:56px">
+    <div class="stat"><b style="color:var(--ink)">12<span style="display:inline; font-size:30px; color:var(--dim); margin-left:6px">分钟</span></b><span>RHB 演示：确认方案到可运行</span></div>
+    <div style="width:1px; background:var(--rule)"></div>
+    <div class="stat"><b style="color:var(--ink)">5<span style="display:inline; font-size:30px; color:var(--dim); margin-left:6px">个</span></b><span>测试场景（虚构会议）</span></div>
+    <div style="width:1px; background:var(--rule)"></div>
+    <div class="stat"><b style="color:var(--ink)">17<span style="display:inline; font-size:34px; color:var(--dim); margin:0 4px">/</span>19</b><span>预埋问题被 AI 工作流找出</span></div>
+  </div>
+  <div class="a" style="left:960px; top:170px; width:1120px; perspective:2200px">
+    <img class="shot" src="img/findings.jpg" style="width:100%; transform:rotateY(-16deg) rotateX(4deg); transform-origin:left center">
+  </div>
+</section>
+
+<!-- 2 problem -->
+<section>
+  <div class="lab">01<span>背景</span></div>
+  <h2>客户想看 AI 能为他做什么，售前却要从零拼一个演示</h2>
+  <p class="sub">每次见客户前都要重复三件事，而且样样都要专人：调研的人、造数据的人、写代码的人。</p>
+  <div class="a" style="left:100px; top:290px; width:1720px; display:grid; grid-template-columns:repeat(3, 1fr); gap:60px">
+    <div>
+      <div style="font-size:64px; font-weight:800; color:#eceef2; line-height:1">01</div>
+      <div class="t1" style="margin-top:18px">调研客户，找对场景</div>
+      <div class="p" style="margin-top:12px">翻官网、年报和新闻，弄清客户的业务和痛点；会议里客户常常只说"想看看 AI 能帮上什么忙"。</div>
+    </div>
+    <div>
+      <div style="font-size:64px; font-weight:800; color:#eceef2; line-height:1">02</div>
+      <div class="t1" style="margin-top:18px">造一套像真的数据</div>
+      <div class="p" style="margin-top:12px">注册资料、银行流水、财报都要像客户每天看到的样子，还要藏着能现场演示出来的问题。</div>
+    </div>
+    <div>
+      <div style="font-size:64px; font-weight:800; color:#eceef2; line-height:1">03</div>
+      <div class="t1" style="margin-top:18px">写一个能操作的应用</div>
+      <div class="p" style="margin-top:12px">界面、AI 工作流、走查一遍都要会写代码；最后往往拿一个通用模板去演示，和客户的业务对不上。</div>
+    </div>
+  </div>
+  <div class="a" style="left:100px; top:640px; width:1720px; padding:40px 48px; border-radius:20px; background:#f6f7f9; display:grid; grid-template-columns:1fr 60px 1fr; align-items:center">
+    <div>
+      <div class="k" style="color:var(--dim)">输入</div>
+      <div style="font-size:30px; font-weight:800; margin-top:10px">一份会议纪要</div>
+      <div class="p" style="margin-top:8px">中文或英文，不用整理格式；不写具体做什么也可以</div>
+    </div>
+    <svg viewBox="0 0 60 24" style="width:60px; height:24px"><path d="M2 12H54M44 3L54 12L44 21" fill="none" stroke="#c8283d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div style="padding-left:40px">
+      <div class="k">输出</div>
+      <div style="font-size:30px; font-weight:800; margin-top:10px">一个按客户定制、能直接操作的演示</div>
+      <div class="p" style="margin-top:8px">客户的品牌和语言，真实发布的 openJiuwen 工作流，带字幕的演示视频</div>
+    </div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">02</div>
+</section>
+
+<!-- 3 flow -->
+<section>
+  <div class="lab">02<span>方案</span></div>
+  <h2>先调研，再对齐，最后生成：售前全程只用说话和点选</h2>
+  <p class="sub">测试场景（虚构）：假设刚和 RHB 中小企业融资部开完电话会，下次见面要带演示。截图来自演示工厂对这一场景的真实运行。</p>
+  <div class="a" style="left:100px; top:270px; width:1720px; display:grid; grid-template-columns:repeat(4, 1fr); gap:40px">
+    <div>
+      <div class="crop" style="height:300px; background:#fff"><img src="img/brief.jpg" style="object-position:right top"></div>
+      <div style="display:flex; align-items:center; gap:12px; margin-top:28px"><span class="num">1</span><span class="t1">调研</span></div>
+      <div class="p" style="margin-top:10px; font-size:19px">读纪要，联网检索客户公开资料，写出客户概况，每条发现附来源。</div>
+    </div>
+    <div>
+      <div class="crop" style="height:300px; background:#fff"><img src="img/ideas.jpg" style="object-position:center top"></div>
+      <div style="display:flex; align-items:center; gap:12px; margin-top:28px"><span class="num">2</span><span class="t1">对齐</span></div>
+      <div class="p" style="margin-top:10px; font-size:19px">纪要没说做什么，就给三个有依据的候选；只追问没定下来的点，写出故事线。</div>
+    </div>
+    <div>
+      <div class="crop" style="height:300px; background:#fff"><img src="img/build.jpg" style="object-position:center top"></div>
+      <div style="display:flex; align-items:center; gap:12px; margin-top:28px"><span class="num">3</span><span class="t1">生成</span></div>
+      <div class="p" style="margin-top:10px; font-size:19px">写示例文档，在 Agent Studio 发布工作流并实测，构建智能体写应用并逐步走查。</div>
+    </div>
+    <div>
+      <div class="crop" style="height:300px"><img src="img/findings.jpg" style="object-position:right top"></div>
+      <div style="display:flex; align-items:center; gap:12px; margin-top:28px"><span class="num">4</span><span class="t1">演示与交付</span></div>
+      <div class="p" style="margin-top:10px; font-size:19px">现场直接操作；一键录字幕视频；估算本地部署要几张昇腾卡；用对话继续修改。</div>
+    </div>
+  </div>
+  <div class="a" style="left:100px; top:800px; width:1720px; height:84px; border-radius:42px; background:var(--ink); color:#fff; display:flex; align-items:center; padding:0 40px; gap:28px; font-size:20px">
+    <b style="font-size:22px">openJiuwen</b>
+    <span style="color:#aeb4bf">SDK：调研、场景、故事线、示例文档</span><span style="color:#5d6470">·</span>
+    <span style="color:#aeb4bf">Agent Studio：演示里的每个 AI 步骤</span><span style="color:#5d6470">·</span>
+    <span style="color:#aeb4bf">模型：DeepSeek-V4.1-Flash</span>
+  </div>
+  <div class="a" style="left:100px; top:920px; font-size:17px; color:var(--dim)">开工前要和售前对齐六点：客户部门、谁在用、做什么、输入、输出、开场先展示什么。</div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">03</div>
+</section>
+
+<!-- 4 research -->
+<section>
+  <div class="lab">03<span>调研</span></div>
+  <h2>贴进纪要，先把客户查清楚，每条发现都能点开来源</h2>
+  <p class="sub">纪要只交给模型；搜索服务只收到两条检索词：客户公司概况，以及纪要里的业务方向。</p>
+  <div class="a" style="left:100px; top:262px; width:600px">
+    <div class="k" style="color:var(--dim)">输入：会议纪要（虚构示例）</div>
+    <div class="crop" style="height:560px; margin-top:16px; background:#fff"><img src="img/notes.jpg" style="object-position:center bottom"></div>
+  </div>
+  <svg class="ov"><path d="M730 560H790M780 550L790 560L780 570" fill="none" stroke="#c8283d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="a" style="left:820px; top:262px; width:1000px">
+    <div class="k">输出：客户概况</div>
+    <img class="shot" src="img/brief.jpg" style="width:100%; margin-top:16px">
+  </div>
+  <div class="a" style="left:820px; top:860px; width:1000px; display:grid; grid-template-columns:repeat(3, 1fr); gap:30px">
+    <div><b style="font-size:20px">调研发现</b><div class="n" style="font-size:17px; margin-top:4px">员工规模、市场地位、SME 份额，附网址</div></div>
+    <div><b style="font-size:20px">会议要点</b><div class="n" style="font-size:17px; margin-top:4px">每月约 1,200 份申请、逐份人工核对</div></div>
+    <div><b style="font-size:20px">约束条件</b><div class="n" style="font-size:17px; margin-top:4px">界面用英文，数据不出马来西亚</div></div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">04</div>
+</section>
+
+<!-- 5 align -->
+<section>
+  <div class="lab">04<span>对齐</span></div>
+  <h2>纪要没说做什么，就给三个有依据的候选，再写出演示故事线</h2>
+  <p class="sub">故事线围绕一笔申请展开，数据里预埋客户关心的问题；演示时由 AI 当场把它们找出来。</p>
+  <div class="a" style="left:100px; top:262px; width:540px">
+    <div class="crop" style="height:600px; background:#fff"><img src="img/ideas.jpg" style="object-position:center top"></div>
+    <div style="margin-top:18px"><b style="font-size:20px">三个候选场景</b><div class="n" style="font-size:17px; margin-top:4px">从 8 个方向里筛选，每个都有客户公开资料佐证</div></div>
+  </div>
+  <div class="a" style="left:690px; top:262px; width:540px">
+    <div class="crop" style="height:600px; background:#fff"><img src="img/story.jpg" style="object-position:center top"></div>
+    <div style="margin-top:18px"><b style="font-size:20px">故事线与预埋问题</b><div class="n" style="font-size:17px; margin-top:4px">主角申请 SME-2024-001，预埋 4 个问题</div></div>
+  </div>
+  <div class="ring" style="left:712px; top:500px; width:496px; height:176px"></div>
+  <div class="a" style="left:1290px; top:262px; width:530px">
+    <div class="k" style="color:var(--ink)">预埋在示例数据里的问题</div>
+    <div style="margin-top:20px; font-size:19px; line-height:1.55">
+      <div style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--rule)"><span class="num" style="width:28px; height:28px; font-size:15px">1</span><span>财报营收 RM 1.2M，银行流水合计 RM 0.9M</span></div>
+      <div style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--rule)"><span class="num" style="width:28px; height:28px; font-size:15px">2</span><span>SSM 上董事叫 Aiman bin Ismail，财报上是 Aiman Ismail</span></div>
+      <div style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--rule)"><span class="num" style="width:28px; height:28px; font-size:15px">3</span><span>银行流水只有 4 个月，要求 6 个月</span></div>
+      <div style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--rule)"><span class="num" style="width:28px; height:28px; font-size:15px">4</span><span>缺少 SSM 注册文件</span></div>
+    </div>
+    <div class="k" style="color:var(--ink); margin-top:46px">同时定下</div>
+    <div class="p" style="margin-top:12px; font-size:19px">演示步骤 · 要生成的 3 份示例文档（SSM 注册、银行流水、财报）· 5 条示例申请，其中 1 条主角、4 条无问题 · 不包含真实客户数据</div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">05</div>
+</section>
+
+<!-- 6 build -->
+<section>
+  <div class="lab">05<span>生成</span></div>
+  <h2>确认后 12 分钟生成，AI 必须先找出预埋的问题</h2>
+  <p class="sub">工作流发布后先用主角申请实测；漏掉的问题会写进提示词再修一轮。应用由构建智能体写完，在 Chrome 里按故事线走查。</p>
+  <div class="a" style="left:100px; top:262px; width:600px">
+    <div class="crop" style="height:640px; background:#fff"><img src="img/build.jpg" style="object-position:center top"></div>
+  </div>
+  <div class="a" style="left:780px; top:262px; width:1040px">
+    <div class="k" style="color:var(--ink)">RHB 演示各步用时（秒）</div>
+    <div style="margin-top:22px; font-size:19px">
+      <div style="display:grid; grid-template-columns:250px 1fr 70px; align-items:center; height:52px"><span>撰写示例文档</span><div style="width:4.4%; height:20px; border-radius:4px; background:var(--pre)"></div><b style="text-align:right">31</b></div>
+      <div style="display:grid; grid-template-columns:250px 1fr 70px; align-items:center; height:52px"><span>配置 Agent Studio 工作流</span><div style="width:11%; height:20px; border-radius:4px; background:#2f6bff"></div><b style="text-align:right">77</b></div>
+      <div style="display:grid; grid-template-columns:250px 1fr 70px; align-items:center; height:52px"><span>验证故事线</span><div style="width:1.4%; height:20px; border-radius:4px; background:var(--red)"></div><b style="text-align:right">10</b></div>
+      <div style="display:grid; grid-template-columns:250px 1fr 70px; align-items:center; height:52px"><span>修正 AI 工作流</span><div style="width:1%; height:20px; border-radius:4px; background:var(--red)"></div><b style="text-align:right">7</b></div>
+      <div style="display:grid; grid-template-columns:250px 1fr 70px; align-items:center; height:52px"><span>设计界面</span><div style="width:4.8%; height:20px; border-radius:4px; background:var(--post)"></div><b style="text-align:right">34</b></div>
+      <div style="display:grid; grid-template-columns:250px 1fr 70px; align-items:center; height:52px"><span>构建与走查</span><div style="width:100%; height:20px; border-radius:4px; background:var(--ink)"></div><b style="text-align:right">564</b></div>
+    </div>
+    <div style="margin-top:50px; display:grid; grid-template-columns:repeat(2, 1fr); gap:40px">
+      <div>
+        <div class="k">验证故事线</div>
+        <div style="font-size:40px; font-weight:800; margin-top:10px">3 / 4</div>
+        <div class="p" style="font-size:18px; margin-top:6px">首轮实测找出 3 个预埋问题；漏掉的"缺 SSM 文件"写进提示词再修一轮</div>
+      </div>
+      <div>
+        <div class="k">构建与走查</div>
+        <div style="font-size:40px; font-weight:800; margin-top:10px">4 次</div>
+        <div class="p" style="font-size:18px; margin-top:6px">构建智能体写应用，在 Chrome 里按故事线走查截图，看图修改，直到走通</div>
+      </div>
+    </div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">06</div>
+</section>
+
+<!-- 7 app -->
+<section>
+  <div class="lab">06<span>生成的应用</span></div>
+  <h2>生成的是能操作的应用：打开申请、运行核验、发出补件</h2>
+  <p class="sub">客户的品牌和英文界面，文档是生成的示例；核验调用的是 Agent Studio 里发布的工作流。</p>
+  <div class="a" style="left:100px; top:262px; width:1160px">
+    <img class="shot" src="img/findings.jpg" style="width:100%">
+  </div>
+  <div class="ring" style="left:805px; top:338px; width:438px; height:340px"></div>
+  <div class="ring" style="left:805px; top:748px; width:438px; height:162px"></div>
+  <div class="dot" style="left:1243px; top:400px"></div><div class="dot" style="left:1243px; top:800px"></div>
+  <svg class="ov" fill="none" stroke="#c8283d" stroke-width="2"><polyline points="1243,400 1300,400 1326,312"/><polyline points="1243,800 1300,800 1326,436"/></svg>
+  <div class="a" style="left:1340px; top:290px; width:480px">
+    <div style="display:flex; gap:14px"><span class="num">1</span><div><b style="font-size:21px">规则先比数字</b><div class="p" style="font-size:18px; margin-top:4px">营收比流水入账多 33%，超出 10% 容差；董事姓名逐字比对；流水 4 / 6 个月</div></div></div>
+    <div style="display:flex; gap:14px; margin-top:34px"><span class="num">2</span><div><b style="font-size:21px">模型写说明</b><div class="p" style="font-size:18px; margin-top:4px">把每条问题讲成信审人员能直接用的一句话</div></div></div>
+  </div>
+  <div class="a" style="left:1340px; top:600px; width:480px">
+    <div class="crop" style="height:270px"><img src="img/list.jpg" style="object-position:left top"></div>
+    <div style="display:flex; gap:14px; margin-top:20px"><span class="num">3</span><div><b style="font-size:21px">发补件，批量核验</b><div class="p" style="font-size:18px; margin-top:4px">一键要求补件；回到列表，"Check all" 核验当天全部申请</div></div></div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">07</div>
+</section>
+
+<!-- 8 studio -->
+<section>
+  <div class="lab">07<span>openJiuwen Agent Studio</span></div>
+  <h2>每个 AI 步骤都是 Agent Studio 里发布的工作流：模型读材料，代码判规则</h2>
+  <p class="sub">金额、比例、日期、姓名这些硬规则交给代码节点，结果以代码为准；模型负责读文档和写说明。</p>
+  <svg class="ov" fill="none" font-family="Microsoft YaHei UI, sans-serif">
+    <defs><marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6470"/></marker></defs>
+    <g stroke="#5d6470" stroke-width="2" marker-end="url(#a8)"><line x1="250" y1="326" x2="286" y2="326"/><line x1="560" y1="326" x2="596" y2="326"/><line x1="870" y1="326" x2="906" y2="326"/><line x1="1180" y1="326" x2="1216" y2="326"/><line x1="1490" y1="326" x2="1526" y2="326"/></g>
+  </svg>
+  <div class="node" style="left:100px; top:276px; width:150px; height:100px"><i style="color:var(--dim)">开始</i><b>三份文档</b></div>
+  <div class="node" style="left:290px; top:276px; width:270px; height:100px; border-color:var(--llm)"><i style="color:var(--llm)">LLM</i><b>读取关键字段</b></div>
+  <div class="node" style="left:600px; top:276px; width:270px; height:100px; border-color:var(--code); background:#effafb"><i style="color:var(--code)">CODE</i><b>按规则检查</b></div>
+  <div class="node" style="left:910px; top:276px; width:270px; height:100px; border-color:var(--llm)"><i style="color:var(--llm)">LLM</i><b>跨文档比对说明</b></div>
+  <div class="node" style="left:1220px; top:276px; width:270px; height:100px; border-color:var(--code); background:#effafb"><i style="color:var(--code)">CODE</i><b>合并，规则优先</b></div>
+  <div class="node" style="left:1530px; top:276px; width:290px; height:100px; background:var(--ink); border-color:var(--ink); color:#fff"><i style="color:#aeb4bf">结束</i><b>问题清单 · 结论</b></div>
+  <div class="a" style="left:100px; top:440px; width:1180px">
+    <div class="k" style="color:var(--dim)">Agent Studio 画布 · RHB - SME DocCheck - Compare Documents</div>
+    <div class="crop" style="height:300px; margin-top:14px; background:#f5f6f8"><img src="img/canvas.jpg" style="object-position:center"></div>
+    <div class="k" style="color:var(--ink); margin-top:40px">规则代码支持的检查</div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; font-size:18px">
+      <span style="padding:8px 16px; border-radius:20px; background:#effafb; color:#0b7d8a">上限 / 下限</span>
+      <span style="padding:8px 16px; border-radius:20px; background:#effafb; color:#0b7d8a">比例上下限</span>
+      <span style="padding:8px 16px; border-radius:20px; background:#effafb; color:#0b7d8a">剩余天数</span>
+      <span style="padding:8px 16px; border-radius:20px; background:#effafb; color:#0b7d8a">文件时效</span>
+      <span style="padding:8px 16px; border-radius:20px; background:#effafb; color:#0b7d8a">必须存在</span>
+      <span style="padding:8px 16px; border-radius:20px; background:#effafb; color:#0b7d8a">两处一致</span>
+      <span style="padding:8px 16px; border-radius:20px; background:#effafb; color:#0b7d8a">取值范围</span>
+    </div>
+  </div>
+  <div class="a" style="left:1380px; top:440px; width:440px">
+    <div class="k" style="color:var(--dim)">规则代码节点</div>
+    <div class="crop" style="height:470px; margin-top:14px; background:#fff"><img src="img/code.jpg" style="object-position:center bottom"></div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">08</div>
+</section>
+
+<!-- 9 on-prem -->
+<section>
+  <div class="lab">08<span>本地部署测算</span></div>
+  <h2>按这个演示的实测调用量，算出客户本地要几张昇腾卡</h2>
+  <p class="sub">调用量来自生成时的工作流实测；性能来自华为昇腾实测基线。时延要求一收紧，卡数随之变化。</p>
+  <div class="a" style="left:100px; top:262px; width:840px">
+    <div style="display:flex; align-items:baseline; gap:14px"><b style="font-size:24px">员工使用</b><span class="n" style="font-size:18px">首字时延 ≤ 15 秒</span></div>
+    <img class="shot" src="img/onprem8.jpg" style="width:100%; margin-top:16px">
+  </div>
+  <div class="a" style="left:980px; top:262px; width:840px">
+    <div style="display:flex; align-items:baseline; gap:14px"><b style="font-size:24px; color:var(--red)">客户使用</b><span class="n" style="font-size:18px">首字时延 ≤ 5 秒</span></div>
+    <img class="shot" src="img/onprem16.jpg" style="width:100%; margin-top:16px">
+  </div>
+  <div class="ring" style="left:108px; top:328px; width:300px; height:56px"></div>
+  <div class="ring" style="left:988px; top:328px; width:310px; height:56px"></div>
+  <div class="a" style="left:100px; top:830px; width:1720px; display:grid; grid-template-columns:repeat(4, 1fr); gap:40px">
+    <div><b style="font-size:20px">每天 1,000 件</b><div class="n" style="font-size:17px; margin-top:4px">20% 集中在高峰时段</div></div>
+    <div><b style="font-size:20px">每件 3 次模型调用</b><div class="n" style="font-size:17px; margin-top:4px">输入约 2.1K token，输出约 141 token</div></div>
+    <div><b style="font-size:20px">显存 313 GB</b><div class="n" style="font-size:17px; margin-top:4px">权重 + KV Cache + 运行时</div></div>
+    <div><b style="font-size:20px">8 张 → 16 张</b><div class="n" style="font-size:17px; margin-top:4px">Atlas 800I A3，高峰留 30% 余量</div></div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">09</div>
+</section>
+
+<!-- 10 video + change -->
+<section>
+  <div class="lab">09<span>交付</span></div>
+  <h2>一键录出带字幕的演示视频；要改什么，直接说</h2>
+  <p class="sub">视频由无界面 Chrome 按故事线走一遍录制，可下载分享；每次对话修改都生成一个新版本，旧版本保留。</p>
+  <div class="a" style="left:100px; top:262px; width:1100px">
+    <img class="shot" src="img/video.jpg" style="width:100%">
+  </div>
+  <div class="a" style="left:1280px; top:262px; width:540px">
+    <div class="k" style="color:var(--ink)">交付给售前的东西</div>
+    <div style="margin-top:20px; font-size:19px; line-height:1.55">
+      <div style="padding:18px 0; border-bottom:1px solid var(--rule)"><b style="font-size:21px">分享链接</b><div class="p" style="font-size:18px; margin-top:4px">在会议室直接打开操作</div></div>
+      <div style="padding:18px 0; border-bottom:1px solid var(--rule)"><b style="font-size:21px">演示视频（MP4）</b><div class="p" style="font-size:18px; margin-top:4px">带字幕讲解，会前发给客户或内部评审</div></div>
+      <div style="padding:18px 0; border-bottom:1px solid var(--rule)"><b style="font-size:21px">本地部署测算</b><div class="p" style="font-size:18px; margin-top:4px">卡数、显存、并发、时延，每项可追溯到实测基线</div></div>
+      <div style="padding:18px 0; border-bottom:1px solid var(--rule)"><b style="font-size:21px">Agent Studio 工作流</b><div class="p" style="font-size:18px; margin-top:4px">留在团队空间 Customer Demos，可直接复用</div></div>
+    </div>
+    <div class="k" style="color:var(--ink); margin-top:36px">生成后给出的修改建议</div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; font-size:17px">
+      <span class="bubble" style="font-size:17px; padding:9px 18px; box-shadow:none">补充 SSM 文件上传入口</span>
+      <span class="bubble" style="font-size:17px; padding:9px 18px; box-shadow:none">增加银行流水月份校验</span>
+    </div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">10</div>
+</section>
+
+<!-- 11 track record -->
+<section>
+  <div class="lab">10<span>验证</span></div>
+  <h2>5 个测试场景，AI 工作流找出预埋问题 17 / 19</h2>
+  <p class="sub">每个场景以一家马来西亚金融机构的公开资料为背景，会议纪要和业务数据均为虚构，并非真实项目。下表来自各次生成记录。</p>
+  <div class="a" style="left:100px; top:270px; width:1720px; font-size:20px">
+    <div style="display:grid; grid-template-columns:300px 1fr 170px 150px 260px 170px; padding:0 0 14px; border-bottom:2px solid var(--ink); font-size:16px; font-weight:700; color:var(--dim); letter-spacing:1px">
+      <span>客户</span><span>演示场景</span><span>Studio 工作流</span><span>规则</span><span>预埋问题找出</span><span style="text-align:right">生成用时</span></div>
+    <div style="display:grid; grid-template-columns:300px 1fr 170px 150px 260px 170px; padding:22px 0; border-bottom:1px solid var(--rule)">
+      <b>RHB</b><span>SME 融资材料预审</span><span>2</span><span>4 条</span><span>3 / 4 <span class="n">· 修正一轮</span></span><span style="text-align:right">12 分钟</span></div>
+    <div style="display:grid; grid-template-columns:300px 1fr 170px 150px 260px 170px; padding:22px 0; border-bottom:1px solid var(--rule)">
+      <b>Hong Leong Bank</b><span>个人贷款预审：工资单、公积金、征信</span><span>1</span><span>4 条</span><span>3 / 3</span><span style="text-align:right">7 分钟</span></div>
+    <div style="display:grid; grid-template-columns:300px 1fr 170px 150px 260px 170px; padding:22px 0; border-bottom:1px solid var(--rule)">
+      <b>Public Bank</b><span>房贷转贷预审</span><span>2</span><span>4 条</span><span>4 / 4</span><span style="text-align:right">7 分钟</span></div>
+    <div style="display:grid; grid-template-columns:300px 1fr 170px 150px 260px 170px; padding:22px 0; border-bottom:1px solid var(--rule)">
+      <b>AmBank</b><span>车贷（HP）规则检查</span><span>2</span><span>5 条</span><span>4 / 4</span><span style="text-align:right">21 分钟</span></div>
+    <div style="display:grid; grid-template-columns:300px 1fr 170px 150px 260px 170px; padding:22px 0; border-bottom:2px solid var(--ink)">
+      <b>Takaful Malaysia</b><span>车险理赔材料不一致检查</span><span>1</span><span>4 条</span><span>3 / 4 <span class="n">· 修正一轮</span></span><span style="text-align:right">23 分钟</span></div>
+  </div>
+  <div class="a" style="left:100px; top:830px; width:1720px; display:grid; grid-template-columns:repeat(3, 1fr); gap:60px">
+    <div><b style="font-size:20px">漏掉的 2 个</b><div class="n" style="font-size:17px; margin-top:4px">缺少 SSM 注册文件；警方报告与车辆登记的车牌不一致</div></div>
+    <div><b style="font-size:20px">7–23 分钟</b><div class="n" style="font-size:17px; margin-top:4px">大部分时间花在构建智能体写应用和走查</div></div>
+    <div><b style="font-size:20px">数据均为虚构</b><div class="n" style="font-size:17px; margin-top:4px">客户概况来自公开资料；申请人、金额、文档均为生成的示例</div></div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">11</div>
+</section>
+
+<!-- 12 architecture + safety -->
+<section>
+  <div class="lab">11<span>架构与安全</span></div>
+  <h2>全程跑在 openJiuwen 上，构建智能体被关在自己的目录里</h2>
+  <p class="sub">演示工厂用 openJiuwen SDK 调用模型；AI 步骤发布为 Agent Studio 工作流；应用由构建智能体编写并走查。</p>
+  <svg class="ov" fill="none"><g stroke="#c8283d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M396 380H430M422 372L430 380L422 388"/><path d="M736 380H770M762 372L770 380L762 388"/><path d="M1076 380H1110M1102 372L1110 380L1102 388"/><path d="M1416 380H1450M1442 372L1450 380L1442 388"/></g></svg>
+  <div class="a" style="left:100px; top:270px; width:296px; height:220px; padding:24px; border-radius:18px; border:1.5px solid #e2d5d8; background:#fff">
+    <div class="k">输入</div><div style="font-size:26px; font-weight:800; margin-top:8px">会议纪要</div><div class="p" style="font-size:17px; margin-top:8px">中文或英文<br>不用整理格式</div></div>
+  <div class="a" style="left:440px; top:270px; width:296px; height:220px; padding:24px; border-radius:18px; border:2px solid var(--red); background:#fff">
+    <div class="k">openJiuwen SDK</div><div style="font-size:26px; font-weight:800; margin-top:8px">演示工厂</div><div class="p" style="font-size:17px; margin-top:8px">调研 · 场景 · 故事线<br>示例文档 · 界面设计</div></div>
+  <div class="a" style="left:780px; top:270px; width:296px; height:220px; padding:24px; border-radius:18px; border:2px solid var(--red); background:#fff">
+    <div class="k">Agent Studio</div><div style="font-size:26px; font-weight:800; margin-top:8px">AI 工作流</div><div class="p" style="font-size:17px; margin-top:8px">自动创建并发布<br>模型节点 + 规则代码节点<br>用主角案例实测</div></div>
+  <div class="a" style="left:1120px; top:270px; width:296px; height:220px; padding:24px; border-radius:18px; border:1.5px solid #e2d5d8; background:#fff">
+    <div class="k">构建智能体</div><div style="font-size:26px; font-weight:800; margin-top:8px">演示应用</div><div class="p" style="font-size:17px; margin-top:8px">写界面、接工作流<br>在 Chrome 里逐步走查</div></div>
+  <div class="a" style="left:1460px; top:270px; width:360px; height:220px; padding:24px; border-radius:18px; background:var(--ink); color:#fff">
+    <div class="k" style="color:#ff7a86">输出</div><div style="font-size:26px; font-weight:800; margin-top:8px">可运行的演示</div><div style="font-size:17px; line-height:1.65; color:#aeb4bf; margin-top:8px">分享链接 · 演示视频<br>本地部署测算</div></div>
+  <div class="a" style="left:100px; top:560px; width:1720px; display:grid; grid-template-columns:repeat(3, 1fr); gap:50px">
+    <div style="display:flex; gap:16px"><span style="font-size:28px; color:var(--red)"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b style="font-size:21px">构建智能体受限运行</b><div class="p" style="font-size:18px; margin-top:4px">以无特权用户运行，只能写自己的目录；禁止执行命令和联网</div></div></div>
+    <div style="display:flex; gap:16px"><span style="font-size:28px; color:var(--red)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></span><div><b style="font-size:21px">只查公开信息</b><div class="p" style="font-size:18px; margin-top:4px">搜索服务只收到检索词；纪要不发给搜索服务</div></div></div>
+    <div style="display:flex; gap:16px"><span style="font-size:28px; color:var(--red)"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15 16l2 2 4-4"/></svg></span><div><b style="font-size:21px">规则可复核</b><div class="p" style="font-size:18px; margin-top:4px">硬规则写在 Studio 代码节点里，打开就能看到查了什么</div></div></div>
+    <div style="display:flex; gap:16px"><span style="font-size:28px; color:var(--red)"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><div><b style="font-size:21px">示例数据有标注</b><div class="p" style="font-size:18px; margin-top:4px">人物、公司、金额均为虚构，界面标"Sample data"</div></div></div>
+    <div style="display:flex; gap:16px"><span style="font-size:28px; color:var(--red)"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></span><div><b style="font-size:21px">密钥只在服务器</b><div class="p" style="font-size:18px; margin-top:4px">模型和搜索密钥放在服务器配置里，不进入生成的应用</div></div></div>
+    <div style="display:flex; gap:16px"><span style="font-size:28px; color:var(--red)"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><div><b style="font-size:21px">每次修改留版本</b><div class="p" style="font-size:18px; margin-top:4px">对话修改生成新版本，旧版本仍可打开</div></div></div>
+  </div>
+  <div class="a" style="left:100px; top:880px; width:1720px; padding-top:22px; border-top:1px solid var(--rule)">
+    <div class="k" style="color:var(--dim)">已知限制</div>
+    <div class="p" style="margin-top:8px; font-size:18px">界面版式为固定模板，目前以"材料审核"类最成熟 · 一次生成 7–23 分钟 · 部分客户网站服务器无法访问，调研会改用其他公开来源</div>
+  </div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">12</div>
+</section>
+
+<!-- 13 value & reuse -->
+<section>
+  <div class="lab">12<span>价值与复用</span></div>
+  <h2>售前不写代码，就能带着客户自己的演示去开会</h2>
+  <p class="sub">同一套流程适用于任何客户、任何"读材料、查规则、出结论"的场景；生成的工作流留在 Agent Studio，下一个项目直接用。</p>
+  <div class="a" style="left:100px; top:280px; width:1720px; display:grid; grid-template-columns:repeat(3, 1fr); gap:40px">
+    <div style="padding:36px; border-radius:20px; background:#f6f7f9; height:430px">
+      <div class="k">对售前</div>
+      <div style="font-size:30px; font-weight:800; margin-top:14px; line-height:1.35">从纪要到演示<br>不再等人排期</div>
+      <div class="p" style="margin-top:24px; font-size:19px">· 调研、场景、数据、应用一个人完成<br>· 会后当天就能把演示发给客户<br>· 客户提意见，用对话改，几分钟出新版本</div>
+    </div>
+    <div style="padding:36px; border-radius:20px; background:#f6f7f9; height:430px">
+      <div class="k">对客户</div>
+      <div style="font-size:30px; font-weight:800; margin-top:14px; line-height:1.35">看到的是自己的业务<br>不是通用模板</div>
+      <div class="p" style="margin-top:24px; font-size:19px">· 自己的品牌、语言和单据<br>· AI 当场找出他们关心的问题<br>· 同时拿到本地部署要几张卡的测算</div>
+    </div>
+    <div style="padding:36px; border-radius:20px; background:var(--ink); color:#fff; height:430px">
+      <div class="k" style="color:#ff7a86">对 openJiuwen 推广</div>
+      <div style="font-size:30px; font-weight:800; margin-top:14px; line-height:1.35">每个演示都是<br>真实的 Studio 工作流</div>
+      <div class="p" style="margin-top:24px; font-size:19px; color:#b9bfca">· 客户看到的就是将来部署的平台<br>· 工作流沉淀在团队空间，可复用、可改<br>· 卡数测算直接衔接昇腾本地部署</div>
+    </div>
+  </div>
+  <div class="a" style="left:100px; top:760px; width:1720px; font-size:18px; color:var(--dim)">已测试场景：SME 融资预审 · 个人贷款预审 · 房贷转贷 · 车贷规则检查 · 车险理赔核对</div>
+  <div class="brand">演示工厂 Demo Factory</div><div class="pg">13</div>
+</section>
+
+<!-- 14 close -->
+<section style="background:#f5f6f8">
+  <div class="a" style="left:0; top:0; bottom:0; width:10px; background:var(--red)"></div>
+  <div class="a" style="right:-120px; top:120px; width:900px; transform:rotate(-6deg)">
+    <img class="shot" src="img/findings.jpg" style="width:100%">
+    <img class="shot" src="img/onprem16.jpg" style="width:80%; margin:40px 0 0 120px">
+    <img class="shot" src="img/brief.jpg" style="width:100%; margin-top:40px">
+  </div>
+  <div class="a" style="left:110px; top:300px; width:1100px">
+    <div class="k" style="letter-spacing:4px">让亚太企业人人懂智能体，用智能体，卖智能体</div>
+    <div style="font-size:88px; font-weight:800; margin-top:30px; line-height:1.15">演示工厂</div>
+    <div style="font-size:30px; color:var(--txt); margin-top:20px; line-height:1.6">从会议纪要，到可运行的演示。</div>
+    <div style="margin-top:80px; font-size:16px; color:var(--dim)">各演示均为测试场景，并非真实客户项目：会议纪要、人物、申请公司和金额均为虚构；客户概况来自公开资料。</div>
+  </div>
+</section>
+
+</div>
+<script>
+  const slides = [...document.querySelectorAll('section')], deck = document.getElementById('deck')
+  let i = Math.max(0, Math.min(slides.length - 1, (+location.hash.slice(1) || 1) - 1))
+  const show = () => { slides.forEach((s, j) => s.classList.toggle('on', j === i)); history.replaceState(null, '', '#' + (i + 1)) }
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = `scale(${k}) translate(-50%, -50%)` }
+  addEventListener('keydown', e => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) i = Math.min(i + 1, slides.length - 1); else if (['ArrowLeft', 'PageUp'].includes(e.key)) i = Math.max(i - 1, 0); else return; show() })
+  addEventListener('click', e => { if (e.target.closest('a')) return; i = e.clientX > innerWidth / 3 ? Math.min(i + 1, slides.length - 1) : Math.max(i - 1, 0); show() })
+  addEventListener('resize', fit); fit(); show()
+</script>
+</body>
+</html>

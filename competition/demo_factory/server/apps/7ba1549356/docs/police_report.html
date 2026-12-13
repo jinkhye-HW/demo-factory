@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Police Report — PR-2024-11-0456</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    color: #111;
+    margin: 0;
+    padding: 0;
+    line-height: 1.45;
+    position: relative;
+  }
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 130pt;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.06);
+    letter-spacing: 12px;
+    pointer-events: none;
+    z-index: 9999;
+    white-space: nowrap;
+  }
+  .page {
+    position: relative;
+    z-index: 1;
+  }
+  .crest {
+    text-align: center;
+    border-bottom: 3px double #000;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+  .crest .emblem {
+    font-size: 26pt;
+    line-height: 1;
+  }
+  .crest .dept {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .crest .title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15pt;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .crest .sub {
+    font-size: 9.5pt;
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .formhead {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    margin: 8px 0 12px 0;
+    border-bottom: 1px solid #000;
+    padding-bottom: 4px;
+  }
+  .formhead .docno { font-weight: bold; }
+  h2.section {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: #e8e8e8;
+    border: 1px solid #000;
+    padding: 3px 8px;
+    margin: 16px 0 8px 0;
+  }
+  table.fields {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5pt;
+  }
+  table.fields td {
+    border: 1px solid #444;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  table.fields td.label {
+    width: 34%;
+    background: #f4f4f4;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .narrative {
+    border: 1px solid #444;
+    padding: 10px 12px;
+    font-size: 10.5pt;
+    text-align: justify;
+    min-height: 90px;
+  }
+  .declaration {
+    margin-top: 18px;
+    font-size: 10pt;
+    text-align: justify;
+  }
+  .signrow {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 34px;
+    gap: 30px;
+  }
+  .signbox {
+    width: 46%;
+    font-size: 9.5pt;
+  }
+  .signline {
+    border-bottom: 1px solid #000;
+    height: 42px;
+    margin-bottom: 4px;
+  }
+  .signbox .cap {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .stamparea {
+    margin-top: 26px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .stamp {
+    border: 2.5px solid #1a3d7c;
+    color: #1a3d7c;
+    border-radius: 50%;
+    width: 130px;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transform: rotate(-8deg);
+    opacity: 0.85;
+    padding: 8px;
+    line-height: 1.3;
+  }
+  .stamp .big { font-size: 9pt; margin: 3px 0; }
+  .stamp .line { border-top: 1px solid #1a3d7c; width: 80%; margin: 3px 0; }
+  .footer {
+    margin-top: 22px;
+    border-top: 1px solid #000;
+    padding-top: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.5pt;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+  }
+  .note {
+    font-size: 8.5pt;
+    font-style: italic;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+<div class="page">
+
+  <div class="crest">
+    <div class="emblem">&#9733;</div>
+    <div class="dept">Polis Diraja Malaysia &mdash; Ibu Pejabat Daerah</div>
+    <div class="title">Laporan Polis / Police Report</div>
+    <div class="sub">Road Traffic Accident Report &mdash; Section 52, Road Transport Act 1987</div>
+  </div>
+
+  <div class="formhead">
+    <div class="docno">Report No.: PR-2024-11-0456</div>
+    <div>Form PDRM / RTD-1 (Rev. 2023)</div>
+  </div>
+
+  <h2 class="section">A. Report Particulars</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Police Report Number</td>
+      <td>PR-2024-11-0456</td>
+    </tr>
+    <tr>
+      <td class="label">Date of Report Lodged</td>
+      <td>3 November 2024</td>
+    </tr>
+    <tr>
+      <td class="label">Date and Time of Accident</td>
+      <td>1 November 2024, approximately 4:20 p.m.</td>
+    </tr>
+    <tr>
+      <td class="label">Place of Accident</td>
+      <td>Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor</td>
+    </tr>
+    <tr>
+      <td class="label">Type of Accident</td>
+      <td>Collision &mdash; single vehicle, self-accident (skidded and struck road divider)</td>
+    </tr>
+  </table>
+
+  <h2 class="section">B. Reporting Person / Vehicle Owner</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Full Name</td>
+      <td>Ahmad bin Abdullah</td>
+    </tr>
+    <tr>
+      <td class="label">Identity Card No.</td>
+      <td>800101-10-5678</td>
+    </tr>
+    <tr>
+      <td class="label">Address</td>
+      <td>No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor</td>
+    </tr>
+    <tr>
+      <td class="label">Driving Licence No.</td>
+      <td>D1234567</td>
+    </tr>
+    <tr>
+      <td class="label">Licence Expiry Date</td>
+      <td>1 August 2024</td>
+    </tr>
+  </table>
+
+  <h2 class="section">C. Vehicle Particulars</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Vehicle Registration Number</td>
+      <td>WXY 1234</td>
+    </tr>
+    <tr>
+      <td class="label">Make and Model</td>
+      <td>Perodua Myvi 1.3</td>
+    </tr>
+    <tr>
+      <td class="label">Year of Manufacture</td>
+      <td>2018</td>
+    </tr>
+    <tr>
+      <td class="label">Certificate of Registration No.</td>
+      <td>VOC-2018-789012</td>
+    </tr>
+  </table>
+
+  <h2 class="section">D. Brief Facts of Incident</h2>
+  <div class="narrative">
+    On 1 November 2024 at about 4:20 p.m., the reporting person was driving the above-mentioned
+    vehicle along Jalan Seri Damai 3 towards the junction with Jalan Seri Damai. While negotiating
+    a bend, the vehicle is reported to have skidded on a wet road surface and collided with the
+    road divider. No other vehicle was involved and no injuries were reported. The vehicle sustained
+    damage to the front and left side. The reporting person attended the district police headquarters
+    on 3 November 2024 to lodge this report for the purpose of an insurance claim.
+  </div>
+
+  <h2 class="section">E. Declaration by Reporting Person</h2>
+  <div class="declaration">
+    I, <strong>Ahmad bin Abdullah</strong>, holder of Identity Card No. <strong>800101-10-5678</strong>,
+    hereby declare that the information furnished in this report is true and correct to the best of my
+    knowledge and belief, and I am aware that furnishing false information is an offence under the law.
+  </div>
+
+  <div class="signrow">
+    <div class="signbox">
+      <div class="signline"></div>
+      <div class="cap">Signature of Reporting Person</div>
+      <div style="margin-top:6px;">Name: Ahmad bin Abdullah</div>
+      <div>Date: 3 November 2024</div>
+    </div>
+    <div class="signbox">
+      <div class="signline"></div>
+      <div class="cap">Received by / Officer in Charge</div>
+      <div style="margin-top:6px;">Station: Ibu Pejabat Daerah Kajang</div>
+      <div>Date: 3 November 2024</div>
+    </div>
+  </div>
+
+  <div class="stamparea">
+    <div class="stamp">
+      <div>Polis Diraja Malaysia</div>
+      <div class="line"></div>
+      <div class="big">IBU PEJABAT<br>DAERAH KAJANG</div>
+      <div class="line"></div>
+      <div>Received &mdash; 03 NOV 2024</div>
+    </div>
+  </div>
+
+  <div class="note">
+    This report is issued for insurance and record purposes. Any alteration to this document renders it invalid.
+  </div>
+
+  <div class="footer">
+    <div>Form PDRM / RTD-1 &mdash; Report No. PR-2024-11-0456</div>
+    <div>Page 1 of 1</div>
+  </div>
+
+</div>
+</body>
+</html>

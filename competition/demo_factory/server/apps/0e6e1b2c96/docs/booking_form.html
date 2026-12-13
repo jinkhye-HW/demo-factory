@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vehicle Booking Form — HP-2024-1187</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.45;
+    position: relative;
+  }
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-size: 110pt;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.055);
+    letter-spacing: 12px;
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .sheet { position: relative; z-index: 1; }
+
+  /* Letterhead */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #b3121b;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 42px; height: 42px;
+    background: #b3121b;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+  }
+  .brand-text .name {
+    font-size: 17pt;
+    font-weight: 700;
+    color: #b3121b;
+    letter-spacing: 0.5px;
+  }
+  .brand-text .sub {
+    font-size: 8pt;
+    color: #555;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .head-right {
+    text-align: right;
+    font-size: 8pt;
+    color: #444;
+    line-height: 1.5;
+  }
+  .head-right strong { color: #1a1a1a; }
+
+  .doc-title {
+    text-align: center;
+    margin: 14px 0 2px;
+  }
+  .doc-title h1 {
+    font-size: 14pt;
+    margin: 0;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+  }
+  .doc-title .subtitle {
+    font-size: 8.5pt;
+    color: #666;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+  }
+
+  .refbar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    padding: 5px 2px;
+    margin: 10px 0 14px;
+    background: #f7f7f7;
+  }
+  .refbar span strong { color: #b3121b; }
+
+  h2.section {
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b3121b;
+    border-bottom: 1.5px solid #b3121b;
+    padding-bottom: 3px;
+    margin: 16px 0 8px;
+  }
+
+  table.fields {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  table.fields td {
+    border: 1px solid #c9c9c9;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  table.fields td.label {
+    width: 42%;
+    background: #f2f2f2;
+    font-weight: 600;
+    color: #333;
+  }
+  table.fields td.value { width: 58%; }
+
+  .note {
+    font-size: 8pt;
+    color: #666;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .declaration {
+    font-size: 8.5pt;
+    color: #333;
+    border: 1px solid #c9c9c9;
+    padding: 8px 10px;
+    margin-top: 14px;
+    background: #fafafa;
+  }
+
+  .sign-block {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 34px;
+    gap: 24px;
+  }
+  .sign-box {
+    flex: 1;
+    font-size: 8.5pt;
+  }
+  .sign-line {
+    border-bottom: 1px solid #333;
+    height: 42px;
+    margin-bottom: 4px;
+  }
+  .sign-box .role { font-weight: 600; }
+  .sign-box .meta { color: #666; }
+
+  .stamp-area {
+    margin-top: 22px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .stamp {
+    border: 2.5px solid #b3121b;
+    color: #b3121b;
+    border-radius: 50%;
+    width: 118px;
+    height: 118px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    transform: rotate(-9deg);
+    opacity: 0.85;
+    line-height: 1.3;
+    padding: 6px;
+  }
+  .stamp .big { font-size: 9pt; }
+  .stamp .thin { font-weight: 400; font-size: 6.5pt; }
+
+  .footer {
+    margin-top: 26px;
+    border-top: 1px solid #bbb;
+    padding-top: 6px;
+    font-size: 7.5pt;
+    color: #777;
+    text-align: center;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+<div class="sheet">
+
+  <!-- Letterhead -->
+  <div class="letterhead">
+    <div class="brand">
+      <div class="logo-mark">A</div>
+      <div class="brand-text">
+        <div class="name">AmBank</div>
+        <div class="sub">Hire Purchase &amp; Auto Finance</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <strong>Auto Finance Centre</strong><br>
+      Level 12, Menara Example<br>
+      50000 Kuala Lumpur, Malaysia<br>
+      Tel: 03-0000 0000 &nbsp;|&nbsp; Fax: 03-0000 0001
+    </div>
+  </div>
+
+  <div class="doc-title">
+    <h1>Vehicle Booking Form</h1>
+    <div class="subtitle">Hire Purchase Application — Customer Copy</div>
+  </div>
+
+  <div class="refbar">
+    <span>Reference No.: <strong>HP-2024-1187</strong></span>
+    <span>Date of Application: <strong>15 April 2024</strong></span>
+  </div>
+
+  <!-- Section A -->
+  <h2 class="section">A. Applicant Particulars</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Applicant Full Name (as per booking form)</td>
+      <td class="value">Nurul Aisyah binti Kamarudin</td>
+    </tr>
+    <tr>
+      <td class="label">Applicant Full Name (as per MyKad)</td>
+      <td class="value">Nurul Aisyah Kamarudin</td>
+    </tr>
+    <tr>
+      <td class="label">MyKad Number</td>
+      <td class="value">880312-14-5521</td>
+    </tr>
+    <tr>
+      <td class="label">Date of Birth</td>
+      <td class="value">12 March 1988</td>
+    </tr>
+    <tr>
+      <td class="label">Employer</td>
+      <td class="value">AmBank</td>
+    </tr>
+    <tr>
+      <td class="label">Net Monthly Pay</td>
+      <td class="value">RM 4,200.00 per month</td>
+    </tr>
+    <tr>
+      <td class="label">Monthly Commitments</td>
+      <td class="value">RM 2,856</td>
+    </tr>
+    <tr>
+      <td class="label">Debt Service Ratio (DSR)</td>
+      <td class="value">68%</td>
+    </tr>
+  </table>
+
+  <!-- Section B -->
+  <h2 class="section">B. Vehicle &amp; Financing Details</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Car Price</td>
+      <td class="value">RM 95,000</td>
+    </tr>
+    <tr>
+      <td class="label">Loan Amount</td>
+      <td class="value">RM 89,300</td>
+    </tr>
+    <tr>
+      <td class="label">Loan-to-Value (LTV) Ratio</td>
+      <td class="value">94%</td>
+    </tr>
+    <tr>
+      <td class="label">Tenure</td>
+      <td class="value">84 months</td>
+    </tr>
+    <tr>
+      <td class="label">Age at Tenure End</td>
+      <td class="value">61</td>
+    </tr>
+  </table>
+  <div class="note">Figures above are as declared on the booking form and supporting documents submitted with this application.</div>
+
+  <!-- Section C -->
+  <h2 class="section">C. Declaration by Applicant</h2>
+  <div class="declaration">
+    I, the undersigned applicant, declare that the information provided in this Vehicle Booking Form and in all
+    supporting documents (including MyKad and payslip) is true, complete and accurate. I authorise AmBank to verify
+    the said information and to process this hire purchase application in accordance with the Bank's credit
+    assessment policies. I understand that the Bank reserves the right to approve, decline or vary the terms of
+    financing at its sole discretion.
+  </div>
+
+  <!-- Signatures -->
+  <div class="sign-block">
+    <div class="sign-box">
+      <div class="sign-line"></div>
+      <div class="role">Applicant's Signature</div>
+      <div class="meta">Nurul Aisyah binti Kamarudin &nbsp;|&nbsp; MyKad: 880312-14-5521</div>
+      <div class="meta">Date: 15 April 2024</div>
+    </div>
+    <div class="sign-box">
+      <div class="sign-line"></div>
+      <div class="role">Received by (Bank Officer)</div>
+      <div class="meta">Name: ____________________________</div>
+      <div class="meta">Date: ____________________________</div>
+    </div>
+  </div>
+
+  <!-- Stamp -->
+  <div class="stamp-area">
+    <div class="stamp">
+      <span class="big">AmBank</span>
+      <span>AUTO FINANCE</span>
+      <span class="thin">Received</span>
+      <span class="thin">15 APR 2024</span>
+      <span class="thin">HP-2024-1187</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    This document is a sample generated for demonstration purposes only. All names, numbers and particulars are fictional.<br>
+    AmBank — Auto Finance Centre, Level 12, Menara Example, 50000 Kuala Lumpur &nbsp;|&nbsp; Ref: HP-2024-1187 &nbsp;|&nbsp; Page 1 of 1
+  </div>
+
+</div>
+</body>
+</html>

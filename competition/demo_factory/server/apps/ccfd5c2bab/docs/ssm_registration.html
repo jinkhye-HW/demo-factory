@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SSM Company Registration Extract — Aiman Trading Sdn Bhd</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    line-height: 1.45;
+    position: relative;
+  }
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 120pt;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.055);
+    letter-spacing: 12px;
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  .page { position: relative; z-index: 1; }
+
+  /* Letterhead */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px double #1f3864;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .letterhead .crest {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #1f3864;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7pt;
+    font-weight: bold;
+    color: #1f3864;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+  .letterhead .org {
+    flex: 1;
+    padding: 0 14px;
+  }
+  .letterhead .org .malay {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12.5pt;
+    font-weight: bold;
+    color: #1f3864;
+    letter-spacing: 0.4px;
+  }
+  .letterhead .org .english {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    font-weight: bold;
+    color: #1f3864;
+    letter-spacing: 0.3px;
+  }
+  .letterhead .org .addr {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.6pt;
+    color: #444;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .letterhead .refbox {
+    text-align: right;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.6pt;
+    color: #333;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+  .letterhead .refbox strong { color: #1f3864; }
+
+  .doc-title {
+    text-align: center;
+    margin: 14px 0 2px;
+  }
+  .doc-title h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13pt;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0;
+    color: #1f3864;
+  }
+  .doc-title .sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.6pt;
+    color: #555;
+    margin-top: 3px;
+    font-style: italic;
+  }
+  .rule-thin {
+    border: none;
+    border-top: 1px solid #1f3864;
+    margin: 8px 0 14px;
+  }
+
+  /* Section headings */
+  h2.section {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #fff;
+    background: #1f3864;
+    padding: 4px 8px;
+    margin: 16px 0 0;
+  }
+
+  table.fields {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.6pt;
+  }
+  table.fields td {
+    border: 1px solid #b9c2d4;
+    padding: 5px 8px;
+    vertical-align: top;
+  }
+  table.fields td.label {
+    width: 34%;
+    background: #eef1f7;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.6pt;
+    font-weight: bold;
+    color: #1f3864;
+  }
+  table.fields td.value {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 10pt;
+  }
+
+  .note {
+    font-size: 8.4pt;
+    color: #555;
+    font-style: italic;
+    margin: 6px 0 0;
+  }
+
+  /* Certification / signature block */
+  .cert-block {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .cert-text {
+    flex: 1;
+    font-size: 8.8pt;
+    color: #333;
+    line-height: 1.5;
+  }
+  .signature {
+    width: 210px;
+    text-align: center;
+    font-size: 8.6pt;
+  }
+  .signature .line {
+    border-top: 1px solid #333;
+    margin-top: 46px;
+    padding-top: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+  }
+  .signature .line strong { display: block; font-size: 8.6pt; color: #1f3864; }
+
+  /* Stamp */
+  .stamp {
+    position: absolute;
+    right: 8px;
+    bottom: 92px;
+    width: 150px;
+    height: 150px;
+    border: 3px solid rgba(31, 56, 100, 0.55);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: rgba(31, 56, 100, 0.6);
+    font-family: Arial, Helvetica, sans-serif;
+    transform: rotate(-12deg);
+    z-index: 2;
+  }
+  .stamp .ring-text {
+    font-size: 6.6pt;
+    letter-spacing: 1px;
+    font-weight: bold;
+    line-height: 1.3;
+    padding: 0 12px;
+  }
+  .stamp .center {
+    font-size: 8.4pt;
+    font-weight: bold;
+    margin: 4px 0;
+    border-top: 1px solid rgba(31, 56, 100, 0.5);
+    border-bottom: 1px solid rgba(31, 56, 100, 0.5);
+    padding: 2px 6px;
+    letter-spacing: 0.5px;
+  }
+  .stamp .date {
+    font-size: 6.8pt;
+    letter-spacing: 0.5px;
+  }
+
+  .footer {
+    margin-top: 26px;
+    border-top: 1px solid #b9c2d4;
+    padding-top: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7pt;
+    color: #777;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .barcode {
+    display: inline-block;
+    height: 26px;
+    margin-top: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      #1a1a1a 0px, #1a1a1a 1px, transparent 1px, transparent 3px,
+      #1a1a1a 3px, #1a1a1a 5px, transparent 5px, transparent 6px,
+      #1a1a1a 6px, #1a1a1a 7px, transparent 7px, transparent 10px
+    );
+    width: 150px;
+  }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+<div class="page">
+
+  <!-- LETTERHEAD -->
+  <div class="letterhead">
+    <div class="crest">SSM<br>MALAYSIA</div>
+    <div class="org">
+      <div class="malay">SURUHANJAYA SYARIKAT MALAYSIA</div>
+      <div class="english">COMPANIES COMMISSION OF MALAYSIA</div>
+      <div class="addr">
+        Menara Perniagaan Fiktif, Jalan Rekaan 5, Off Jalan Contoh, 50600 Kuala Lumpur<br>
+        Tel: 03-0000 0000 &nbsp;|&nbsp; Faks: 03-0000 0001 &nbsp;|&nbsp; www.ssm-fiktif.example
+      </div>
+    </div>
+    <div class="refbox">
+      <strong>Ruj. Kami:</strong> SSM/CR/2024/00187<br>
+      <strong>Tarikh:</strong> 15 Mei 2024<br>
+      <strong>No. Dokumen:</strong> SME-2024-001
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <div class="doc-title">
+    <h1>Company Registration Extract</h1>
+    <div class="sub">Petikan Pendaftaran Syarikat — Section 14, Companies Act 2016</div>
+  </div>
+  <hr class="rule-thin">
+
+  <p style="font-size:9.4pt; margin:0 0 4px;">
+    This extract is issued pursuant to a search of the register maintained by the Companies Commission of Malaysia.
+    It certifies the particulars of the company named below as recorded on the date of issuance.
+  </p>
+
+  <!-- SECTION A: COMPANY PARTICULARS -->
+  <h2 class="section">A. Company Particulars / Maklumat Syarikat</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Company Name / Nama Syarikat</td>
+      <td class="value" colspan="3"><strong>Aiman Trading Sdn Bhd</strong></td>
+    </tr>
+    <tr>
+      <td class="label">Registration Number / No. Pendaftaran</td>
+      <td class="value">123456-X</td>
+      <td class="label">Company Type / Jenis Syarikat</td>
+      <td class="value">Sdn Bhd (Private Limited)</td>
+    </tr>
+    <tr>
+      <td class="label">Incorporation Date / Tarikh Perbadanan</td>
+      <td class="value">01 January 2010</td>
+      <td class="label">Status / Status</td>
+      <td class="value">Active</td>
+    </tr>
+    <tr>
+      <td class="label">Paid-up Capital / Modal Berbayar</td>
+      <td class="value">RM 500,000.00</td>
+      <td class="label">Financial Year End / Tahun Kewangan</td>
+      <td class="value">31 December</td>
+    </tr>
+    <tr>
+      <td class="label">Registered Address / Alamat Berdaftar</td>
+      <td class="value" colspan="3">
+        No. 12, Jalan Perdagangan 3, Taman Industri,<br>
+        47100 Puchong, Selangor
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Business Address / Alamat Perniagaan</td>
+      <td class="value" colspan="3">
+        No. 12, Jalan Perdagangan 3, Taman Industri,<br>
+        47100 Puchong, Selangor
+      </td>
+    </tr>
+  </table>
+
+  <!-- SECTION B: DIRECTORS -->
+  <h2 class="section">B. Directors / Pengarah</h2>
+  <table class="fields">
+    <tr>
+      <td class="label" style="width:8%;">No.</td>
+      <td class="label" style="width:42%;">Name / Nama</td>
+      <td class="label" style="width:25%;">Designation / Jawatan</td>
+      <td class="label" style="width:25%;">Date Appointed / Tarikh Lantikan</td>
+    </tr>
+    <tr>
+      <td class="value" style="text-align:center;">1</td>
+      <td class="value"><strong>Aiman bin Ismail</strong></td>
+      <td class="value">Director / Pengarah</td>
+      <td class="value">01 January 2010</td>
+    </tr>
+  </table>
+  <p class="note">Total directors on record: 1 (one).</p>
+
+  <!-- SECTION C: SHAREHOLDERS -->
+  <h2 class="section">C. Shareholders / Pemegang Saham</h2>
+  <table class="fields">
+    <tr>
+      <td class="label" style="width:8%;">No.</td>
+      <td class="label" style="width:42%;">Name / Nama</td>
+      <td class="label" style="width:25%;">No. of Shares</td>
+      <td class="label" style="width:25%;">Paid-up / Modal</td>
+    </tr>
+    <tr>
+      <td class="value" style="text-align:center;">1</td>
+      <td class="value">Aiman bin Ismail</td>
+      <td class="value">500,000</td>
+      <td class="value">RM 500,000.00</td>
+    </tr>
+  </table>
+
+  <!-- SECTION D: NATURE OF BUSINESS -->
+  <h2 class="section">D. Nature of Business / Jenis Perniagaan</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Principal Activity / Aktiviti Utama</td>
+      <td class="value" colspan="3">Wholesale and retail trade of general merchandise (MSIC 46900)</td>
+    </tr>
+    <tr>
+      <td class="label">Last Annual Return / Penyata Tahunan Terakhir</td>
+      <td class="value">31 December 2023</td>
+      <td class="label">Last Financial Statement Filed</td>
+      <td class="value">31 December 2023</td>
+    </tr>
+  </table>
+
+  <!-- CERTIFICATION -->
+  <div class="cert-block">
+    <div class="cert-text">
+      I hereby certify that the foregoing particulars are a true extract of the register of companies
+      maintained by the Companies Commission of Malaysia, as at the date of issuance stated above.
+      <br><br>
+      <span style="font-size:8pt; color:#666;">
+        Dokumen ini adalah cetakan komputer dan tidak memerlukan tandatangan basah.
+        This is a computer-generated document and does not require a wet signature.
+      </span>
+      <div class="barcode"></div>
+      <div style="font-family:Arial, sans-serif; font-size:6.8pt; color:#888; letter-spacing:1px; margin-top:2px;">
+        *SME-2024-001*SSM-CR-2024-00187*
+      </div>
+    </div>
+    <div class="signature">
+      <div class="line">
+        <strong>NURUL AIN BINTI HASSAN</strong>
+        Registrar of Companies<br>
+        Companies Commission of Malaysia
+      </div>
+    </div>
+  </div>
+
+  <!-- STAMP -->
+  <div class="stamp">
+    <div class="ring-text">SURUHANJAYA SYARIKAT MALAYSIA</div>
+    <div class="center">CERTIFIED<br>TRUE COPY</div>
+    <div class="date">15 MAY 2024</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>SSM/CR/2024/00187 &nbsp;|&nbsp; Application ID: SME-2024-001</span>
+    <span>Page 1 of 1</span>
+  </div>
+
+</div>
+</body>
+</html>

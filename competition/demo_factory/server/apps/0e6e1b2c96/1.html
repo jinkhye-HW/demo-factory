@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HP Rule Check · AmBank</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url(/d/fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(/d/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root{
+  --red:#E1122D;
+  --ink:#101418;
+  --slate:#5A6473;
+  --hair:#E3E6EA;
+  --canvas:#F4F5F7;
+  --paper:#FFFFFF;
+  --amber:#B26A00;
+  --green:#1F7A4D;
+  --green-bg:#EAF5EE;
+  --red-bg:#FDECEE;
+  --amber-bg:#FBF3E4;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--canvas);
+  -webkit-font-smoothing:antialiased;
+  font-size:14px;
+  overflow:hidden;
+}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;}
+.i{width:16px;height:16px;display:inline-block;vertical-align:-3px;flex:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit;}
+button:disabled{cursor:not-allowed;}
+
+/* ---------- App shell ---------- */
+.app{
+  display:grid;
+  grid-template-columns:264px 1fr 380px;
+  grid-template-rows:1fr 64px;
+  height:100vh;
+  width:100vw;
+}
+
+/* ---------- Left rail: dealer queue ---------- */
+.rail{
+  grid-row:1 / 3;
+  background:var(--canvas);
+  border-right:1px solid var(--hair);
+  display:flex;flex-direction:column;
+  min-height:0;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  padding:18px 18px 14px;
+}
+.brand .wordmark{
+  font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--red);
+  display:flex;align-items:center;gap:7px;
+}
+.brand .wordmark .dot{width:9px;height:9px;border-radius:2px;background:var(--red);}
+.brand .sub{font-size:12.5px;color:var(--slate);font-weight:600;margin-top:1px;}
+.brand .logo-img{height:26px;display:block;}
+
+.rail-head{
+  padding:6px 18px 12px;
+  display:flex;align-items:baseline;justify-content:space-between;
+}
+.rail-head h2{font-size:13px;font-weight:700;margin:0;letter-spacing:-.01em;}
+.rail-head .count{font-size:12.5px;color:var(--slate);font-weight:600;text-align:right;}
+.rail-actions{padding:0 14px 10px;display:flex;gap:8px;}
+.btn-ghost{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:600;color:var(--slate);
+  border:1px solid var(--hair);background:var(--paper);border-radius:8px;
+  padding:7px 8px;transition:.15s;
+}
+.btn-ghost:hover{border-color:#cdd2d8;color:var(--ink);}
+.btn-ghost:disabled{opacity:.55;}
+.btn-ghost.utility{flex:none;border-color:transparent;background:transparent;color:var(--red);font-weight:700;margin-left:auto;}
+.btn-ghost.utility:hover{background:var(--red-bg);border-color:transparent;color:var(--red);}
+
+.queue{flex:1;overflow-y:auto;padding:2px 10px 16px;min-height:0;}
+.qgroup{margin-top:8px;}
+.qgroup-label{
+  font-size:12.5px;font-weight:700;color:var(--slate);text-transform:uppercase;
+  letter-spacing:.04em;padding:9px 8px 6px;display:flex;justify-content:space-between;
+}
+.qgroup-label .code{font-family:"JetBrains Mono",monospace;font-weight:600;color:#8a94a1;letter-spacing:0;}
+.qrow{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 9px;border-radius:8px;cursor:pointer;
+  transition:background .12s;margin-bottom:1px;
+}
+.qrow:hover{background:#e9ebee;}
+.qrow.active{background:var(--paper);box-shadow:0 1px 2px rgba(16,20,24,.06),0 0 0 1px var(--hair);}
+.qrow .qdot{width:8px;height:8px;border-radius:50%;flex:none;background:#C6CCD4;}
+.qrow .qdot.fail{background:var(--red);}
+.qrow .qdot.pass{background:var(--green);}
+.qrow .qdot.review{background:var(--amber);}
+.qrow .qdot.busy{background:var(--amber);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:.35;}50%{opacity:1;}}
+.qrow .qmain{flex:1;min-width:0;}
+.qrow .qref{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;letter-spacing:-.01em;}
+.qrow .qname{font-size:12.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+.qrow .qtime{font-size:12.5px;color:#8a94a1;font-family:"JetBrains Mono",monospace;flex:none;}
+.qrow.returned{opacity:.6;}
+.qrow.returned .qref{text-decoration:line-through;}
+.qrow .qchip{font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-bg);border-radius:999px;padding:3px 8px;flex:none;}
+
+/* ---------- Centre: dossier ---------- */
+.center{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--paper);}
+.dossier{flex:1;overflow-y:auto;min-height:0;}
+
+.applicant-band{
+  padding:20px 28px 18px;border-bottom:1px solid var(--hair);
+  display:flex;align-items:flex-start;gap:18px;
+}
+.applicant-band .ab-main{flex:1;min-width:0;}
+.ab-eyebrow{font-size:12.5px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+.ab-name{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+.ab-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--slate);}
+.ab-meta b{color:var(--ink);font-weight:600;}
+.ab-meta .mono{color:var(--ink);font-weight:600;}
+.ab-status{
+  flex:none;align-self:flex-start;padding:7px 12px;border-radius:999px;
+  font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px;
+  background:var(--canvas);color:var(--slate);border:1px solid var(--hair);
+}
+.ab-status.fail{background:var(--red-bg);color:var(--red);border-color:#f6cdd3;}
+.ab-status.pass{background:var(--green-bg);color:var(--green);border-color:#cbe6d6;}
+.ab-status.review{background:var(--amber-bg);color:var(--amber);border-color:#f0dcb8;}
+
+/* tabs */
+.docs-wrap{padding:0 28px 24px;}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--hair);margin-bottom:0;}
+.tab{
+  display:flex;align-items:center;gap:7px;
+  padding:12px 14px;font-size:13.5px;font-weight:600;color:var(--slate);
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:.12s;
+}
+.tab:hover{color:var(--ink);}
+.tab.active{color:var(--ink);border-bottom-color:var(--red);}
+.tab .i{width:15px;height:15px;color:var(--slate);}
+.tab.active .i{color:var(--red);}
+
+.doc-pane{padding-top:16px;display:grid;grid-template-columns:minmax(220px,300px) minmax(520px,1fr);gap:20px;align-items:start;}
+.facts{display:flex;flex-direction:column;gap:0;}
+.fact{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:10px 12px;border-radius:8px;transition:background .2s,box-shadow .2s;
+}
+.fact+.fact{border-top:1px solid #f0f2f4;}
+.fact .flabel{font-size:13px;color:var(--slate);font-weight:500;}
+.fact .fval{font-size:14px;font-weight:600;text-align:right;}
+.fact .fval.mono{font-family:"JetBrains Mono",monospace;}
+.fact.flash{background:#fff6d9;box-shadow:0 0 0 1px #f0dcb8;}
+.fact .flag{display:inline-flex;align-items:center;gap:5px;color:var(--red);font-weight:700;}
+.fact .flag .i{width:14px;height:14px;}
+
+.thumb{
+  border:1px solid var(--hair);border-radius:8px;overflow:hidden;background:#fff;
+  position:relative;transition:box-shadow .2s,transform .2s;
+}
+.thumb.flash{box-shadow:0 0 0 2px var(--red);}
+.thumb-head{font-size:12.5px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;padding:7px 9px;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;align-items:center;}
+.thumb-head .pdf-link{font-size:12.5px;color:var(--red);font-weight:700;text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:3px;}
+.thumb-head .pdf-link .i{width:12px;height:12px;}
+.docview{overflow:hidden;height:max(560px,calc(100vh - 330px));background:#e9ebee;}
+.docview iframe{width:794px;border:0;display:block;}
+
+/* upload */
+.upload-zone{margin-top:14px;border:1px dashed #cdd2d8;border-radius:8px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fafbfc;}
+.upload-zone .uz-text{font-size:12.5px;color:var(--slate);}.upload-zone .uz-text b{color:var(--ink);font-weight:600;}
+.btn-upload{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);border:1px solid var(--hair);background:var(--paper);border-radius:7px;padding:7px 11px;transition:.15s;}
+.btn-upload:hover{border-color:#cdd2d8;}
+.btn-upload .i{width:14px;height:14px;}
+
+/* ---------- Right: rule check ---------- */
+.right{
+  border-left:1px solid var(--hair);background:var(--paper);
+  display:flex;flex-direction:column;min-height:0;
+}
+.right-head{padding:18px 22px 14px;border-bottom:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;}
+.right-head h2{font-size:15px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;}
+.right-head .ver{font-size:12.5px;color:#8a94a1;font-family:"JetBrains Mono",monospace;font-weight:500;}
+.right-body{flex:1;overflow-y:auto;padding:0;min-height:0;}
+
+.empty-check{
+  padding:40px 26px;text-align:center;color:var(--slate);
+}
+.empty-check .ec-icon{width:44px;height:44px;border-radius:12px;background:var(--canvas);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.empty-check .ec-icon .i{width:22px;height:22px;color:#9aa3ad;}
+.empty-check h3{font-size:14px;color:var(--ink);margin:0 0 5px;font-weight:700;}
+.empty-check p{font-size:13px;margin:0 0 18px;line-height:1.5;}
+.btn-run{
+  display:inline-flex;align-items:center;gap:8px;background:var(--paper);color:var(--ink);border:1px solid #cdd2d8;
+  font-weight:600;font-size:13px;padding:10px 16px;border-radius:8px;transition:.15s;
+}
+.btn-run:hover{background:var(--canvas);border-color:#b3bac2;}
+.btn-run:disabled{opacity:.6;}
+.btn-run .i{width:15px;height:15px;}
+
+.pending-check{padding:16px 18px 22px;}
+.pending-check .pc-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.04em;margin:0 4px 12px;}
+.pending-check .pc-head .i{width:14px;height:14px;color:#9aa3ad;}
+.pending-check .pc-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.pending-check .pc-row{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px dashed var(--hair);border-radius:10px;background:#fafbfc;}
+.pending-check .pc-row .ch-id{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:#b3bac2;}
+.pending-check .pc-row .pc-rule{flex:1;font-size:13px;color:#8a94a1;}
+.pending-check .pc-row .pc-dot{width:9px;height:9px;border-radius:50%;background:#dfe3e8;flex:none;}
+.pending-check .btn-run{width:100%;justify-content:center;}
+
+.returned-state{padding:40px 26px;text-align:center;color:var(--slate);}
+.returned-state .rs-icon{width:52px;height:52px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.returned-state .rs-icon .i{width:26px;height:26px;color:var(--green);}
+.returned-state h3{font-size:15px;color:var(--ink);margin:0 0 6px;font-weight:700;}
+.returned-state p{font-size:13px;margin:0;line-height:1.5;}
+
+.running{padding:34px 26px;text-align:center;color:var(--slate);}
+.running .spin{width:26px;height:26px;border:2.5px solid var(--hair);border-top-color:var(--red);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.running p{font-size:13px;margin:0;}
+
+.err-box{padding:26px;text-align:center;}
+.err-box .i{width:26px;height:26px;color:var(--amber);margin-bottom:10px;}
+.err-box p{font-size:13px;color:var(--slate);margin:0 0 14px;line-height:1.5;}
+
+/* verdicts */
+.verdict-summary{padding:14px 22px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:10px;}
+.verdict-summary .vs-text{font-size:13px;color:var(--slate);line-height:1.4;}
+.verdict-summary .vs-text b{color:var(--ink);}
+
+.checks{padding:14px 18px 8px;}
+.checks-label{font-size:12.5px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;margin:0 4px 10px;display:flex;align-items:center;gap:6px;}
+.checks-label .i{width:13px;height:13px;}
+
+.check{
+  border:1px solid var(--hair);border-radius:10px;margin-bottom:10px;overflow:hidden;
+  background:var(--paper);
+}
+.check.fail{border-color:#f3ccd2;}
+.check .ch-top{display:flex;align-items:center;gap:9px;padding:11px 13px;}
+.check .ch-id{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;color:#9aa3ad;}
+.check .ch-rule{flex:1;font-size:13px;font-weight:600;line-height:1.3;}
+.check .ch-mark{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+.check .ch-mark .i{width:13px;height:13px;}
+.check .ch-mark.fail{background:var(--red-bg);color:var(--red);}
+.check .ch-mark.pass{background:var(--green-bg);color:var(--green);}
+.check .ch-mark.unknown{background:var(--canvas);color:#9aa3ad;}
+
+.check.lead{padding:0;}
+.check.lead .lead-body{padding:16px 16px 14px;}
+.check.lead .lead-num{font-family:"JetBrains Mono",monospace;font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--red);}
+.check.lead .lead-cap{font-size:13px;color:var(--slate);margin-top:5px;}
+.check.lead .lead-cap b{color:var(--ink);}
+
+/* bar drawing */
+.draw{padding:0 13px 12px;}
+.bar{position:relative;height:8px;border-radius:4px;background:#eef0f2;margin:6px 0 4px;overflow:visible;}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--red);}
+.bar .fill.pass{background:var(--green);}
+.bar .limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px;}
+.bar .limit::after{content:attr(data-l);position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:12.5px;font-weight:700;color:var(--slate);white-space:nowrap;font-family:"JetBrains Mono",monospace;}
+.bar-scale{display:flex;justify-content:space-between;font-size:12.5px;color:#9aa3ad;font-family:"JetBrains Mono",monospace;}
+
+.compare{display:flex;flex-direction:column;gap:4px;padding:0 13px 12px;}
+.compare .cmp-val{font-size:12.5px;display:flex;gap:8px;align-items:baseline;}
+.compare .cmp-tag{font-size:12.5px;font-weight:700;color:#9aa3ad;text-transform:uppercase;letter-spacing:.04em;width:60px;flex:none;}
+.compare .cmp-val .mono{font-weight:600;}
+.compare .cmp-val.diff .mono{color:var(--red);background:var(--red-bg);padding:1px 5px;border-radius:4px;}
+
+.evidence{font-size:12.5px;color:var(--slate);padding:0 13px 12px;font-family:"JetBrains Mono",monospace;}
+.lead-src{display:flex;align-items:center;gap:9px;margin:0 16px 14px;padding:9px 11px;border-radius:8px;background:#fdf3f4;border:1px solid #f3ccd2;}
+.lead-src .ls-tag{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--red);background:#fff;border:1px solid #f3ccd2;border-radius:5px;padding:2px 6px;flex:none;}
+.lead-src .ls-line{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink);line-height:1.3;}
+.lead-src .ls-line b{font-weight:700;}
+
+.ai-words{padding:6px 18px 18px;}
+.ai-words .aw-label{font-size:12.5px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.06em;margin:8px 4px 8px;display:flex;align-items:center;gap:6px;}
+.ai-words .aw-label .i{width:13px;height:13px;color:var(--red);}
+.ai-words .aw-summary{font-size:13px;line-height:1.5;color:var(--ink);padding:0 4px 10px;}
+.ai-words ul{margin:0;padding:0 4px;list-style:none;}
+.ai-words li{font-size:12.5px;line-height:1.45;color:var(--slate);padding:6px 0 6px 18px;position:relative;border-top:1px solid #f0f2f4;}
+.ai-words li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--red);}
+.agent-note{font-size:12.5px;color:#9aa3ad;padding:10px 4px 0;display:flex;align-items:center;gap:5px;}
+.agent-note .i{width:12px;height:12px;}
+
+/* ---------- Footer ---------- */
+.footer{
+  grid-column:2 / 4;grid-row:2;
+  border-top:1px solid var(--hair);background:var(--paper);
+  display:flex;align-items:center;gap:14px;padding:0 22px;
+}
+.footer .note-field{
+  flex:1;display:flex;align-items:center;gap:8px;
+  border:1px solid var(--hair);border-radius:8px;padding:0 12px;height:40px;background:#fafbfc;
+}
+.footer .note-field .i{width:15px;height:15px;color:#9aa3ad;}
+.footer .note-field input{border:none;background:none;outline:none;font-family:inherit;font-size:13px;color:var(--ink);width:100%;}
+.footer .note-field input::placeholder{color:#9aa3ad;}
+.btn-hold{
+  display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;
+  font-weight:700;font-size:13.5px;padding:0 18px;height:40px;border-radius:8px;transition:.15s;
+}
+.btn-hold:hover{background:#c60f27;}
+.btn-hold:disabled{background:#e6e8eb;color:#9aa3ad;}
+.btn-hold .i{width:16px;height:16px;}
+.btn-send{
+  display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--slate);
+  font-weight:600;font-size:13px;padding:0 16px;height:40px;border-radius:8px;border:1px solid var(--hair);transition:.15s;
+}
+.btn-send:hover:not(:disabled){border-color:#cdd2d8;color:var(--ink);}
+.btn-send:disabled{opacity:.5;}
+.btn-send .i{width:15px;height:15px;}
+
+/* ---------- Return sheet modal ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(16,20,24,.32);z-index:50;
+  display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(1px);
+}
+.overlay.show{display:flex;}
+.sheet{
+  width:560px;max-height:86vh;background:var(--paper);border-radius:14px 14px 0 0;
+  box-shadow:0 -12px 60px rgba(16,20,24,.28);display:flex;flex-direction:column;overflow:hidden;
+  animation:sheetUp .22s ease-out;
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.6;}to{transform:translateY(0);opacity:1;}}
+.sheet-head{padding:20px 22px 14px;border-bottom:1px solid var(--hair);}
+.sheet-head .sh-eyebrow{font-size:12.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.sheet-head h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em;}
+.sheet-head p{margin:6px 0 0;font-size:12.5px;color:var(--slate);line-height:1.4;}
+.sheet-body{padding:16px 22px;overflow-y:auto;}
+.sheet-body .sb-label{font-size:12.5px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+.sheet-body .sb-msg{font-size:13.5px;line-height:1.5;color:var(--ink);background:#fafbfc;border:1px solid var(--hair);border-radius:9px;padding:11px 13px;margin-bottom:14px;}
+.tick-line{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0f2f4;}
+.tick-line:last-child{border-bottom:none;}
+.tick-line .cb{width:18px;height:18px;border-radius:5px;border:1.5px solid #cdd2d8;flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:.12s;}
+.tick-line .cb.on{background:var(--red);border-color:var(--red);}
+.tick-line .cb .i{width:12px;height:12px;color:#fff;opacity:0;}
+.tick-line .cb.on .i{opacity:1;}
+.tick-line .tl-text{font-size:13px;line-height:1.4;color:var(--ink);cursor:pointer;}
+.tick-line .tl-text small{display:block;color:var(--slate);font-size:12.5px;margin-top:1px;}
+.sheet-foot{padding:14px 22px;border-top:1px solid var(--hair);display:flex;justify-content:flex-end;gap:10px;}
+.btn-cancel{font-size:13px;font-weight:600;color:var(--slate);padding:9px 14px;border-radius:8px;}
+.btn-cancel:hover{background:var(--canvas);}
+.btn-confirm{display:flex;align-items:center;gap:7px;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:9px 16px;border-radius:8px;}
+.btn-confirm:hover{background:#c60f27;}
+.btn-confirm .i{width:15px;height:15px;}
+
+/* toast-ish inline banner for returned */
+.returned-banner{
+  margin:14px 28px 0;padding:11px 14px;border-radius:9px;background:var(--green-bg);
+  border:1px solid #cbe6d6;display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--green);font-weight:600;
+}
+.returned-banner .i{width:15px;height:15px;}
+
+/* sample label */
+.sample-label{
+  position:fixed;bottom:70px;left:12px;z-index:20;
+  font-size:10.5px;font-weight:600;color:#9aa3ad;background:rgba(255,255,255,.7);
+  padding:3px 8px;border-radius:5px;border:1px solid var(--hair);letter-spacing:.02em;
+}
+
+/* scrollbars */
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-thumb{background:#d3d8de;border-radius:5px;border:2px solid transparent;background-clip:padding-box;}
+::-webkit-scrollbar-thumb:hover{background:#bcc3cb;background-clip:padding-box;}
+
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-circle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 2H8.6a2 2 0 0 0-2 2v12.5a2 2 0 0 0 2 2h9.8a2 2 0 0 0 2-2V6.5z"/><path d="M15.5 2v4.5H20"/><path d="M3 7.5v11a2 2 0 0 0 2 2h9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-loader-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+    <symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h10"/><path d="M11 12h10"/><path d="M11 18h10"/><polyline points="3 6 4.5 7.5 7 5"/><polyline points="3 12 4.5 13.5 7 11"/><polyline points="3 18 4.5 19.5 7 17"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 15 14"/></symbol>
+    <symbol id="i-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><line x1="10" y1="6" x2="14" y2="6"/><line x1="10" y1="10" x2="14" y2="10"/><line x1="10" y1="14" x2="14" y2="14"/><line x1="10" y1="18" x2="14" y2="18"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="brand">
+      <div>
+        <div class="wordmark"><span class="dot"></span>AmBank</div>
+        <div class="sub">Hire Purchase Ops</div>
+      </div>
+    </div>
+    <div class="rail-head">
+      <h2>Dealer queue · Monday batch</h2>
+      <span class="count" id="qcount">8</span>
+    </div>
+    <div class="rail-actions">
+      <button class="btn-ghost" id="btnAll"><svg class="i"><use href="#i-list-checks"/></svg>All applications</button>
+      <button class="btn-ghost utility" id="btnCheckAll"><svg class="i"><use href="#i-sparkles"/></svg>Check all</button>
+    </div>
+    <div class="queue" id="queue"></div>
+  </aside>
+
+  <!-- CENTRE -->
+  <main class="center">
+    <div class="dossier" id="dossier"></div>
+  </main>
+
+  <!-- RIGHT -->
+  <aside class="right">
+    <div class="right-head">
+      <h2><svg class="i" style="color:var(--red)"><use href="#i-shield-check"/></svg>Rule check</h2>
+      <span class="ver" id="ruleVer">HP-RULES v2.4</span>
+    </div>
+    <div class="right-body" id="rightBody"></div>
+  </aside>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="note-field">
+      <svg class="i"><use href="#i-pencil"/></svg>
+      <input id="noteInput" type="text" placeholder="Add a note for credit or the dealer…">
+    </div>
+    <button class="btn-send" id="btnSend" disabled><svg class="i"><use href="#i-send"/></svg>Send to credit</button>
+    <button class="btn-hold" id="btnHold"><svg class="i"><use href="#i-arrow-left"/></svg>Hold credit submission</button>
+  </div>
+</div>
+
+<div class="sample-label">Sample data</div>
+
+<!-- RETURN SHEET -->
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sh-eyebrow">Return to dealer</div>
+      <h3 id="sheetTitle">Flag file back to dealer</h3>
+      <p id="sheetSub">These failed checks will be sent as the dealer's message. Untick anything that should not be raised.</p>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot">
+      <button class="btn-cancel" id="btnCancel">Cancel</button>
+      <button class="btn-confirm" id="btnConfirm"><svg class="i"><use href="#i-arrow-left"/></svg>Return file</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const DEALERS = {
+  "D-MLK-07": { name: "Melaka Auto Traders", city: "Melaka" },
+  "D-KL-14":  { name: "Setapak Motor Sdn Bhd", city: "Kuala Lumpur" },
+  "D-PJ-03":  { name: "Petaling Jaya Wheels", city: "Petaling Jaya" },
+  "D-JB-22":  { name: "Johor Bahru Autohaus", city: "Johor Bahru" }
+};
+
+const APPS = [
+  {
+    ref: "HP-2024-1187", dealer: "D-MLK-07", submitted: "08:14",
+    name: "Nurul Aisyah binti Kamarudin", ic: "880312-14-5521", dob: "12 March 1988",
+    product: "Honda City 1.5 V", hero: true,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Nurul Aisyah Kamarudin",
+      "Applicant Full Name (as per booking form)": "Nurul Aisyah binti Kamarudin",
+      "MyKad Number": "880312-14-5521",
+      "Date of Birth": "12 March 1988",
+      "Payslip Employer": "AmBank",
+      "Payslip Net Pay": "RM 4,200.00 per month",
+      "Monthly Commitments": "RM 2,856",
+      "Debt Service Ratio (DSR)": "68%",
+      "Car Price": "RM 95,000",
+      "Loan Amount": "RM 89,300",
+      "Loan-to-Value (LTV) Ratio": "94%",
+      "Tenure": "84 months",
+      "Age at Tenure End": "61",
+      "Booking Form Applicant Name": "Nurul Aisyah binti Kamarudin",
+      "Booking Form Car Price": "RM 95,000",
+      "Booking Form Loan Amount": "RM 89,300",
+      "Booking Form Tenure": "84 months",
+      "Reference Number": "HP-2024-1187"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  },
+  {
+    ref: "HP-2024-1188", dealer: "D-KL-14", submitted: "08:22",
+    name: "Muhammad Faiz bin Roslan", ic: "910726-10-5813", dob: "26 July 1991",
+    product: "Perodua Bezza 1.3 X", hero: false,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Muhammad Faiz bin Roslan",
+      "MyKad Number": "910726-10-5813",
+      "Date of Birth": "26 July 1991",
+      "Payslip Employer": "Tenaga Nasional Berhad",
+      "Payslip Net Pay": "RM 5,600.00 per month",
+      "Monthly Commitments": "RM 2,100",
+      "Debt Service Ratio (DSR)": "38%",
+      "Car Price": "RM 44,000",
+      "Loan Amount": "RM 38,500",
+      "Loan-to-Value (LTV) Ratio": "88%",
+      "Tenure": "60 months",
+      "Age at Tenure End": "38",
+      "Booking Form Applicant Name": "Muhammad Faiz bin Roslan",
+      "Booking Form Car Price": "RM 44,000",
+      "Booking Form Loan Amount": "RM 38,500",
+      "Booking Form Tenure": "60 months",
+      "Reference Number": "HP-2024-1188"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  },
+  {
+    ref: "HP-2024-1189", dealer: "D-PJ-03", submitted: "08:31",
+    name: "Tan Wei Ling", ic: "950214-14-6620", dob: "14 February 1995",
+    product: "Toyota Vios 1.5 G", hero: false,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Tan Wei Ling",
+      "MyKad Number": "950214-14-6620",
+      "Date of Birth": "14 February 1995",
+      "Payslip Employer": "Maybank",
+      "Payslip Net Pay": "RM 6,800.00 per month",
+      "Monthly Commitments": "RM 2,400",
+      "Debt Service Ratio (DSR)": "35%",
+      "Car Price": "RM 88,000",
+      "Loan Amount": "RM 79,200",
+      "Loan-to-Value (LTV) Ratio": "90%",
+      "Tenure": "84 months",
+      "Age at Tenure End": "36",
+      "Booking Form Applicant Name": "Tan Wei Ling",
+      "Booking Form Car Price": "RM 88,000",
+      "Booking Form Loan Amount": "RM 79,200",
+      "Booking Form Tenure": "84 months",
+      "Reference Number": "HP-2024-1189"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  },
+  {
+    ref: "HP-2024-1190", dealer: "D-JB-22", submitted: "08:44",
+    name: "Ahmad Zulkifli bin Hassan", ic: "780519-01-5537", dob: "19 May 1978",
+    product: "Proton X50 1.5 TGDi", hero: false,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Ahmad Zulkifli bin Hassan",
+      "MyKad Number": "780519-01-5537",
+      "Date of Birth": "19 May 1978",
+      "Payslip Employer": "Petronas Dagangan",
+      "Payslip Net Pay": "RM 7,900.00 per month",
+      "Monthly Commitments": "RM 4,900",
+      "Debt Service Ratio (DSR)": "62%",
+      "Car Price": "RM 108,000",
+      "Loan Amount": "RM 92,000",
+      "Loan-to-Value (LTV) Ratio": "85%",
+      "Tenure": "84 months",
+      "Age at Tenure End": "53",
+      "Booking Form Applicant Name": "Ahmad Zulkifli bin Hassan",
+      "Booking Form Car Price": "RM 108,000",
+      "Booking Form Loan Amount": "RM 92,000",
+      "Booking Form Tenure": "84 months",
+      "Reference Number": "HP-2024-1190"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  },
+  {
+    ref: "HP-2024-1191", dealer: "D-MLK-07", submitted: "08:52",
+    name: "Siti Nurhaliza binti Omar", ic: "920908-04-5548", dob: "8 September 1992",
+    product: "Honda HR-V 1.5 E", hero: false,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Siti Nurhaliza binti Omar",
+      "MyKad Number": "920908-04-5548",
+      "Date of Birth": "8 September 1992",
+      "Payslip Employer": "Telekom Malaysia",
+      "Payslip Net Pay": "RM 5,200.00 per month",
+      "Monthly Commitments": "RM 1,800",
+      "Debt Service Ratio (DSR)": "35%",
+      "Car Price": "RM 92,000",
+      "Loan Amount": "RM 82,800",
+      "Loan-to-Value (LTV) Ratio": "90%",
+      "Tenure": "72 months",
+      "Age at Tenure End": "38",
+      "Booking Form Applicant Name": "Siti Nurhaliza binti Omar",
+      "Booking Form Car Price": "RM 92,000",
+      "Booking Form Loan Amount": "RM 82,800",
+      "Booking Form Tenure": "72 months",
+      "Reference Number": "HP-2024-1191"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  },
+  {
+    ref: "HP-2024-1192", dealer: "D-KL-14", submitted: "09:03",
+    name: "Lim Chee Keong", ic: "850617-10-5571", dob: "17 June 1985",
+    product: "Mazda CX-5 2.0 G", hero: false,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Lim Chee Keong",
+      "MyKad Number": "850617-10-5571",
+      "Date of Birth": "17 June 1985",
+      "Payslip Employer": "Genting Malaysia",
+      "Payslip Net Pay": "RM 8,400.00 per month",
+      "Monthly Commitments": "RM 3,100",
+      "Debt Service Ratio (DSR)": "37%",
+      "Car Price": "RM 136,000",
+      "Loan Amount": "RM 122,400",
+      "Loan-to-Value (LTV) Ratio": "90%",
+      "Tenure": "84 months",
+      "Age at Tenure End": "45",
+      "Booking Form Applicant Name": "Lim Chee Keong",
+      "Booking Form Car Price": "RM 136,000",
+      "Booking Form Loan Amount": "RM 122,400",
+      "Booking Form Tenure": "84 months",
+      "Reference Number": "HP-2024-1192"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  },
+  {
+    ref: "HP-2024-1193", dealer: "D-PJ-03", submitted: "09:11",
+    name: "Kavitha a/p Ramasamy", ic: "890427-14-5602", dob: "27 April 1989",
+    product: "Perodua Ativa 1.0 AV", hero: false,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Kavitha a/p Ramasamy",
+      "MyKad Number": "890427-14-5602",
+      "Date of Birth": "27 April 1989",
+      "Payslip Employer": "CIMB Bank",
+      "Payslip Net Pay": "RM 6,100.00 per month",
+      "Monthly Commitments": "RM 2,000",
+      "Debt Service Ratio (DSR)": "33%",
+      "Car Price": "RM 66,000",
+      "Loan Amount": "RM 59,400",
+      "Loan-to-Value (LTV) Ratio": "90%",
+      "Tenure": "60 months",
+      "Age at Tenure End": "40",
+      "Booking Form Applicant Name": "Kavitha a/p Ramasamy",
+      "Booking Form Car Price": "RM 66,000",
+      "Booking Form Loan Amount": "RM 59,400",
+      "Booking Form Tenure": "60 months",
+      "Reference Number": "HP-2024-1193"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  },
+  {
+    ref: "HP-2024-1194", dealer: "D-JB-22", submitted: "09:26",
+    name: "Wong Mei Fang", ic: "830105-01-6644", dob: "5 January 1983",
+    product: "Nissan Almera 1.0 VLT", hero: false,
+    facts: {
+      "Applicant Full Name (as per MyKad)": "Wong Mei Fang",
+      "MyKad Number": "830105-01-6644",
+      "Date of Birth": "5 January 1983",
+      "Payslip Employer": "DHL Express Malaysia",
+      "Payslip Net Pay": "RM 5,900.00 per month",
+      "Monthly Commitments": "RM 2,300",
+      "Debt Service Ratio (DSR)": "39%",
+      "Car Price": "RM 73,000",
+      "Loan Amount": "RM 65,700",
+      "Loan-to-Value (LTV) Ratio": "90%",
+      "Tenure": "84 months",
+      "Age at Tenure End": "47",
+      "Booking Form Applicant Name": "Wong Mei Fang",
+      "Booking Form Car Price": "RM 73,000",
+      "Booking Form Loan Amount": "RM 65,700",
+      "Booking Form Tenure": "84 months",
+      "Reference Number": "HP-2024-1194"
+    },
+    docs: [
+      { key: "payslip", name: "Payslip", icon: "receipt" },
+      { key: "ic_copy", name: "MyKad (IC) copy", icon: "user" },
+      { key: "booking_form", name: "Vehicle booking form", icon: "file-text" }
+    ],
+    status: "unchecked"
+  }
+];
+
+/* ============ STATE ============ */
+const state = {
+  current: APPS[0].ref,
+  activeDoc: 0,
+  results: {},      // ref -> {result, checks, verdict, issues, summary, dsr,...}
+  running: {},      // ref -> bool
+  errors: {},       // ref -> message
+  uploads: {},      // ref -> [doc]
+  returned: {},     // ref -> true
+  checkAllRunning: false
+};
+
+/* ============ HELPERS ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getApp = ref => APPS.find(a => a.ref === ref);
+const fmtRM = n => "RM " + Number(n).toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
+
+function statusOf(ref){
+  if(state.returned[ref]) return "returned";
+  const r = state.results[ref];
+  if(!r) return "unchecked";
+  return r.verdict; // pass | needs_action | review
+}
+function statusDotClass(ref){
+  const s = statusOf(ref);
+  if(state.running[ref]) return "busy";
+  if(s === "needs_action") return "fail";
+  if(s === "pass") return "pass";
+  if(s === "review") return "review";
+  return "";
+}
+
+/* ============ RENDER QUEUE ============ */
+function renderQueue(){
+  const q = $("#queue");
+  const groups = {};
+  APPS.forEach(a => {
+    (groups[a.dealer] = groups[a.dealer] || []).push(a);
+  });
+  let html = "";
+  Object.keys(groups).forEach(code => {
+    const d = DEALERS[code];
+    html += `<div class="qgroup"><div class="qgroup-label"><span>${esc(d.name)}</span><span class="code">${esc(code)}</span></div>`;
+    groups[code].forEach(a => {
+      const dot = statusDotClass(a.ref);
+      const active = a.ref === state.current ? " active" : "";
+      const ret = state.returned[a.ref];
+      html += `<div class="qrow${active}${ret?' returned':''}" data-ref="${a.ref}">
+        <span class="qdot ${dot}"></span>
+        <div class="qmain">
+          <div class="qref">${esc(a.ref)}</div>
+          <div class="qname">${esc(a.name)}</div>
+        </div>
+        ${ret ? `<span class="qchip">Returned</span>` : `<span class="qtime">${esc(a.submitted)}</span>`}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  q.innerHTML = html;
+  const remaining = APPS.filter(a => !state.returned[a.ref]).length;
+  $("#qcount").textContent = remaining;
+  if(remaining !== APPS.length){
+    const done = APPS.length - remaining;
+    $("#qcount").textContent = `${remaining} left · ${done} returned`;
+    $("#qcount").style.fontSize = "12.5px";
+  }
+  q.querySelectorAll(".qrow").forEach(row => {
+    row.addEventListener("click", () => selectApp(row.dataset.ref));
+  });
+}
+
+/* ============ RENDER DOSSIER ============ */
+function renderDossier(){
+  const a = getApp(state.current);
+  const st = statusOf(a.ref);
+  const statusLabel = {unchecked:"Not checked", pass:"Pass", needs_action:"Needs action", review:"Review", returned:"Returned to dealer"}[st];
+  const statusCls = {pass:"pass", needs_action:"fail", review:"review", returned:"pass"}[st] || "";
+  const dealer = DEALERS[a.dealer];
+
+  let html = `<div class="applicant-band">
+    <div class="ab-main">
+      <div class="ab-eyebrow">Hire purchase application</div>
+      <div class="ab-name">${esc(a.name)}</div>
+      <div class="ab-meta">
+        <span class="mono">${esc(a.ref)}</span>
+        <span><b>${esc(dealer.name)}</b> · ${esc(a.dealer)}</span>
+        <span>${esc(a.product)}</span>
+        <span>Submitted <b>${esc(a.submitted)}</b></span>
+      </div>
+    </div>
+    <div class="ab-status ${statusCls}">${statusIcon(st)}${statusLabel}</div>
+  </div>`;
+
+  if(state.returned[a.ref]){
+    html += `<div class="returned-banner"><svg class="i"><use href="#i-circle-check"/></svg>File returned to ${esc(dealer.name)} — credit submission held.</div>`;
+  }
+
+  // tabs
+  const docs = a.docs.concat(state.uploads[a.ref] || []);
+  html += `<div class="docs-wrap"><div class="tabs">`;
+  docs.forEach((d, i) => {
+    html += `<button class="tab${i===state.activeDoc?' active':''}" data-doc="${i}"><svg class="i"><use href="#i-${d.icon||'file-text'}"/></svg>${esc(d.name)}</button>`;
+  });
+  html += `</div>`;
+
+  const doc = docs[state.activeDoc] || docs[0];
+  html += `<div class="doc-pane">
+    <div class="facts" id="factsPane">${renderFacts(a, doc && doc.key)}</div>
+    <div class="thumb" id="thumbPane">
+      <div class="thumb-head"><span>${esc(doc.name)}</span>${doc.pdf ? `<a class="pdf-link" href="docs/${doc.key}.pdf" target="_blank"><svg class="i"><use href="#i-download"/></svg>PDF</a>` : (doc.uploaded ? `<a class="pdf-link" href="docs/${doc.key}.pdf" target="_blank"><svg class="i"><use href="#i-download"/></svg>PDF</a>` : `<a class="pdf-link" href="docs/${doc.key}.pdf" target="_blank"><svg class="i"><use href="#i-download"/></svg>PDF</a>`)}</div>
+      <div class="docview" id="docview"><iframe src="docs/${doc.key}.html" title="${esc(doc.name)}"></iframe></div>
+    </div>
+  </div>`;
+
+  // upload zone
+  html += `<div class="upload-zone">
+    <div class="uz-text"><b>Upload document</b> — bring the dealer's own file (PDF, Word, text or photo).</div>
+    <button class="btn-upload" id="btnUpload"><svg class="i"><use href="#i-upload"/></svg>Upload document</button>
+    <input type="file" id="fileInput" style="display:none" accept=".pdf,.doc,.docx,.txt,image/*">
+  </div>`;
+
+  html += `</div>`;
+  $("#dossier").innerHTML = html;
+
+  // wire tabs
+  document.querySelectorAll(".tab").forEach(t => {
+    t.addEventListener("click", () => { state.activeDoc = +t.dataset.doc; renderDossier(); });
+  });
+  // wire upload
+  $("#btnUpload").addEventListener("click", () => $("#fileInput").click());
+  $("#fileInput").addEventListener("change", handleUpload);
+  // scale iframe
+  requestAnimationFrame(scaleDocview);
+
+  renderRight();
+  renderFooter();
+}
+
+function statusIcon(st){
+  if(st === "pass" || st === "returned") return `<svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>`;
+  if(st === "needs_action") return `<svg class="i" style="width:14px;height:14px"><use href="#i-x"/></svg>`;
+  if(st === "review") return `<svg class="i" style="width:14px;height:14px"><use href="#i-triangle-alert"/></svg>`;
+  return `<svg class="i" style="width:14px;height:14px"><use href="#i-clock"/></svg>`;
+}
+
+function renderFacts(a, docKey){
+  const r = state.results[a.ref];
+  const failing = new Set();
+  if(r && r.checks){
+    r.checks.forEach(c => {
+      if(c.result === "fail"){
+        if(c.id === "R1") failing.add("Debt Service Ratio (DSR)");
+        if(c.id === "R2") failing.add("Loan-to-Value (LTV) Ratio");
+        if(c.id === "R3" || c.id === "R4") failing.add("Age at Tenure End");
+        if(c.id === "R5"){ failing.add("Applicant Full Name (as per MyKad)"); failing.add("Applicant Full Name (as per booking form)"); }
+      }
+    });
+  }
+  const match = {
+    payslip: k => /^Payslip /.test(k) || k === "Monthly Commitments" || k === "Debt Service Ratio (DSR)",
+    ic_copy: k => /MyKad|Applicant Full Name \(as per MyKad\)|Date of Birth/.test(k) && !/booking/i.test(k),
+    booking_form: k => /^Booking Form /.test(k) || k === "Car Price" || k === "Loan Amount" || k === "Loan-to-Value (LTV) Ratio" || k === "Tenure" || k === "Age at Tenure End"
+  };
+  const filter = match[docKey] || (() => true);
+  let html = "";
+  Object.keys(a.facts).forEach(k => {
+    if(docKey && !filter(k)) return;
+    const v = a.facts[k];
+    const isFlag = failing.has(k);
+    const isMono = /MyKad|Reference|RM|DSR|Ratio|Tenure|Age|Price|Amount|Commitments/.test(k) || /^HP-/.test(v);
+    html += `<div class="fact" data-field="${esc(k)}">
+      <span class="flabel">${esc(k)}</span>
+      <span class="fval ${isMono?'mono':''}">${isFlag?'<span class="flag"><svg class="i"><use href="#i-triangle-alert"/></svg>':''}${esc(v)}${isFlag?'</span>':''}</span>
+    </div>`;
+  });
+  return html;
+}
+
+function scaleDocview(){
+  const view = $("#docview");
+  if(!view) return;
+  const frame = view.querySelector("iframe");
+  if(!frame) return;
+  const k = view.clientWidth / 794;
+  frame.style.zoom = k;
+  frame.style.height = (view.clientHeight / k) + "px";
+}
+window.addEventListener("resize", scaleDocview);
+
+/* ============ RENDER RIGHT (RULE CHECK) ============ */
+function renderRight(){
+  const a = getApp(state.current);
+  const body = $("#rightBody");
+  const r = state.results[a.ref];
+
+  if(state.returned[a.ref]){
+    const fails = (r && r.checks ? r.checks.filter(c => c.result === "fail") : []);
+    body.innerHTML = `<div class="returned-state">
+      <div class="rs-icon"><svg class="i"><use href="#i-circle-check"/></svg></div>
+      <h3>Returned to dealer</h3>
+      <p>Credit submission held. ${fails.length} issue${fails.length!==1?'s':''} raised with the dealer.</p>
+    </div>`;
+    return;
+  }
+
+  if(state.running[a.ref]){
+    body.innerHTML = `<div class="running"><div class="spin"></div><p>Reading documents and applying AmBank HP rules…</p></div>`;
+    return;
+  }
+  if(state.errors[a.ref]){
+    body.innerHTML = `<div class="err-box"><svg class="i"><use href="#i-triangle-alert"/></svg>
+      <p>${esc(state.errors[a.ref])}</p>
+      <button class="btn-run" id="btnRetry"><svg class="i"><use href="#i-refresh-cw"/></svg>Retry</button></div>`;
+    $("#btnRetry").addEventListener("click", () => runCheck(a.ref));
+    return;
+  }
+  if(!r){
+    const pending = [
+      ["R1","DSR at most 60%"],
+      ["R2","Loan at most 90% of price"],
+      ["R3","Age at least 21"],
+      ["R4","Age at most 60 at tenure end"],
+      ["R5","IC name matches booking name"]
+    ];
+    body.innerHTML = `<div class="pending-check">
+      <div class="pc-head"><svg class="i"><use href="#i-shield-check"/></svg><span>AmBank HP rules · 5 checks pending</span></div>
+      <div class="pc-list">` +
+        pending.map(([id, rule]) => `<div class="pc-row"><span class="ch-id">${id}</span><span class="pc-rule">${esc(rule)}</span><span class="pc-dot"></span></div>`).join("") +
+      `</div>
+      <button class="btn-run" id="btnRun"><svg class="i"><use href="#i-sparkles"/></svg>Check application</button>
+    </div>`;
+    $("#btnRun").addEventListener("click", () => runCheck(a.ref));
+    return;
+  }
+  body.innerHTML = renderVerdicts(r);
+  wireVerdictClicks();
+}
+
+function renderVerdicts(r){
+  const checks = r.checks || [];
+  const fails = checks.filter(c => c.result === "fail");
+  const passes = checks.filter(c => c.result === "pass");
+  const verdictText = r.verdict === "pass" ? "All rules pass" : r.verdict === "review" ? "Needs review" : `${fails.length} rule${fails.length!==1?'s':''} failed`;
+
+  let html = `<div class="verdict-summary">
+    <div class="vs-text"><b>${esc(verdictText)}</b> · ${passes.length} of ${checks.length} rules pass</div>
+  </div>`;
+
+  html += `<div class="checks"><div class="checks-label"><svg class="i"><use href="#i-list-checks"/></svg>Checked by rule</div>`;
+
+  // lead = first failing check (DSR), then remaining failures worst-first
+  const lead = fails[0];
+  const rest = fails.slice(1);
+
+  if(lead){
+    html += renderLeadCheck(lead);
+  }
+  rest.forEach(c => { html += renderCheckRow(c); });
+  html += `</div>`;
+
+  // AI words
+  const issues = issueLines(r);
+  if(issues.length){
+    html += `<div class="ai-words">
+      <div class="aw-label"><svg class="i"><use href="#i-sparkles"/></svg>Findings</div>`;
+    html += `<ul>` + issues.map(i => `<li>${esc(i)}</li>`).join("") + `</ul>`;
+    html += `<div class="agent-note"><svg class="i"><use href="#i-shield-check"/></svg>Ran on Huawei openJiuwen Agent Studio</div>`;
+    html += `</div>`;
+  }
+  return html;
+}
+
+function renderLeadCheck(c){
+  const draw = c.draw || {};
+  let srcHtml = "";
+  if(c.id === "R1"){
+    srcHtml = `<div class="lead-src"><span class="ls-tag">Payslip</span><span class="ls-line">Net pay <b>RM 4,200.00</b> · commitments <b>RM 2,856</b></span></div>`;
+  } else if(draw.show === "compare"){
+    srcHtml = renderCompare(draw);
+  } else {
+    srcHtml = `<div class="evidence">${esc(c.evidence||"")}</div>`;
+  }
+  return `<div class="check fail lead" data-cite="${esc(c.id)}">
+    <div class="lead-body">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+        <span class="ch-id">${esc(c.id)}</span>
+        <span class="ch-rule" style="flex:1;font-size:13px;font-weight:600;">${esc(c.rule)}</span>
+        <span class="ch-mark fail"><svg class="i"><use href="#i-x"/></svg></span>
+      </div>
+      <div class="lead-num">${esc(leadNumber(c))}</div>
+      <div class="lead-cap">${esc(leadCap(c))}</div>
+    </div>
+    ${srcHtml}
+  </div>`;
+}
+
+function leadNumber(c){
+  if(c.id === "R1") return c.draw && c.draw.value != null ? c.draw.value + "%" : "";
+  if(c.id === "R2") return c.draw && c.draw.value != null ? Math.round(c.draw.value*100) + "%" : "";
+  if(c.id === "R3" || c.id === "R4") return c.draw && c.draw.value != null ? String(c.draw.value) : "";
+  return "";
+}
+function leadCap(c){
+  if(c.id === "R1") return `DSR cap ${c.draw.limit}%`;
+  if(c.id === "R2") return `Loan-to-price cap ${Math.round(c.draw.limit*100)}%`;
+  if(c.id === "R3") return `Age at tenure end min ${c.draw.limit}`;
+  if(c.id === "R4") return `Age at tenure end cap ${c.draw.limit}`;
+  return c.rule;
+}
+
+function issueLines(r){
+  const out = [];
+  (r.checks || []).forEach(c => {
+    if(c.result !== "fail") return;
+    if(c.id === "R1") out.push(`DSR ${c.draw.value}% exceeds maximum ${c.draw.limit}%`);
+    else if(c.id === "R2") out.push(`Loan-to-price ${c.draw.value.toFixed(2)} exceeds maximum ${c.draw.limit.toFixed(2)}`);
+    else if(c.id === "R4") out.push(`Age at tenure end ${c.draw.value} exceeds maximum ${c.draw.limit}`);
+    else if(c.id === "R5") out.push(`IC name '${c.draw.a}' does not match booking name '${c.draw.b}'`);
+    else out.push(c.evidence || c.rule);
+  });
+  if(out.length) return out;
+  return (r.issues || []).slice();
+}
+
+function renderCheckRow(c){
+  const mark = c.result === "fail" ? "fail" : c.result === "pass" ? "pass" : "unknown";
+  const markIcon = c.result === "fail" ? "x" : c.result === "pass" ? "check" : "info";
+  let drawHtml = "";
+  const draw = c.draw || {};
+  if(c.id === "R2"){
+    drawHtml = renderCompare({a: Math.round(draw.limit*100)+"% cap", b: Math.round(draw.value*100)+"% actual", tagA:"Cap", tagB:"Actual"});
+  } else if(c.id === "R4"){
+    drawHtml = renderTimeline(draw);
+  } else if(draw.show === "bar"){
+    drawHtml = renderBar(draw, c.result === "pass");
+  } else if(draw.show === "compare"){
+    drawHtml = renderCompare(draw);
+  } else if(draw.show === "dates"){
+    drawHtml = renderDates(draw);
+  } else {
+    drawHtml = `<div class="evidence">${esc(c.evidence||"")}</div>`;
+  }
+  return `<div class="check ${mark==='fail'?'fail':''}" data-cite="${esc(c.id)}">
+    <div class="ch-top">
+      <span class="ch-id">${esc(c.id)}</span>
+      <span class="ch-rule">${esc(c.rule)}</span>
+      <span class="ch-mark ${mark}"><svg class="i"><use href="#i-${markIcon}"/></svg></span>
+    </div>
+    ${drawHtml}
+  </div>`;
+}
+
+function renderBar(draw, pass){
+  const max = Math.max(draw.value, draw.limit) * 1.15;
+  const vp = Math.min(100, (draw.value / max) * 100);
+  const lp = Math.min(100, (draw.limit / max) * 100);
+  const isRatio = draw.value <= 1.5 && draw.limit <= 1.5;
+  const vLabel = isRatio ? Math.round(draw.value*100)+"%" : draw.value;
+  const lLabel = isRatio ? Math.round(draw.limit*100)+"%" : draw.limit;
+  return `<div class="draw">
+    <div class="bar">
+      <div class="fill ${pass?'pass':''}" style="width:${vp}%"></div>
+      <div class="limit" style="left:${lp}%" data-l="${lLabel}"></div>
+    </div>
+    <div class="bar-scale"><span>0</span><span>${vLabel}</span></div>
+  </div>`;
+}
+function renderCompare(draw){
+  const a = draw.a || "", b = draw.b || "";
+  const same = a.trim().toLowerCase() === b.trim().toLowerCase();
+  const tagA = draw.tagA || "MyKad", tagB = draw.tagB || "Booking";
+  return `<div class="compare">
+    <div class="cmp-val ${same?'':'diff'}"><span class="cmp-tag">${esc(tagA)}</span><span class="mono">${esc(a)}</span></div>
+    <div class="cmp-val ${same?'':'diff'}"><span class="cmp-tag">${esc(tagB)}</span><span class="mono">${esc(b)}</span></div>
+  </div>`;
+}
+function renderTimeline(draw){
+  const max = 70, limit = draw.limit, value = draw.value;
+  const lp = (limit / max) * 100, vp = Math.min(100, (value / max) * 100);
+  return `<div class="draw">
+    <div class="bar tl">
+      <div class="fill" style="width:${vp}%"></div>
+      <div class="limit" style="left:${lp}%" data-l="${limit}"></div>
+    </div>
+    <div class="bar-scale"><span>Age 0</span><span>${value} at tenure end</span></div>
+  </div>`;
+}
+function renderDates(draw){
+  return `<div class="evidence">${esc(draw.date||"")} → ${esc(draw.as_of||"")} (limit ${esc(draw.limit_days||"")} days)</div>`;
+}
+
+function wireVerdictClicks(){
+  document.querySelectorAll(".check[data-cite]").forEach(el => {
+    el.style.cursor = "pointer";
+    el.addEventListener("click", () => {
+      const id = el.dataset.cite;
+      let field = null;
+      if(id === "R1") field = "Debt Service Ratio (DSR)";
+      if(id === "R2") field = "Loan-to-Value (LTV) Ratio";
+      if(id === "R3" || id === "R4") field = "Age at Tenure End";
+      if(id === "R5") field = "Applicant Full Name (as per MyKad)";
+      if(field){
+        const f = document.querySelector(`.fact[data-field="${CSS.escape(field)}"]`);
+        if(f){
+          f.scrollIntoView({behavior:"smooth", block:"center"});
+          f.classList.add("flash");
+          const th = $("#thumbPane"); if(th){ th.classList.add("flash"); setTimeout(()=>th.classList.remove("flash"),1200); }
+          setTimeout(()=>f.classList.remove("flash"), 1600);
+        }
+      }
+    });
+  });
+}
+
+/* ============ FOOTER ============ */
+function renderFooter(){
+  const a = getApp(state.current);
+  const r = state.results[a.ref];
+  const returned = state.returned[a.ref];
+  const btnHold = $("#btnHold");
+  const btnSend = $("#btnSend");
+  if(returned){
+    btnHold.disabled = true;
+    btnHold.innerHTML = `<svg class="i"><use href="#i-check"/></svg>Returned to dealer`;
+    btnSend.disabled = true;
+  } else {
+    btnHold.disabled = false;
+    btnHold.innerHTML = `<svg class="i"><use href="#i-arrow-left"/></svg>Hold credit submission`;
+    btnSend.disabled = !(r && r.verdict === "pass");
+  }
+}
+
+/* ============ SELECT APP ============ */
+function selectApp(ref){
+  state.current = ref;
+  state.activeDoc = 0;
+  renderQueue();
+  renderDossier();
+}
+
+/* ============ AI: RUN CHECK ============ */
+function buildApplicationFactsText(a){
+  const lines = [];
+  Object.keys(a.facts).forEach(k => lines.push(`${k}: ${a.facts[k]}`));
+  return lines.join("\n");
+}
+
+async function runCheck(ref){
+  const a = getApp(ref);
+  state.running[ref] = true;
+  state.errors[ref] = null;
+  if(ref === state.current){ renderRight(); }
+  renderQueue();
+
+  const docKeys = a.docs.concat(state.uploads[ref] || []).map(d => d.key);
+  const body = {
+    application_facts: buildApplicationFactsText(a),
+    _docs: docKeys
+  };
+
+  try{
+    const r = await fetch('api/check_hp_rules', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    });
+    const d = await r.json();
+    if(d && d.ok && d.result){
+      state.results[ref] = d.result;
+    } else {
+      state.errors[ref] = (d && d.error) ? ("The rule check could not complete. " + d.error) : "The rule check could not complete. Please retry.";
+    }
+  } catch(e){
+    state.errors[ref] = "Could not reach Agent Studio. Check the connection and retry.";
+  }
+  state.running[ref] = false;
+  renderQueue();
+  if(ref === state.current){ renderRight(); renderDossier(); }
+  updateCheckAllLine();
+}
+
+/* ============ CHECK ALL ============ */
+async function checkAll(){
+  if(state.checkAllRunning) return;
+  state.checkAllRunning = true;
+  $("#btnCheckAll").disabled = true;
+  const pending = APPS.filter(a => !state.results[a.ref] && !state.returned[a.ref]).map(a => a.ref);
+  let idx = 0;
+  const CONC = 2;
+  async function worker(){
+    while(idx < pending.length){
+      const ref = pending[idx++];
+      await runCheck(ref);
+    }
+  }
+  const workers = [];
+  for(let i=0;i<CONC;i++) workers.push(worker());
+  await Promise.all(workers);
+  state.checkAllRunning = false;
+  $("#btnCheckAll").disabled = false;
+  updateCheckAllLine();
+}
+
+function updateCheckAllLine(){
+  // show a one-line summary in the rail header count area when all done
+  const done = APPS.filter(a => state.results[a.ref]);
+  if(done.length === 0) return;
+  let pass=0, need=0, review=0;
+  done.forEach(a => {
+    const v = state.results[a.ref].verdict;
+    if(v === "pass") pass++;
+    else if(v === "review") review++;
+    else need++;
+  });
+  const el = $("#qcount");
+  el.textContent = `${pass} pass · ${need} need action · ${review} review`;
+  el.style.fontSize = "12.5px";
+}
+
+/* ============ UPLOAD ============ */
+async function handleUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const ref = state.current;
+  const a = getApp(ref);
+  const btn = $("#btnUpload");
+  const orig = btn.innerHTML;
+  btn.innerHTML = `<svg class="i"><use href="#i-loader-circle"/></svg>Reading…`;
+  btn.disabled = true;
+
+  const fd = new FormData();
+  fd.append("file", file);
+  try{
+    const r = await fetch('upload', {method:'POST', body: fd});
+    const d = await r.json();
+    if(d && d.ok){
+      const doc = { key: d.key, name: d.name || file.name, icon: "file-text", pdf: !!d.pdf, uploaded: true };
+      state.uploads[ref] = state.uploads[ref] || [];
+      state.uploads[ref].push(doc);
+      state.activeDoc = a.docs.length + state.uploads[ref].length - 1;
+      renderDossier();
+    } else {
+      btn.innerHTML = orig; btn.disabled = false;
+      btn.insertAdjacentHTML("afterend", `<span style="color:var(--amber);font-size:12px;margin-left:8px">Upload failed. ${esc((d&&d.detail)||"")}</span>`);
+    }
+  } catch(err){
+    btn.innerHTML = orig; btn.disabled = false;
+    btn.insertAdjacentHTML("afterend", `<span style="color:var(--amber);font-size:12px;margin-left:8px">Upload failed. Please retry.</span>`);
+  }
+}
+
+/* ============ RETURN SHEET ============ */
+function openReturnSheet(){
+  const a = getApp(state.current);
+  const r = state.results[a.ref];
+  const fails = r && r.checks ? r.checks.filter(c => c.result === "fail") : [];
+  const dealer = DEALERS[a.dealer];
+
+  $("#sheetTitle").textContent = `Flag ${a.ref} back to ${dealer.name}`;
+  const body = $("#sheetBody");
+  if(fails.length === 0){
+    body.innerHTML = `<div style="font-size:14px;color:var(--slate);padding:8px 0">No failed checks to raise. You can still return the file with a note.</div>`;
+  } else {
+    const lines = fails.map(c => {
+      if(c.id === "R1") return `DSR is ${c.draw.value}% — the cap is ${c.draw.limit}%.`;
+      if(c.id === "R2") return `Loan is ${Math.round(c.draw.value*100)}% of price — the cap is ${Math.round(c.draw.limit*100)}%.`;
+      if(c.id === "R4") return `Applicant is ${c.draw.value} at tenure end — the limit is ${c.draw.limit}.`;
+      if(c.id === "R5") return `Name on MyKad (${c.draw.a}) does not match the booking form (${c.draw.b}).`;
+      return c.evidence || c.rule;
+    });
+    body.innerHTML = `<div class="sb-label">Message to dealer — tick what to include</div>` +
+      `<div class="sb-msg">Hi ${esc(dealer.name)}, we can't submit ${esc(a.name)} (${esc(a.ref)}) for credit yet. Please resubmit once these are resolved:</div>` +
+      fails.map((c,i) => `<div class="tick-line" data-i="${i}">
+        <div class="cb on"><svg class="i"><use href="#i-check"/></svg></div>
+        <div class="tl-text">${esc(lines[i])}</div>
+      </div>`).join("");
+  }
+  // wire ticks
+  body.querySelectorAll(".tick-line").forEach(t => {
+    t.addEventListener("click", () => t.querySelector(".cb").classList.toggle("on"));
+  });
+  $("#overlay").classList.add("show");
+}
+
+function closeReturnSheet(){ $("#overlay").classList.remove("show"); }
+
+function confirmReturn(){
+  const ref = state.current;
+  state.returned[ref] = true;
+  closeReturnSheet();
+  renderQueue();
+  renderDossier();
+}
+
+/* ============ EVENTS ============ */
+$("#btnAll").addEventListener("click", () => {
+  // "All applications" — reset to full list view (queue already shows all); select first unchecked or hero
+  renderQueue();
+  const first = APPS.find(a => !state.results[a.ref]) || APPS[0];
+  selectApp(first.ref);
+});
+$("#btnCheckAll").addEventListener("click", checkAll);
+$("#btnHold").addEventListener("click", openReturnSheet);
+$("#btnCancel").addEventListener("click", closeReturnSheet);
+$("#btnConfirm").addEventListener("click", confirmReturn);
+$("#overlay").addEventListener("click", e => { if(e.target === $("#overlay")) closeReturnSheet(); });
+$("#btnSend").addEventListener("click", () => { /* send to credit */ });
+
+/* ============ INIT ============ */
+renderQueue();
+renderDossier();
+</script>
+</body>
+</html>

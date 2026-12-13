@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Driving Licence — D1234567</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Arial", "Helvetica", sans-serif;
+    color: #1a1a1a;
+    background: #ffffff;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+  .page {
+    position: relative;
+    width: 100%;
+    min-height: 267mm;
+    padding: 0;
+  }
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-size: 120pt;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.06);
+    letter-spacing: 12px;
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: "Arial", sans-serif;
+  }
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #0b3d6b;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .crest {
+    width: 58px;
+    height: 58px;
+    border: 2px solid #0b3d6b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8pt;
+    font-weight: 700;
+    text-align: center;
+    color: #0b3d6b;
+    line-height: 1.1;
+    padding: 4px;
+  }
+  .header-titles h1 {
+    margin: 0;
+    font-size: 15pt;
+    letter-spacing: 1px;
+    color: #0b3d6b;
+    text-transform: uppercase;
+  }
+  .header-titles h2 {
+    margin: 2px 0 0;
+    font-size: 9.5pt;
+    font-weight: 400;
+    color: #333;
+    letter-spacing: 0.5px;
+  }
+  .header-right {
+    text-align: right;
+    font-size: 8.5pt;
+    color: #444;
+    line-height: 1.4;
+  }
+  .header-right strong { color: #0b3d6b; }
+
+  /* Licence card */
+  .licence-card {
+    border: 2px solid #0b3d6b;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .licence-card .card-top {
+    background: #0b3d6b;
+    color: #fff;
+    padding: 6px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9pt;
+    letter-spacing: 1px;
+  }
+  .licence-card .card-top .card-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 10pt;
+  }
+  .licence-card .card-body {
+    display: flex;
+    gap: 16px;
+    padding: 14px;
+    background: #fbfcfe;
+  }
+  .photo-box {
+    width: 90px;
+    height: 115px;
+    border: 1.5px solid #0b3d6b;
+    background: #e9eef4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 7.5pt;
+    color: #5a6b7d;
+    flex-shrink: 0;
+    line-height: 1.2;
+    padding: 4px;
+  }
+  .fields {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+    align-content: start;
+  }
+  .field {
+    border-bottom: 1px dotted #b9c4d0;
+    padding-bottom: 3px;
+  }
+  .field .label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #5a6b7d;
+    margin-bottom: 1px;
+  }
+  .field .value {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0b1f33;
+  }
+  .field.full { grid-column: 1 / -1; }
+  .field .value.mono {
+    font-family: "Courier New", monospace;
+    letter-spacing: 1.5px;
+    font-size: 12pt;
+  }
+
+  /* Section headings */
+  .section-title {
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0b3d6b;
+    border-left: 4px solid #0b3d6b;
+    padding-left: 8px;
+    margin: 18px 0 8px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  th, td {
+    border: 1px solid #b9c4d0;
+    padding: 6px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #e9eef4;
+    color: #0b3d6b;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 38%;
+  }
+  td { background: #fff; }
+
+  /* Endorsement / notes */
+  .notes {
+    margin-top: 16px;
+    font-size: 8.5pt;
+    color: #333;
+    border: 1px solid #b9c4d0;
+    background: #f7f9fb;
+    padding: 10px 12px;
+    line-height: 1.45;
+  }
+  .notes h3 {
+    margin: 0 0 5px;
+    font-size: 9pt;
+    color: #0b3d6b;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .notes ol { margin: 0; padding-left: 16px; }
+  .notes li { margin-bottom: 3px; }
+
+  /* Footer */
+  .footer {
+    margin-top: 22px;
+    border-top: 2px solid #0b3d6b;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #555;
+  }
+  .footer .stamp {
+    border: 2px solid #0b3d6b;
+    color: #0b3d6b;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transform: rotate(-3deg);
+    opacity: 0.85;
+  }
+  .signature-line {
+    margin-top: 26px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #333;
+  }
+  .signature-line .sig {
+    width: 45%;
+    border-top: 1px solid #333;
+    padding-top: 4px;
+    text-align: center;
+  }
+  .ref-line {
+    font-size: 8.5pt;
+    color: #444;
+    margin-bottom: 10px;
+  }
+  .ref-line strong { color: #0b3d6b; }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="crest">JPJ<br>MALAYSIA</div>
+      <div class="header-titles">
+        <h1>Driving Licence</h1>
+        <h2>Suruhanjaya Pengangkutan Awam Darat &nbsp;•&nbsp; Road Transport Department</h2>
+      </div>
+    </div>
+    <div class="header-right">
+      <div><strong>Licence No.</strong> D1234567</div>
+      <div><strong>Class</strong> D — Motor Car</div>
+      <div><strong>Issue Date</strong> 02 August 2019</div>
+      <div><strong>Issuing Office</strong> Kajang, Selangor</div>
+    </div>
+  </div>
+
+  <div class="ref-line">
+    Reference for insurance / claims verification: <strong>CLM-2024-12345</strong>
+  </div>
+
+  <!-- Licence card -->
+  <div class="licence-card">
+    <div class="card-top">
+      <span class="card-title">Malaysian Driving Licence — Competent Driving Licence (CDL)</span>
+      <span>Card Serial: MY-DL-2019-0047821</span>
+    </div>
+    <div class="card-body">
+      <div class="photo-box">Holder<br>Photograph</div>
+      <div class="fields">
+        <div class="field full">
+          <div class="label">Name / Nama</div>
+          <div class="value">AHMAD BIN ABDULLAH</div>
+        </div>
+        <div class="field">
+          <div class="label">Identity Card No. / No. K/P</div>
+          <div class="value mono">800101-10-5678</div>
+        </div>
+        <div class="field">
+          <div class="label">Date of Birth</div>
+          <div class="value">01 January 1980</div>
+        </div>
+        <div class="field">
+          <div class="label">Licence Number / No. Lesen</div>
+          <div class="value mono">D1234567</div>
+        </div>
+        <div class="field">
+          <div class="label">Class / Kelas</div>
+          <div class="value">D</div>
+        </div>
+        <div class="field">
+          <div class="label">Issue Date / Tarikh Keluaran</div>
+          <div class="value">02 August 2019</div>
+        </div>
+        <div class="field">
+          <div class="label">Expiry Date / Tarikh Luput</div>
+          <div class="value">01 August 2024</div>
+        </div>
+        <div class="field full">
+          <div class="label">Address / Alamat</div>
+          <div class="value" style="font-weight:400; font-size:10pt;">No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Endorsement table -->
+  <div class="section-title">Licence Particulars &amp; Endorsements</div>
+  <table>
+    <tr>
+      <th>Licence Number</th>
+      <td>D1234567</td>
+    </tr>
+    <tr>
+      <th>Holder Name</th>
+      <td>Ahmad bin Abdullah</td>
+    </tr>
+    <tr>
+      <th>Identity Card Number</th>
+      <td>800101-10-5678</td>
+    </tr>
+    <tr>
+      <th>Licence Class</th>
+      <td>D — Motor Car (Private)</td>
+    </tr>
+    <tr>
+      <th>Date of Issue</th>
+      <td>02 August 2019</td>
+    </tr>
+    <tr>
+      <th>Expiry Date</th>
+      <td>01 August 2024</td>
+    </tr>
+    <tr>
+      <th>Issuing Office</th>
+      <td>Road Transport Department, Kajang Branch, Selangor</td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td>Valid at date of issue — subject to renewal on expiry</td>
+    </tr>
+  </table>
+
+  <!-- Notes -->
+  <div class="notes">
+    <h3>Conditions &amp; Notes</h3>
+    <ol>
+      <li>This licence is the property of the Government of Malaysia and must be produced on demand by an authorised officer.</li>
+      <li>The holder must not drive a motor vehicle of a class not endorsed on this licence.</li>
+      <li>Renewal must be made before the expiry date shown above. Driving with an expired licence is an offence under the Road Transport Act 1987.</li>
+      <li>Any change of address must be notified to the Road Transport Department within 14 days.</li>
+      <li>This document is a certified extract for verification purposes and reflects the particulars held on record at the time of printing.</li>
+    </ol>
+  </div>
+
+  <!-- Signature / stamp -->
+  <div class="signature-line">
+    <div class="sig">
+      Holder's Signature<br><span style="font-size:7.5pt; color:#666;">Ahmad bin Abdullah</span>
+    </div>
+    <div class="sig">
+      Authorised Officer<br><span style="font-size:7.5pt; color:#666;">Road Transport Department</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div>
+      <div><strong>Document Ref:</strong> JPJ/DL/D1234567/2024</div>
+      <div><strong>Printed:</strong> 05 November 2024</div>
+      <div>This is a system-generated extract. No signature required for electronic verification.</div>
+    </div>
+    <div class="stamp">Certified Extract</div>
+  </div>
+
+</div>
+</body>
+</html>

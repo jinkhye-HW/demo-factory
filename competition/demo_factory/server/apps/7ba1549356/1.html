@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim Mismatch Checker · Takaful Malaysia</title>
+<style>
+@font-face { font-family: "IBM Plex Sans"; src: url(/d/fonts/ibm-plex-sans.woff2) format("woff2"); font-weight: 100 700; font-style: normal; }
+@font-face { font-family: "JetBrains Mono"; src: url(/d/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-style: normal; }
+
+:root{
+  --green:#0B6B4F;
+  --green-dk:#085640;
+  --green-soft:#E7F0EC;
+  --gold:#C9A227;
+  --paper:#F7F6F2;
+  --surface:#FFFFFF;
+  --ink:#15191C;
+  --ink-2:#4A5157;
+  --ink-3:#7A8288;
+  --line:#E3E0D8;
+  --line-2:#D6D2C7;
+  --amber:#B45309;
+  --amber-bg:#FBF1E3;
+  --red:#B3261E;
+  --red-bg:#FBEAE8;
+  --shadow:0 1px 2px rgba(21,25,28,.05),0 8px 24px rgba(21,25,28,.06);
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+svg.i{width:16px;height:16px;display:inline-block;vertical-align:middle;flex:none}
+
+/* ===== App shell ===== */
+.app{display:flex;flex-direction:column;height:100vh;width:100vw;position:relative}
+
+/* Top bar */
+.topbar{height:64px;flex:none;background:var(--green);color:#fff;display:flex;align-items:center;padding:0 22px;gap:22px;position:relative;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;padding-right:22px;border-right:1px solid rgba(255,255,255,.18)}
+.brand .mark{width:34px;height:34px;border-radius:8px;background:var(--gold);display:grid;place-items:center;color:var(--green-dk);font-weight:700;font-size:17px;letter-spacing:-.5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.brand .name{line-height:1.1}
+.brand .name b{font-size:15px;font-weight:600;letter-spacing:.1px;display:block}
+.brand .name span{font-size:12.5px;opacity:.78;letter-spacing:.4px;text-transform:uppercase}
+.tb-claim{display:flex;flex-direction:column;gap:1px}
+.tb-claim .ref{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.3px}
+.tb-claim .who{font-size:12.5px;opacity:.82}
+.tb-mid{display:flex;align-items:center;gap:9px;font-size:12.5px;opacity:.9;padding-left:4px}
+.tb-mid .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.tb-date{font-size:12.5px;opacity:.85;text-align:right;line-height:1.25}
+.tb-date b{font-family:var(--mono);font-weight:500;display:block;font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.5px}
+.gold-rule{height:3px;flex:none;background:linear-gradient(90deg,var(--gold),#E0C25A 40%,var(--gold));position:relative;z-index:29}
+
+/* Investigation strip */
+.inv-strip{flex:none;display:none;align-items:center;gap:10px;background:var(--amber-bg);color:var(--amber);border-bottom:1px solid #EAD9BE;padding:9px 22px;font-size:13.5px;font-weight:500}
+.inv-strip.show{display:flex}
+.inv-strip svg.i{color:var(--amber)}
+.inv-strip .reason{font-weight:400;color:#7A5A2E;font-style:italic}
+
+/* Body */
+.body{flex:1;display:flex;min-height:0;position:relative}
+
+/* Left folder */
+.folder{width:360px;flex:none;border-right:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;min-height:0}
+.folder-head{padding:18px 20px 12px}
+.folder-head .eyebrow{font-size:12.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.folder-head h2{font-size:18px;font-weight:600;margin-top:3px;letter-spacing:-.2px}
+.folder-head .sub{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.doc-list{padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.doc-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 13px;display:flex;gap:12px;cursor:pointer;position:relative;transition:box-shadow .18s,border-color .18s,transform .18s;border-left:3px solid transparent}
+.doc-card:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
+.doc-card.sel{border-left-color:var(--green);box-shadow:var(--shadow);transform:translateX(1px)}
+.doc-thumb{width:46px;height:58px;flex:none;border-radius:4px;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
+.doc-thumb::before{content:"";position:absolute;inset:7px 7px auto 7px;height:2px;background:var(--line-2);box-shadow:0 5px 0 var(--line-2),0 10px 0 var(--line-2),0 15px 0 var(--line-2),0 20px 0 var(--line-2),0 25px 0 var(--line-2)}
+.doc-thumb .pg{position:absolute;bottom:3px;right:4px;font-size:12.5px;color:var(--ink-3);font-family:var(--mono)}
+.doc-meta{flex:1;min-width:0}
+.doc-meta .dn{font-size:14px;font-weight:600;letter-spacing:-.1px}
+.doc-meta .kv{font-size:13px;color:var(--ink-2);margin-top:3px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-meta .kv b{font-family:var(--mono);font-weight:500;color:var(--ink);font-size:13px}
+.doc-meta .tag{font-size:12.5px;color:var(--ink-3);margin-top:5px;letter-spacing:.2px}
+.doc-card .chev{color:var(--line-2);align-self:center}
+.doc-card.sel .chev{color:var(--green)}
+
+.upload-btn{margin:0 14px 14px;border:1px dashed var(--line-2);border-radius:9px;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-2);font-size:13px;font-weight:500;transition:.15s}
+.upload-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.upload-btn.busy{opacity:.7;pointer-events:none}
+
+/* Main page view */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--paper)}
+.main-head{height:46px;flex:none;display:flex;align-items:center;padding:0 20px;gap:12px;border-bottom:1px solid var(--line);background:var(--paper)}
+.main-head .mtitle{font-size:13.5px;font-weight:600}
+.main-head .mpage{font-size:12.5px;color:var(--ink-3);font-family:var(--mono)}
+.main-head .spacer{margin-left:auto}
+.pdf-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--green);text-decoration:none;border:1px solid var(--line-2);border-radius:7px;padding:5px 10px;background:var(--surface);transition:.15s}
+.pdf-link:hover{border-color:var(--green);background:var(--green-soft)}
+.pdf-link svg.i{width:14px;height:14px}
+.viewer{flex:1;min-height:0;position:relative}
+.docview{position:absolute;inset:0;overflow:hidden}
+.docview iframe{width:794px;border:0;display:block}
+.viewer-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-3);font-size:14px}
+
+/* Right rail */
+.rail{width:400px;flex:none;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;position:relative;z-index:10}
+.rail-head{padding:16px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px}
+.rail-head .rh-ico{width:34px;height:34px;border-radius:9px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;flex:none}
+.rail-head .rh-txt{flex:1}
+.rail-head h3{font-size:15px;font-weight:600;letter-spacing:-.1px}
+.rail-head .rh-sub{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.rail-body{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin}
+
+/* rail states */
+.rail-idle{padding:26px 24px;text-align:center;color:var(--ink-3)}
+.rail-idle .big{width:52px;height:52px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 14px;color:var(--green)}
+.rail-idle p{font-size:13.5px;line-height:1.55;max-width:280px;margin:0 auto}
+.rail-idle .rules-mini{margin-top:18px;text-align:left;font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+.rail-idle .rules-mini .rm{display:flex;align-items:center;gap:8px;padding:5px 0}
+.rail-idle .rules-mini svg.i{width:14px;height:14px;color:var(--ink-3)}
+
+.run-btn{margin:18px 20px 0;width:calc(100% - 40px);background:var(--green);color:#fff;font-size:14px;font-weight:600;padding:12px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:9px;transition:.15s;letter-spacing:.1px}
+.run-btn:hover{background:var(--green-dk)}
+.run-btn:disabled{opacity:.6;cursor:default}
+.run-btn svg.i{width:16px;height:16px}
+
+.working{padding:30px 24px;text-align:center;color:var(--ink-2)}
+.spinner{width:30px;height:30px;border:2.5px solid var(--line);border-top-color:var(--green);border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.working .wt{font-size:13.5px;font-weight:600;color:var(--ink)}
+.working .ws{font-size:13.5px;color:var(--ink-3);margin-top:4px}
+.working .steps{margin-top:18px;text-align:left;max-width:250px;margin-left:auto;margin-right:auto}
+.working .steps .st{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-3);padding:5px 0}
+.working .steps .st.on{color:var(--ink)}
+.working .steps .st .d{width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:none}
+.working .steps .st.on .d{background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+
+/* result */
+.result{padding-bottom:18px}
+.res-count{padding:16px 20px 12px;display:flex;align-items:center;gap:10px}
+.res-count .num{font-size:26px;font-weight:600;letter-spacing:-.5px;line-height:1}
+.res-count .lbl{font-size:13.5px;color:var(--ink-2);font-weight:500}
+.res-count .verdict{margin-left:auto;font-size:12.5px;font-weight:600;letter-spacing:.3px;padding:4px 10px;border-radius:20px;background:var(--paper);color:var(--ink-2);border:1px solid var(--line-2)}
+.verdict.needs_action,.verdict.review,.verdict.pass{background:var(--paper);color:var(--ink-2);border:1px solid var(--line-2)}
+
+.mm-list{padding:0 14px;display:flex;flex-direction:column;gap:8px}
+.mm-row{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:13px 14px 13px 15px;position:relative;opacity:0;transform:translateY(8px);animation:rise .35s forwards;border-left:3px solid var(--line-2)}
+.mm-row.high{border-left-color:var(--red)}
+.mm-row.medium{border-left-color:var(--amber)}
+@keyframes rise{to{opacity:1;transform:none}}
+.mm-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mm-compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;flex:1;min-width:0}
+.mm-compare .side{min-width:0}
+.mm-compare .side.r{text-align:right}
+.mm-compare .side .k{font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-compare .side .v{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;margin-top:1px}
+.mm-compare .gap{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);flex:none;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:2px 7px;min-width:34px}
+.sev{font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:3px 7px;border-radius:5px;flex:none}
+.sev.high{background:var(--red-bg);color:var(--red)}
+.sev.medium{background:var(--amber-bg);color:var(--amber)}
+.sev.low{background:var(--paper);color:var(--ink-3)}
+.mm-desc{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.mm-src{font-size:12.5px;color:var(--ink-3);margin-top:6px;display:flex;align-items:center;gap:5px}
+.mm-src svg.i{width:12px;height:12px}
+.mm-src button{color:var(--green);font-weight:500;font-size:12.5px;text-decoration:underline;text-underline-offset:2px}
+
+/* checks by rule */
+.checks{margin:18px 14px 0;border-top:1px solid var(--line);padding-top:14px}
+.checks .ch-head{font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:0 6px 8px;display:flex;align-items:center;gap:6px}
+.chk{display:flex;align-items:flex-start;gap:9px;padding:7px 6px;border-radius:7px}
+.chk:hover{background:var(--paper)}
+.chk .mark{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.chk .mark svg.i{width:11px;height:11px}
+.chk .mark.fail{background:var(--red-bg);color:var(--red)}
+.chk .mark.pass{background:var(--green-soft);color:var(--green)}
+.chk .mark.unknown{background:var(--paper);color:var(--ink-3);border:1px solid var(--line-2)}
+.chk .cbody{flex:1;min-width:0}
+.chk .crule{font-size:13.5px;font-weight:500;color:var(--ink)}
+.chk .cev{font-size:12.5px;color:var(--ink-3);font-family:var(--mono);margin-top:1px}
+
+.summary{margin:16px 14px 0;padding:12px 13px;background:var(--paper);border-radius:9px;border:1px solid var(--line)}
+.summary .sh{font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.summary p{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.studio-note{font-size:12.5px;color:var(--ink-3);padding:12px 20px 0;display:flex;align-items:center;gap:6px}
+.studio-note svg.i{width:13px;height:13px}
+
+/* error */
+.err-box{margin:20px;padding:18px;border:1px solid #EAD9BE;background:var(--amber-bg);border-radius:10px;text-align:center}
+.err-box .et{font-size:13.5px;font-weight:600;color:var(--amber);margin-bottom:4px}
+.err-box .es{font-size:12.5px;color:#7A5A2E;margin-bottom:14px}
+.retry-btn{background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.retry-btn:hover{border-color:var(--green);color:var(--green)}
+
+/* Footer */
+.footer{height:72px;flex:none;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:12px;position:relative;z-index:20}
+.foot-left{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3)}
+.foot-left svg.i{width:14px;height:14px}
+.foot-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{border-radius:9px;font-size:13.5px;font-weight:600;padding:10px 16px;display:inline-flex;align-items:center;gap:8px;transition:.15s;white-space:nowrap}
+.btn svg.i{width:15px;height:15px}
+.btn-ghost{background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+.btn-amber{background:var(--amber-bg);color:var(--amber);border:1px solid #EAD9BE}
+.btn-amber:hover{background:#F7E8D2}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dk)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* reason popover */
+.reason-pop{position:absolute;bottom:72px;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(21,25,28,.08);padding:14px 22px;z-index:40;display:none;align-items:flex-end;gap:16px}
+.reason-pop.show{display:flex;animation:rise .2s}
+.reason-pop .rp-main{flex:1;min-width:0}
+.reason-pop h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.reason-pop .rp-sub{font-size:13.5px;color:var(--ink-3);margin-bottom:9px}
+.reason-pop textarea{width:100%;min-height:52px;border:1px solid var(--line-2);border-radius:8px;padding:9px 11px;font-family:inherit;font-size:13.5px;resize:vertical;color:var(--ink);outline:none}
+.reason-pop textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.reason-pop .rp-actions{display:flex;gap:8px;flex:none;padding-bottom:1px}
+
+/* toast */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.25s;z-index:100;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg.i{width:15px;height:15px;color:#7FD1B0}
+
+/* sample label */
+.sample-label{position:fixed;bottom:80px;right:12px;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-3);background:rgba(247,246,242,.92);border:1px solid var(--line);padding:3px 8px;border-radius:5px;z-index:8;font-weight:600;pointer-events:none}
+
+/* claim list view */
+.list-wrap{position:absolute;inset:0;background:var(--paper);z-index:15;display:none;flex-direction:column}
+.list-wrap.show{display:flex}
+.list-head{padding:18px 26px 14px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:14px}
+.list-head h2{font-size:20px;font-weight:600;letter-spacing:-.3px}
+.list-head .lh-sub{font-size:12.5px;color:var(--ink-3)}
+.list-head .spacer{margin-left:auto}
+.check-all-btn{background:var(--green);color:#fff;font-size:13px;font-weight:600;padding:9px 15px;border-radius:8px;display:inline-flex;align-items:center;gap:8px}
+.check-all-btn:hover{background:var(--green-dk)}
+.check-all-btn:disabled{opacity:.55}
+.filters{display:flex;gap:7px;padding:12px 26px;border-bottom:1px solid var(--line);background:var(--surface);align-items:center}
+.chip{font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:20px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);transition:.15s}
+.chip:hover{border-color:var(--green)}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.chip .c{opacity:.7;margin-left:5px;font-family:var(--mono);font-size:12.5px}
+.all-summary{padding:11px 26px;font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--line);display:none;align-items:center;gap:8px;background:var(--green-soft)}
+.all-summary.show{display:flex}
+.all-summary svg.i{width:15px;height:15px;color:var(--green)}
+.claim-table{flex:1;overflow-y:auto;padding:8px 26px 26px}
+.claim-row{display:grid;grid-template-columns:130px 1fr 120px 130px 140px 28px;gap:14px;align-items:center;padding:13px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:9px;cursor:pointer;transition:.15s}
+.claim-row:hover{border-color:var(--line-2);box-shadow:var(--shadow);transform:translateY(-1px)}
+.claim-row.hero{border-left:3px solid var(--gold);background:linear-gradient(90deg,#FCFAF2,var(--surface) 40%)}
+.claim-row .cref{font-family:var(--mono);font-size:13px;font-weight:600}
+.hero-tag{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.2px;margin-top:3px}
+.claim-row .cwho{font-size:13.5px;font-weight:500}
+.claim-row .cwho small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:400;margin-top:1px}
+.claim-row .camt{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink-2)}
+.claim-row .cdocs{font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.claim-row .cdocs svg.i{width:14px;height:14px;color:var(--ink-3)}
+.claim-row .cdate{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+.status-pill{font-size:12.5px;font-weight:600;letter-spacing:.3px;padding:4px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:5px;justify-self:start}
+.status-pill svg.i{width:12px;height:12px}
+.status-pill.unchecked{background:var(--paper);color:var(--ink-3);border:1px solid var(--line)}
+.status-pill.pass{background:var(--green-soft);color:var(--green)}
+.status-pill.needs_action{background:var(--red-bg);color:var(--red)}
+.status-pill.review{background:var(--amber-bg);color:var(--amber)}
+.status-pill.running{background:var(--paper);color:var(--ink-3)}
+.claim-row .chev{color:var(--line-2);justify-self:end}
+.list-back{display:none;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--green);padding:6px 0}
+.list-back svg.i{width:15px;height:15px}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-circle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+<symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 2H8.6a2 2 0 0 0-2 2v12.5a2 2 0 0 0 2 2h9.8a2 2 0 0 0 2-2V7z"/><path d="M3 7.5v12a2 2 0 0 0 2 2h9.5"/><polyline points="15 2 15 7 20 7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+<symbol id="i-loader-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12"/><path d="M3 12h12"/><path d="M3 18h12"/><path d="M17 6l2 2 4-4"/><path d="M17 14l2 2 4-4"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+</defs>
+</svg>
+
+<div class="app">
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">TM</div>
+      <div class="name"><b>Takaful Malaysia</b><span>Motor Claims</span></div>
+    </div>
+    <button class="list-back" id="listBack" style="color:#fff;opacity:.9"><svg class="i"><use href="#i-arrow-left"/></svg> All claims</button>
+    <div class="tb-claim" id="tbClaim">
+      <span class="ref" id="tbRef">CLM-2024-12345</span>
+      <span class="who" id="tbWho">Ahmad bin Abdullah</span>
+    </div>
+    <div class="tb-mid" id="tbMid">
+      <span>Motor Takaful</span><span class="dot"></span><span>Own Damage</span><span class="dot"></span><span id="tbAcc">Accident 01 Nov 2024</span>
+    </div>
+    <div class="tb-right">
+      <div class="tb-date" id="tbDate"><b>Thu, 10 Dec 2026</b>Claims desk · Shah Alam</div>
+      <div class="avatar">SA</div>
+    </div>
+  </div>
+  <div class="gold-rule"></div>
+  <div class="inv-strip" id="invStrip">
+    <svg class="i"><use href="#i-triangle-alert"/></svg>
+    <span>Under investigation</span>
+    <span class="reason" id="invReason"></span>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+    <!-- Folder -->
+    <div class="folder">
+      <div class="folder-head">
+        <div class="eyebrow">Claim file</div>
+        <h2>Documents</h2>
+        <div class="sub" id="folderSub">3 documents · Police report, quote, licence</div>
+      </div>
+      <div class="doc-list" id="docList"></div>
+      <button class="upload-btn" id="uploadBtn">
+        <svg class="i"><use href="#i-upload"/></svg><span id="uploadLabel">Upload document</span>
+      </button>
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,image/*" style="display:none">
+    </div>
+
+    <!-- Main viewer -->
+    <div class="main">
+      <div class="main-head">
+        <span class="mtitle" id="mainTitle">Police Report</span>
+        <span class="mpage" id="mainPage">Page 1 of 1</span>
+        <span class="spacer"></span>
+        <a class="pdf-link" id="pdfLink" href="#" target="_blank"><svg class="i"><use href="#i-file-text"/></svg>PDF</a>
+      </div>
+      <div class="viewer" id="viewer">
+        <div class="viewer-empty" id="viewerEmpty">Select a document</div>
+      </div>
+    </div>
+
+    <!-- Rail -->
+    <div class="rail">
+      <div class="rail-head">
+        <div class="rh-ico"><svg class="i"><use href="#i-sparkles"/></svg></div>
+        <div class="rh-txt">
+          <h3>Mismatch Check</h3>
+          <div class="rh-sub" id="railSub">AI reads all three documents</div>
+        </div>
+      </div>
+      <div class="rail-body" id="railBody"></div>
+    </div>
+
+    <!-- Claim list overlay -->
+    <div class="list-wrap" id="listWrap">
+      <div class="list-head">
+        <div>
+          <h2>Motor claims</h2>
+          <div class="lh-sub" id="listSub">5 claims on the desk today</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="check-all-btn" id="checkAllBtn"><svg class="i"><use href="#i-list-checks"/></svg>Check all</button>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="all-summary" id="allSummary"><svg class="i"><use href="#i-circle-check"/></svg><span id="allSummaryText"></span></div>
+      <div class="claim-table" id="claimTable"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="foot-left">
+      <svg class="i"><use href="#i-shield-check"/></svg>
+      <span id="footNote">Review the flags before deciding</span>
+    </div>
+    <div class="foot-actions" id="footActions">
+      <button class="btn btn-ghost" id="btnRequest"><svg class="i"><use href="#i-send"/></svg>Request documents</button>
+      <button class="btn btn-amber" id="btnRefer"><svg class="i"><use href="#i-triangle-alert"/></svg>Refer to investigation</button>
+      <button class="btn btn-primary" id="btnApprove"><svg class="i"><use href="#i-check"/></svg>Approve claim</button>
+    </div>
+  </div>
+
+  <!-- Reason popover -->
+  <div class="reason-pop" id="reasonPop">
+    <div class="rp-main">
+      <h4 id="rpTitle">Refer to investigation</h4>
+      <div class="rp-sub" id="rpSub">State why this claim needs further review.</div>
+      <textarea id="rpText" placeholder="Write your reason…"></textarea>
+    </div>
+    <div class="rp-actions">
+      <button class="btn btn-ghost" id="rpCancel">Cancel</button>
+      <button class="btn btn-amber" id="rpConfirm">Confirm</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><svg class="i"><use href="#i-check"/></svg><span id="toastText"></span></div>
+  <div class="sample-label">Sample data</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ Sample data ============ */
+const DOC_DEFS = [
+  {key:"police_report", name:"Police Report", pages:1},
+  {key:"workshop_quote", name:"Workshop Quote", pages:2},
+  {key:"driving_licence", name:"Driving Licence", pages:1}
+];
+
+const CLAIMS = [
+  {
+    id:"CLM-2024-12345", hero:true,
+    name:"Ahmad bin Abdullah", idNo:"800101-10-5678",
+    address:"No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor",
+    vehicle:"Perodua Myvi 1.3", year:"2018", reg:"WXY 1234",
+    accidentDate:"2024-11-01", reportDate:"2024-11-03", reportNo:"PR-2024-11-0456",
+    workshop:"Bengkel Jaya Auto Sdn Bhd",
+    workshopAddr:"Lot 5, Jalan Industri 2, Kawasan Perindustrian Ringan, 43300 Seri Kembangan, Selangor",
+    quote:"RM 8,500", licenceNo:"D1234567", licenceExpiry:"2024-08-01",
+    bank:"Maybank Berhad", bankAcct:"1234567890", marketValue:"RM 6,000",
+    certNo:"VOC-2018-789012", certReg:"WXY 1235", location:"Persiaran Kayangan, Seksyen 7, Shah Alam",
+    docs:["police_report","workshop_quote","driving_licence"],
+    status:"unchecked", result:null
+  },
+  {
+    id:"CLM-2024-12346",
+    name:"Nurul Aisyah binti Hassan", idNo:"920315-14-6621",
+    address:"Blk B-3-8, Pangsapuri Sri Melati, Jalan Rejang, 53300 Setapak, Kuala Lumpur",
+    vehicle:"Proton Saga 1.3", year:"2020", reg:"VKL 8821",
+    accidentDate:"2024-11-18", reportDate:"2024-11-18", reportNo:"PR-2024-11-0781",
+    workshop:"Auto Prima Service Centre",
+    workshopAddr:"No. 44, Jalan Genting Klang, 53300 Setapak, Kuala Lumpur",
+    quote:"RM 3,200", licenceNo:"N8821330", licenceExpiry:"2026-05-12",
+    bank:"CIMB Bank Berhad", bankAcct:"7009123456", marketValue:"RM 42,000",
+    certNo:"VOC-2020-334455", location:"Jalan Genting Klang, Setapak",
+    docs:["police_report","workshop_quote","driving_licence"],
+    status:"unchecked", result:null
+  },
+  {
+    id:"CLM-2024-12347",
+    name:"Lim Wei Sheng", idNo:"880722-07-5533",
+    address:"22, Jalan USJ 9/5, UEP Subang Jaya, 47620 Subang Jaya, Selangor",
+    vehicle:"Honda City 1.5", year:"2019", reg:"BQR 3390",
+    accidentDate:"2024-11-22", reportDate:"2024-11-23", reportNo:"PR-2024-11-0902",
+    workshop:"Hin Loon Motor Works",
+    workshopAddr:"12, Jalan SS15/4, 47500 Subang Jaya, Selangor",
+    quote:"RM 5,400", licenceNo:"L3390122", licenceExpiry:"2025-02-28",
+    bank:"Public Bank Berhad", bankAcct:"3188221900", marketValue:"RM 48,000",
+    certNo:"VOC-2019-556677", location:"Persiaran Kewajipan, USJ 1",
+    docs:["police_report","workshop_quote","driving_licence"],
+    status:"unchecked", result:null
+  },
+  {
+    id:"CLM-2024-12348",
+    name:"Rajesh a/l Kumaran", idNo:"850510-08-4412",
+    address:"No. 9, Jalan Bukit Desa 2, Taman Bukit Desa, 58100 Kuala Lumpur",
+    vehicle:"Toyota Vios 1.5", year:"2017", reg:"WPN 7712",
+    accidentDate:"2024-11-25", reportDate:"2024-11-25", reportNo:"PR-2024-11-0955",
+    workshop:"Sinar Jaya Auto Repair",
+    workshopAddr:"88, Jalan Klang Lama, 58000 Kuala Lumpur",
+    quote:"RM 6,800", licenceNo:"R7712440", licenceExpiry:"2027-01-15",
+    bank:"RHB Bank Berhad", bankAcct:"2145678800", marketValue:"RM 38,000",
+    certNo:"VOC-2017-112233", location:"Jalan Klang Lama, Kuala Lumpur",
+    docs:["police_report","workshop_quote","driving_licence"],
+    status:"unchecked", result:null
+  },
+  {
+    id:"CLM-2024-12349",
+    name:"Farah Nadia binti Osman", idNo:"900208-06-7788",
+    address:"C-12-2, Kondominium Mutiara, Jalan Ampang, 50450 Kuala Lumpur",
+    vehicle:"Nissan Almera 1.5", year:"2021", reg:"VCT 4455",
+    accidentDate:"2024-11-28", reportDate:"2024-11-28", reportNo:"PR-2024-11-1010",
+    workshop:"Mega Auto Care Sdn Bhd",
+    workshopAddr:"Lot 3, Jalan Chan Sow Lin, 55200 Kuala Lumpur",
+    quote:"RM 4,100", licenceNo:"F4455090", licenceExpiry:"2026-09-30",
+    bank:"Hong Leong Bank Berhad", bankAcct:"0123456789", marketValue:"RM 52,000",
+    certNo:"VOC-2021-998877", location:"Jalan Ampang, Kuala Lumpur",
+    docs:["police_report","workshop_quote","driving_licence"],
+    status:"unchecked", result:null
+  }
+];
+
+/* ============ State ============ */
+let current = CLAIMS[0];
+let selectedDoc = "police_report";
+let railState = "idle"; // idle | working | result | error
+let checkAllRunning = false;
+const uploads = {}; // claimId -> [{key,name,pdf,url}]
+
+/* ============ Helpers ============ */
+const $ = s => document.querySelector(s);
+const el = (tag,cls,html)=>{const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;};
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-"); const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; return `${d} ${M[+m-1]} ${y}`; }
+function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+function hoursBetween(a,b){ return Math.round((new Date(b)-new Date(a))/3600000); }
+
+function toast(msg){
+  const t=$("#toast"); $("#toastText").textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+/* ============ Document viewer ============ */
+function docUrl(key, pdf){
+  const up = (uploads[current.id]||[]).find(u=>u.key===key);
+  if(up) return up.url;
+  return "docs/"+key+(pdf?".pdf":".html");
+}
+function docName(key){
+  const d = DOC_DEFS.find(x=>x.key===key);
+  if(d) return d.name;
+  const up = (uploads[current.id]||[]).find(u=>u.key===key);
+  return up?up.name:"Document";
+}
+function isPdf(key){
+  const up = (uploads[current.id]||[]).find(u=>u.key===key);
+  if(up) return !!up.pdf;
+  return true; // built-in docs have PDFs
+}
+
+function renderDocList(){
+  const list = $("#docList"); list.innerHTML="";
+  const keys = current.docs.slice();
+  // include uploads
+  (uploads[current.id]||[]).forEach(u=>{ if(!keys.includes(u.key)) keys.push(u.key); });
+  keys.forEach(key=>{
+    const name = docName(key);
+    const isSel = key===selectedDoc;
+    const card = el("div","doc-card"+(isSel?" sel":""));
+    let kv="";
+    if(key==="police_report") kv=`<b>${esc(current.reportNo)}</b>`;
+    else if(key==="workshop_quote") kv=`<b>${esc(current.quote)}</b>`;
+    else if(key==="driving_licence") kv=`<b>${esc(current.licenceNo)}</b>`;
+    else kv=`<b>Uploaded</b>`;
+    const pages = (DOC_DEFS.find(d=>d.key===key)||{}).pages || 1;
+    card.innerHTML = `
+      <div class="doc-thumb"><span class="pg">${pages}p</span></div>
+      <div class="doc-meta">
+        <div class="dn">${esc(name)}</div>
+        <div class="kv">${kv}</div>
+        <div class="tag">${pages} page${pages>1?"s":""} · read by AI</div>
+      </div>
+      <svg class="i chev"><use href="#i-chevron-right"/></svg>`;
+    card.onclick = ()=>{ selectedDoc=key; renderDocList(); renderViewer(); };
+    list.appendChild(card);
+  });
+  $("#folderSub").textContent = keys.length+" documents · Police report, quote, licence";
+}
+
+function renderViewer(){
+  const viewer = $("#viewer");
+  viewer.innerHTML="";
+  const name = docName(selectedDoc);
+  $("#mainTitle").textContent = name;
+  const pages = (DOC_DEFS.find(d=>d.key===selectedDoc)||{}).pages || 1;
+  $("#mainPage").textContent = `Page 1 of ${pages}`;
+  const pdf = isPdf(selectedDoc);
+  const link = $("#pdfLink");
+  if(pdf){ link.style.display="inline-flex"; link.href = docUrl(selectedDoc,true); }
+  else { link.style.display="none"; }
+
+  const dv = el("div","docview");
+  const frame = document.createElement("iframe");
+  frame.src = docUrl(selectedDoc,false);
+  frame.title = name;
+  dv.appendChild(frame);
+  viewer.appendChild(dv);
+  const fit = ()=>{
+    const k = dv.clientWidth/794;
+    frame.style.zoom = k;
+    frame.style.height = (dv.clientHeight/k)+"px";
+  };
+  frame.addEventListener("load",fit);
+  requestAnimationFrame(fit);
+  window.addEventListener("resize",fit);
+  dv._fit = fit;
+}
+
+/* ============ Top bar / header ============ */
+function renderHeader(){
+  $("#tbRef").textContent = current.id;
+  $("#tbWho").textContent = current.name;
+  $("#tbAcc").textContent = "Accident "+fmtDate(current.accidentDate);
+  $("#tbClaim").style.display="flex";
+  $("#tbMid").style.display="flex";
+  $("#listBack").style.display="none";
+  // investigation strip
+  const strip=$("#invStrip");
+  if(current.investigation){
+    strip.classList.add("show");
+    $("#invReason").textContent = "— "+current.investigation;
+  } else strip.classList.remove("show");
+}
+
+/* ============ Rail ============ */
+function renderRail(){
+  const body = $("#railBody");
+  body.innerHTML="";
+  if(railState==="idle"){
+    body.appendChild(buildIdle());
+  } else if(railState==="working"){
+    body.appendChild(buildWorking());
+  } else if(railState==="error"){
+    body.appendChild(buildError());
+  } else if(railState==="result"){
+    body.appendChild(buildResult(current.result));
+  }
+}
+
+function buildIdle(){
+  const w = el("div","rail-idle");
+  w.innerHTML = `
+    <div class="big"><svg class="i" style="width:24px;height:24px"><use href="#i-sparkles"/></svg></div>
+    <p>Read the police report, workshop quote and driving licence together, and flag anything that doesn't line up before you approve.</p>
+    <div class="rules-mini">
+      <div class="rm"><svg class="i"><use href="#i-shield-check"/></svg>Licence valid on accident date</div>
+      <div class="rm"><svg class="i"><use href="#i-shield-check"/></svg>Report lodged within 24 hours</div>
+      <div class="rm"><svg class="i"><use href="#i-shield-check"/></svg>Quote not exceed market value</div>
+      <div class="rm"><svg class="i"><use href="#i-shield-check"/></svg>Vehicle registration matches</div>
+    </div>`;
+  const btn = el("button","run-btn",`<svg class="i"><use href="#i-sparkles"/></svg>Run mismatch check`);
+  btn.onclick = ()=>runCheck(current);
+  w.appendChild(btn);
+  return w;
+}
+
+function buildWorking(){
+  const w = el("div","working");
+  w.innerHTML = `
+    <div class="spinner"></div>
+    <div class="wt">Reading the documents…</div>
+    <div class="ws">Comparing all three documents…</div>
+    <div class="steps">
+      <div class="st on"><span class="d"></span>Extract facts from each document</div>
+      <div class="st"><span class="d"></span>Apply the four claim rules</div>
+    </div>`;
+  return w;
+}
+
+function buildError(){
+  const w = el("div","err-box");
+  w.innerHTML = `
+    <div class="et">Couldn't complete the check</div>
+    <div class="es">The Agent Studio workflow didn't respond. Your documents are safe — try again.</div>`;
+  const btn = el("button","retry-btn",`<svg class="i"><use href="#i-refresh-cw"/></svg>Retry`);
+  btn.onclick = ()=>runCheck(current);
+  w.appendChild(btn);
+  return w;
+}
+
+const SEV_ORDER = {high:0, medium:1, low:2};
+function sevLabel(s){ return s==="high"?"High":s==="medium"?"Medium":"Low"; }
+
+function buildResult(res){
+  const w = el("div","result");
+  const verdict = res.verdict||"review";
+  const vLabel = verdict==="pass"?"Clear":verdict==="needs_action"?"Needs action":"To review";
+
+  // Build the four comparison rows from the code-checked rules (deterministic, matches the plan)
+  const checks = (res.checks||[]).slice();
+  const rows = checks.map(c=>({check:c, cmp:compareForRule(c.rule)}));
+  const flagged = rows.filter(r=>{
+    const res2=(r.check.result||"").toLowerCase();
+    return res2==="fail"||res2==="unknown";
+  });
+  const sevOf = c=>{
+    const r=(c.result||"").toLowerCase();
+    if(r==="fail") return "high";
+    if(r==="unknown") return "medium";
+    return "low";
+  };
+  flagged.sort((a,b)=>(SEV_ORDER[sevOf(a.check)]??3)-(SEV_ORDER[sevOf(b.check)]??3));
+
+  const count = el("div","res-count");
+  count.innerHTML = `
+    <span class="num">${flagged.length}</span>
+    <span class="lbl">mismatch${flagged.length===1?"":"es"} found</span>
+    <span class="verdict ${verdict}">${vLabel}</span>`;
+  w.appendChild(count);
+
+  const list = el("div","mm-list");
+  flagged.forEach(({check,cmp},i)=>{
+    const sev=sevOf(check);
+    const row = el("div","mm-row "+sev);
+    row.style.animationDelay = (i*0.12)+"s";
+    row.innerHTML = `
+      <div class="mm-top">
+        <div class="mm-compare">
+          <div class="side"><div class="k">${esc(cmp.left.k)}</div><div class="v">${esc(cmp.left.v)}</div></div>
+          <span class="gap">${esc(cmp.gap)}</span>
+          <div class="side r"><div class="k">${esc(cmp.right.k)}</div><div class="v">${esc(cmp.right.v)}</div></div>
+        </div>
+        <span class="sev ${sev}">${sevLabel(sev)}</span>
+      </div>
+      <div class="mm-desc">${esc(cmp.desc)}</div>
+      <div class="mm-src"><svg class="i"><use href="#i-file-text"/></svg>Source: <button data-doc="${cmp.doc}">${esc(docName(cmp.doc))}</button></div>`;
+    row.querySelector("button[data-doc]").onclick=()=>{ selectedDoc=cmp.doc; renderDocList(); renderViewer(); };
+    list.appendChild(row);
+  });
+  w.appendChild(list);
+
+  // Checks by rule
+  if(checks.length){
+    const ch = el("div","checks");
+    ch.innerHTML = `<div class="ch-head"><svg class="i" style="width:12px;height:12px"><use href="#i-shield-check"/></svg>Checked by rule</div>`;
+    checks.forEach(c=>{
+      const r=(c.result||"unknown").toLowerCase();
+      const icon = r==="pass"?"i-check":r==="fail"?"i-x":"i-info";
+      const row = el("div","chk");
+      row.innerHTML = `
+        <div class="mark ${r}"><svg class="i"><use href="#${icon}"/></svg></div>
+        <div class="cbody"><div class="crule">${esc(c.rule)}</div><div class="cev">${esc(c.evidence)}</div></div>`;
+      ch.appendChild(row);
+    });
+    w.appendChild(ch);
+  }
+
+  // Summary
+  if(res.summary){
+    const sm = el("div","summary");
+    sm.innerHTML = `<div class="sh"><svg class="i" style="width:12px;height:12px"><use href="#i-sparkles"/></svg>AI summary</div><p>${esc(res.summary)}</p>`;
+    w.appendChild(sm);
+  }
+
+  const note = el("div","studio-note");
+  note.innerHTML = `<svg class="i"><use href="#i-sparkles"/></svg>Ran on Huawei Agent Studio${res._secs?" · "+res._secs+"s":""}`;
+  w.appendChild(note);
+  return w;
+}
+
+function compareForRule(rule){
+  const d=(rule||"").toLowerCase();
+  if(d.includes("licence")||d.includes("license")){
+    const dl=daysBetween(current.licenceExpiry,current.accidentDate);
+    return {left:{k:"Licence expiry",v:current.licenceExpiry},gap:dl<0?("−"+Math.abs(dl)+"d"):(dl+"d"),right:{k:"Accident date",v:current.accidentDate},doc:"driving_licence",
+      desc:`Driving licence expired ${fmtDate(current.licenceExpiry)}, about ${Math.round(Math.abs(dl)/30)} months before the ${fmtDate(current.accidentDate)} accident.`};
+  }
+  if(d.includes("report")||d.includes("lodg")){
+    const h=hoursBetween(current.accidentDate,current.reportDate);
+    return {left:{k:"Report lodged",v:current.reportDate},gap:h+"h",right:{k:"Accident",v:current.accidentDate},doc:"police_report",
+      desc:`Police report lodged ${fmtDate(current.reportDate)}, ${h} hours after the ${fmtDate(current.accidentDate)} accident — beyond the 24-hour requirement.`};
+  }
+  if(d.includes("quote")||d.includes("market")||d.includes("exceed")){
+    return {left:{k:"Quote",v:current.quote},gap:">",right:{k:"Market value",v:current.marketValue},doc:"workshop_quote",
+      desc:`Workshop quote of ${current.quote} exceeds the vehicle's market value of ${current.marketValue}.`};
+  }
+  if(d.includes("registration")||d.includes("reg")||d.includes("plate")){
+    const cr=current.certReg||current.reg;
+    return {left:{k:"Report reg",v:current.reg},gap:"vs",right:{k:"Certificate",v:cr},doc:"police_report",
+      desc:`Vehicle registration in the police report (${current.reg}) does not match the certificate of registration (${cr}).`};
+  }
+  return {left:{k:"Document",v:"—"},gap:"vs",right:{k:"Record",v:"—"},doc:"police_report",desc:rule||""};
+}
+
+/* ============ AI run ============ */
+function buildDocText(key){
+  if(key==="police_report"){
+    return `Police Report ${current.reportNo}\nAccident date: ${current.accidentDate}\nReport date: ${current.reportDate}\nVehicle registration in report: ${current.reg}\nVehicle registration in certificate of registration: ${current.certReg||current.reg}\nDriver: ${current.name}`;
+  }
+  if(key==="workshop_quote"){
+    return `Workshop Quote from ${current.workshop}\nVehicle registration: ${current.reg}\nTotal quote: ${current.quote}\nMarket value of vehicle: ${current.marketValue}`;
+  }
+  if(key==="driving_licence"){
+    return `Driving Licence ${current.licenceNo}\nHolder: ${current.name}\nLicence expiry: ${current.licenceExpiry}`;
+  }
+  const up = (uploads[current.id]||[]).find(u=>u.key===key);
+  return up?("Uploaded document: "+up.name):"";
+}
+
+async function runCheck(claim){
+  if(claim===current){
+    railState="working"; renderRail();
+  }
+  claim.status="running";
+  if($("#listWrap").classList.contains("show")) renderClaimTable();
+
+  const body = {
+    police_report: buildDocText("police_report"),
+    workshop_quote: buildDocText("workshop_quote"),
+    driving_licence: buildDocText("driving_licence"),
+    _docs: claim.docs.slice()
+  };
+  // include uploads
+  (uploads[claim.id]||[]).forEach(u=>{ if(!body._docs.includes(u.key)) body._docs.push(u.key); });
+
+  try{
+    const r = await fetch("api/flag_mismatches",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d = await r.json();
+    if(!d.ok || !d.result){
+      throw new Error(d.error||"no result");
+    }
+    const res = d.result;
+    res._secs = d.secs;
+    claim.result = res;
+    claim.status = res.verdict||"review";
+    if(claim===current){
+      railState="result"; renderRail(); renderHeader(); renderFooter();
+    }
+  }catch(e){
+    claim.status="unchecked";
+    if(claim===current){
+      railState="error"; renderRail();
+    }
+  }
+  if($("#listWrap").classList.contains("show")) renderClaimTable();
+}
+
+/* ============ Footer ============ */
+function renderFooter(){
+  const hasResult = current.result && current.status && current.status!=="unchecked";
+  $("#btnApprove").disabled = !hasResult;
+  $("#btnRefer").disabled = !hasResult;
+  $("#btnRequest").disabled = !hasResult;
+  $("#footNote").textContent = current.investigation ? "Referred — under investigation" :
+    (hasResult ? "Review the flags before deciding" : "Run the mismatch check to enable decisions");
+}
+
+/* ============ Reason popover ============ */
+let pendingAction=null;
+function openReason(action){
+  pendingAction=action;
+  $("#rpTitle").textContent = action==="refer"?"Refer to investigation":"Request documents";
+  $("#rpSub").textContent = action==="refer"?"State why this claim needs further review.":"State which documents you need from the policyholder.";
+  $("#rpText").value="";
+  $("#rpText").placeholder = action==="refer"?"Write your reason for referring this claim…":"Write which documents you need…";
+  $("#rpConfirm").className = "btn "+(action==="refer"?"btn-amber":"btn-primary");
+  $("#reasonPop").classList.add("show");
+  $("#rpText").focus();
+}
+function closeReason(){ $("#reasonPop").classList.remove("show"); pendingAction=null; }
+
+/* ============ Claim list ============ */
+let listFilter="all";
+function statusInfo(st){
+  if(st==="pass") return {cls:"pass",icon:"i-circle-check",label:"Clear"};
+  if(st==="needs_action") return {cls:"needs_action",icon:"i-circle-alert",label:"Needs action"};
+  if(st==="review") return {cls:"review",icon:"i-info",label:"To review"};
+  if(st==="running") return {cls:"running",icon:"i-loader-circle",label:"Checking…"};
+  return {cls:"unchecked",icon:"i-clock",label:"Not checked"};
+}
+function counts(){
+  const c={all:CLAIMS.length,pass:0,needs_action:0,review:0,unchecked:0};
+  CLAIMS.forEach(x=>{
+    if(x.status==="pass")c.pass++;
+    else if(x.status==="needs_action")c.needs_action++;
+    else if(x.status==="review")c.review++;
+    else c.unchecked++;
+  });
+  return c;
+}
+function renderFilters(){
+  const c=counts();
+  const f=$("#filters"); f.innerHTML="";
+  const defs=[["all","All",c.all],["needs_action","Needs action",c.needs_action],["review","To review",c.review],["pass","Clear",c.pass],["unchecked","Not checked",c.unchecked]];
+  defs.forEach(([k,l,n])=>{
+    const b=el("button","chip"+(listFilter===k?" on":""),`${l}<span class="c">${n}</span>`);
+    b.onclick=()=>{listFilter=k;renderFilters();renderClaimTable();};
+    f.appendChild(b);
+  });
+}
+function renderClaimTable(){
+  const t=$("#claimTable"); t.innerHTML="";
+  let rows=CLAIMS.filter(x=>{
+    if(listFilter==="all")return true;
+    if(listFilter==="unchecked")return x.status==="unchecked"||x.status==="running";
+    return x.status===listFilter;
+  });
+  rows.forEach(x=>{
+    const si=statusInfo(x.status);
+    const row=el("div","claim-row"+(x.hero?" hero":""));
+    row.innerHTML=`
+      <div class="cref">${esc(x.id)}${x.hero?'<span class="hero-tag">Next on desk</span>':''}</div>
+      <div class="cwho">${esc(x.name)}<small>${esc(x.vehicle)} · ${esc(x.reg)}</small></div>
+      <div class="cdocs"><svg class="i"><use href="#i-files"/></svg>${x.docs.length} docs</div>
+      <div class="cdate">${esc(fmtDate(x.accidentDate))}</div>
+      <div class="status-pill ${si.cls}"><svg class="i"><use href="#${si.icon}"/></svg>${si.label}</div>
+      <svg class="i chev"><use href="#i-chevron-right"/></svg>`;
+    row.onclick=()=>openClaim(x);
+    t.appendChild(row);
+  });
+  if(!rows.length){
+    const e=el("div","viewer-empty","No claims in this filter"); t.appendChild(e);
+  }
+  // all summary
+  const c=counts();
+  const done=c.pass+c.needs_action+c.review;
+  if(done>0){
+    $("#allSummary").classList.add("show");
+    $("#allSummaryText").textContent=`${c.pass} clear · ${c.needs_action} need action · ${c.review} to review`;
+  }
+}
+function openList(){
+  $("#listWrap").classList.add("show");
+  $("#tbClaim").style.display="none";
+  $("#tbMid").style.display="none";
+  $("#listBack").style.display="inline-flex";
+  $("#invStrip").classList.remove("show");
+  renderFilters(); renderClaimTable();
+}
+function openClaim(x){
+  current=x;
+  selectedDoc = x.docs[0]||"police_report";
+  railState = x.result?"result":"idle";
+  $("#listWrap").classList.remove("show");
+  renderHeader();
+  renderDocList();
+  renderViewer();
+  renderRail();
+  renderFooter();
+}
+
+/* Check all */
+async function checkAll(){
+  if(checkAllRunning) return;
+  checkAllRunning=true;
+  $("#checkAllBtn").disabled=true;
+  const queue = CLAIMS.filter(x=>!x.result);
+  let idx=0;
+  const workers = new Array(2).fill(0).map(async()=>{
+    while(idx<queue.length){
+      const claim=queue[idx++];
+      claim.status="running"; renderClaimTable(); renderFilters();
+      await runCheck(claim);
+      renderClaimTable(); renderFilters();
+    }
+  });
+  await Promise.all(workers);
+  const c=counts();
+  $("#allSummary").classList.add("show");
+  $("#allSummaryText").textContent=`${c.pass} clear · ${c.needs_action} need action · ${c.review} to review`;
+  checkAllRunning=false;
+  $("#checkAllBtn").disabled=false;
+}
+
+/* ============ Upload ============ */
+async function handleUpload(file){
+  if(!file) return;
+  const btn=$("#uploadBtn"), lbl=$("#uploadLabel");
+  btn.classList.add("busy"); lbl.textContent="Reading…";
+  try{
+    const fd=new FormData(); fd.append("file",file);
+    const r=await fetch("upload",{method:"POST",body:fd});
+    const d=await r.json();
+    if(!d.ok){ throw new Error(d.detail||"upload failed"); }
+    if(!uploads[current.id]) uploads[current.id]=[];
+    const url = d.pdf ? ("docs/"+d.key+".pdf") : ("docs/"+d.key+".html");
+    uploads[current.id].push({key:d.key,name:d.name,pdf:!!d.pdf,url});
+    if(!current.docs.includes(d.key)) current.docs.push(d.key);
+    selectedDoc=d.key;
+    renderDocList(); renderViewer();
+    toast("Document added: "+d.name);
+  }catch(e){
+    toast("Couldn't read that file. Try another.");
+  }finally{
+    btn.classList.remove("busy"); lbl.textContent="Upload document";
+    $("#fileInput").value="";
+  }
+}
+
+/* ============ Wire up ============ */
+$("#listBack").onclick=()=>{ openClaim(current); };
+$("#checkAllBtn").onclick=checkAll;
+$("#uploadBtn").onclick=()=>$("#fileInput").click();
+$("#fileInput").onchange=e=>handleUpload(e.target.files[0]);
+
+$("#btnRequest").onclick=()=>openReason("request");
+$("#btnRefer").onclick=()=>openReason("refer");
+$("#btnApprove").onclick=()=>{
+  if(current.result && current.status==="needs_action"){
+    toast("Flags open — refer or request documents first");
+    return;
+  }
+  toast("Claim approved");
+};
+$("#rpCancel").onclick=closeReason;
+$("#rpConfirm").onclick=()=>{
+  const txt=$("#rpText").value.trim();
+  if(!txt){ $("#rpText").focus(); return; }
+  if(pendingAction==="refer"){
+    current.investigation=txt;
+    current.status = current.status==="unchecked"?"review":current.status;
+    renderHeader(); renderFooter();
+    toast("Referred to investigation");
+  } else {
+    toast("Document request sent");
+  }
+  closeReason();
+};
+
+// open on hero claim, but start on the claims list so the story begins at the desk
+openClaim(CLAIMS[0]);
+openList();
+
+})();
+</script>
+</body>
+</html>

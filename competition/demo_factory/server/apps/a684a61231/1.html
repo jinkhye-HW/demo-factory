@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Pre-Check · Hong Leong Bank</title>
+<style>
+@font-face { font-family: "Inter"; src: url(/d/fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url(/d/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 900; }
+
+:root{
+  --red:#E30613; --red-soft:#FDECEC;
+  --desk:#F4F3F1; --paper:#FFFFFF; --ink:#1A1A1A; --sec:#6B6B6B;
+  --line:#E2E0DC; --amber:#B26B00; --amber-soft:#FBF3E4;
+  --rail:#FBFAF8;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  font-family:"Inter", system-ui, sans-serif;
+  color:var(--ink); background:var(--desk);
+  font-size:15px; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+button{font-family:inherit; cursor:pointer; border:0; background:none; color:inherit;}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums;}
+
+.app{height:100vh; display:flex; flex-direction:column;}
+
+/* Top bar */
+.topbar{
+  height:56px; flex:0 0 56px; background:#fff; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:18px; padding:0 20px; position:relative; z-index:20;
+}
+.brand{display:flex; align-items:center; gap:10px; padding-right:18px; border-right:1px solid var(--line); height:34px;}
+.brand .mark{width:32px; height:32px; border-radius:7px; background:var(--red); display:grid; place-items:center; color:#fff; font-weight:800; font-size:15px; letter-spacing:-.5px;}
+.brand .bname{font-weight:700; font-size:14px; letter-spacing:-.2px; line-height:1.15;}
+.brand .bname small{display:block; font-weight:500; font-size:12.5px; color:var(--sec); letter-spacing:.01em;}
+.tb-id{display:flex; flex-direction:column; gap:1px;}
+.tb-id .id{font-family:var(--mono); font-size:13.5px; font-weight:600;}
+.tb-id .who{font-size:13px; color:var(--sec);}
+.tb-meta{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--sec);}
+.tb-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line);}
+.spacer{flex:1;}
+.status-chip{
+  display:inline-flex; align-items:center; gap:7px; height:32px; padding:0 13px;
+  border-radius:999px; font-size:13px; font-weight:600; border:1px solid var(--line); background:#fff;
+  transition:all .25s ease; white-space:nowrap;
+}
+.status-chip .sc-dot{width:8px;height:8px;border-radius:50%; background:var(--sec);}
+.status-chip.pending{color:var(--sec);}
+.status-chip.pending .sc-dot{background:#B8B5AF;}
+.status-chip.needs_action{color:var(--red); border-color:#F3C9CB; background:var(--red-soft);}
+.status-chip.needs_action .sc-dot{background:var(--red);}
+.status-chip.review{color:var(--amber); border-color:#EFDCB9; background:var(--amber-soft);}
+.status-chip.review .sc-dot{background:var(--amber);}
+.status-chip.pass{color:var(--ink); border-color:#D2CFC9; background:#F4F3F1;}
+.status-chip.pass .sc-dot{background:var(--ink);}
+.btn-all{
+  height:34px; padding:0 14px; border-radius:7px; border:1px solid var(--line); background:#fff;
+  font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:7px; color:var(--ink);
+  transition:background .15s, border-color .15s;
+}
+.btn-all:hover{background:#F7F6F3; border-color:#D2CFC9;}
+.btn-all svg{width:15px;height:15px;}
+
+/* Body columns */
+.cols{flex:1; display:grid; grid-template-columns:240px 1fr 360px; min-height:0;}
+
+/* Left rail — document checklist */
+.rail{background:var(--rail); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0;}
+.rail-head{padding:18px 18px 12px;}
+.rail-head .rh-title{font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--sec);}
+.rail-head .rh-sub{font-size:13px; color:var(--sec); margin-top:3px;}
+.checklist{flex:1; overflow-y:auto; padding:6px 12px 12px;}
+.doc-slot{
+  width:100%; text-align:left; display:flex; gap:11px; padding:12px 11px; border-radius:10px;
+  border:1px solid transparent; transition:background .13s, border-color .13s; margin-bottom:4px; align-items:flex-start;
+}
+.doc-slot:hover{background:#F1EFEB;}
+.doc-slot.active{background:#fff; border-color:var(--line); box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.doc-slot .ds-ic{width:30px;height:30px;border-radius:8px;background:#EFEDE9;display:grid;place-items:center;flex:0 0 30px;color:var(--sec);}
+.doc-slot.active .ds-ic{background:var(--ink);color:#fff;}
+.doc-slot .ds-ic svg{width:16px;height:16px;}
+.doc-slot.missing .ds-ic{background:var(--amber-soft);color:var(--amber);}
+.doc-slot .ds-body{flex:1;min-width:0;}
+.doc-slot .ds-name{font-size:13.5px;font-weight:600;line-height:1.25;}
+.doc-slot .ds-state{font-size:12.5px;margin-top:2px;display:flex;align-items:center;gap:5px;}
+.doc-slot .ds-state.recv{color:var(--sec);}
+.doc-slot .ds-state.miss{color:var(--amber);}
+.doc-slot .ds-state svg{width:12px;height:12px;}
+.doc-slot.missing{background:#FBF8F2;border:1px dashed #E7D9BF;}
+.doc-slot.missing .ds-name{color:var(--amber);}
+
+.rail-foot{padding:12px 14px 16px; border-top:1px solid var(--line);}
+.upload-inline{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-size:13px;font-weight:600;color:var(--sec);
+  padding:9px;border-radius:8px;border:1px dashed #CFCCC6;background:#fff;
+}
+.upload-inline:hover{color:var(--ink);border-color:#B8B5AF;}
+.upload-inline svg{width:14px;height:14px;}
+.upload-inline.busy{opacity:.7;pointer-events:none;}
+
+/* Centre canvas */
+.center{display:flex; flex-direction:column; min-width:0; background:var(--desk); position:relative;}
+.center-head{
+  height:46px; flex:0 0 46px; display:flex; align-items:center; gap:10px; padding:0 20px;
+  border-bottom:1px solid var(--line); background:rgba(244,243,241,.92);
+}
+.center-head .ch-title{font-size:13px; font-weight:600; color:var(--sec);}
+.center-head .ch-right{margin-left:auto; display:flex; align-items:center; gap:8px;}
+.pdf-link{
+  font-size:12.5px; font-weight:600; color:var(--sec); display:inline-flex; align-items:center; gap:5px;
+  padding:6px 10px; border-radius:6px; border:1px solid var(--line); background:#fff; text-decoration:none;
+}
+.pdf-link:hover{color:var(--ink); border-color:#D2CFC9;}
+.pdf-link svg{width:13px;height:13px;}
+
+.desk{flex:1; overflow:auto; padding:22px; display:flex; justify-content:center; align-items:flex-start; min-height:0; position:relative;}
+
+.docview-wrap{position:relative; width:100%; max-width:720px; display:flex; flex-direction:column; min-height:0;}
+.docview{
+  overflow:hidden; background:#8A8A8A; border-radius:2px;
+  box-shadow:0 2px 14px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.1);
+  height:calc(100vh - 56px - 46px - 44px); max-height:760px; min-height:560px;
+}
+.docview iframe{width:794px; border:0; display:block; background:#fff;}
+
+/* highlight overlays + connector */
+.overlay{position:absolute; inset:0; pointer-events:none; z-index:3; opacity:0; transition:opacity .4s ease;}
+.overlay.show{opacity:1;}
+.hl-band{position:absolute; border-radius:3px; background:rgba(227,6,19,.13); box-shadow:inset 0 0 0 1.5px rgba(227,6,19,.55);}
+.hl-band .hl-tag{position:absolute; font-family:var(--mono); font-size:12.5px; font-weight:600; color:#fff; background:var(--red); padding:2px 7px; border-radius:4px; white-space:nowrap;}
+
+/* placeholder */
+.placeholder{margin:auto; max-width:360px; text-align:center; color:var(--sec); padding:40px 20px;}
+.placeholder .ph-ic{width:54px;height:54px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 16px;color:#B8B5AF;}
+.placeholder .ph-ic svg{width:26px;height:26px;}
+.placeholder h3{font-size:16px; color:var(--ink); font-weight:600; margin-bottom:6px;}
+.placeholder p{font-size:14px;}
+
+/* Right findings panel */
+.panel{background:#fff; border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; position:relative;}
+.panel-head{padding:18px 18px 14px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;}
+.panel-head .ph-t{font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--sec);}
+.panel-head .ph-count{font-size:12.5px; font-weight:600; color:var(--sec);}
+.panel-body{flex:1; overflow-y:auto; padding:16px 16px 22px; min-height:0;}
+
+.panel-empty{padding:24px 6px; text-align:center;}
+.panel-empty .pe-ic{width:48px;height:48px;border-radius:12px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin:0 auto 16px;}
+.panel-empty .pe-ic svg{width:23px;height:23px;}
+.panel-empty h3{font-size:15.5px;font-weight:600;margin-bottom:6px;}
+.panel-empty p{font-size:13.5px;color:var(--sec);margin-bottom:20px;line-height:1.5;}
+.btn-primary{
+  width:100%; height:44px; border-radius:9px; background:var(--red); color:#fff; font-weight:600; font-size:14.5px;
+  display:flex; align-items:center; justify-content:center; gap:8px; transition:background .15s, transform .1s;
+  box-shadow:0 1px 3px rgba(227,6,19,.25);
+}
+.btn-primary:hover{background:#C90511;}
+.btn-primary:active{transform:translateY(1px);}
+.btn-primary:disabled{opacity:.6; cursor:default; box-shadow:none;}
+.btn-primary svg{width:16px;height:16px;}
+
+.working{padding:24px 6px; text-align:center;}
+.working .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);margin:0 auto 14px;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.working h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.working p{font-size:13px;color:var(--sec);}
+.scan-steps{margin-top:18px;text-align:left;display:inline-block;}
+.scan-step{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--sec);padding:4px 0;opacity:.45;transition:opacity .3s;}
+.scan-step.on{opacity:1;color:var(--ink);}
+.scan-step .ss-dot{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:0 0 15px;}
+.scan-step.on .ss-dot{border-color:var(--red);background:var(--red);}
+.scan-step.on .ss-dot svg{width:9px;height:9px;color:#fff;}
+
+.err-box{padding:20px 6px;text-align:center;}
+.err-box .eb-ic{width:42px;height:42px;border-radius:10px;background:var(--amber-soft);color:var(--amber);display:grid;place-items:center;margin:0 auto 12px;}
+.err-box .eb-ic svg{width:20px;height:20px;}
+.err-box h3{font-size:15px;font-weight:600;margin-bottom:5px;}
+.err-box p{font-size:13px;color:var(--sec);margin-bottom:14px;}
+.btn-retry{height:38px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;}
+.btn-retry:hover{background:#F7F6F3;}
+.btn-retry svg{width:14px;height:14px;}
+
+.result-status{display:flex;align-items:center;gap:8px;padding:0 2px 14px;}
+.rs-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;}
+.rs-badge.needs_action{background:var(--red-soft);color:var(--red);}
+.rs-badge.review{background:var(--amber-soft);color:var(--amber);}
+.rs-badge.pass{background:#F4F3F1;color:var(--ink);}
+.rs-badge svg{width:13px;height:13px;}
+
+.sec-label{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sec);margin:16px 2px 9px;display:flex;align-items:center;gap:6px;}
+.sec-label svg{width:13px;height:13px;}
+
+/* finding cards */
+.finding{
+  border:1px solid var(--line); border-radius:11px; padding:14px; margin-bottom:10px; background:#fff;
+  cursor:pointer; transition:border-color .15s, box-shadow .15s; position:relative;
+}
+.finding:hover{border-color:#D2CFC9; box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.finding.active{border-color:var(--red); box-shadow:0 0 0 3px var(--red-soft);}
+.finding.primary-finding{border-color:#F3C9CB;}
+.finding .f-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.finding .f-sev{width:8px;height:8px;border-radius:50%;flex:0 0 8px;}
+.finding .f-sev.high{background:var(--red);}
+.finding .f-sev.med{background:var(--amber);}
+.finding .f-title{font-size:14px;font-weight:600;line-height:1.3;flex:1;}
+.finding .f-desc{font-size:13px;color:var(--sec);line-height:1.45;}
+.finding .f-compare{display:flex;gap:0;margin-top:11px;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.finding .f-compare .fc-col{flex:1;padding:9px 11px;}
+.finding .f-compare .fc-col + .fc-col{border-left:1px solid var(--line);}
+.finding .fc-l{font-size:12.5px;color:var(--sec);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px;}
+.finding .fc-v{font-family:var(--mono);font-size:15px;font-weight:600;}
+.finding .fc-v.bad{color:var(--red);}
+.finding .f-delta{font-family:var(--mono);font-size:12.5px;color:var(--red);margin-top:9px;display:flex;align-items:center;gap:6px;}
+.finding .f-delta svg{width:13px;height:13px;}
+
+.issue-line{display:flex;gap:9px;padding:8px 2px;font-size:13px;line-height:1.45;border-bottom:1px solid #F2F0EC;color:var(--sec);}
+.issue-line:last-child{border-bottom:0;}
+.issue-line .il-ic{width:15px;height:15px;flex:0 0 15px;color:var(--amber);margin-top:2px;}
+.issue-line .il-ic svg{width:15px;height:15px;}
+
+.actions{margin-top:18px;display:flex;flex-direction:column;gap:9px;}
+.btn-act{
+  height:42px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13.5px;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s;
+}
+.btn-act:hover{background:#F7F6F3;border-color:#D2CFC9;}
+.btn-act.primary{background:var(--red);color:#fff;border-color:var(--red);}
+.btn-act.primary:hover{background:#C90511;}
+.btn-act svg{width:15px;height:15px;}
+.btn-act.done{background:#F4F3F1;border-color:#D2CFC9;color:var(--sec);cursor:default;}
+
+.agent-note{font-size:12.5px;color:#A8A5A0;text-align:center;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:5px;}
+.agent-note svg{width:13px;height:13px;}
+
+/* rule checks (compact, neutral) */
+.rule{display:flex;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;background:#fff;align-items:center;}
+.rule .r-mark{width:18px;height:18px;border-radius:50%;flex:0 0 18px;display:grid;place-items:center;}
+.rule .r-mark svg{width:11px;height:11px;}
+.rule .r-mark.pass{background:#EFEDE9;color:var(--sec);}
+.rule .r-mark.fail{background:var(--red-soft);color:var(--red);}
+.rule .r-mark.unknown{background:#F0EEEA;color:var(--sec);}
+.rule .r-body{flex:1;min-width:0;}
+.rule .r-name{font-size:13px;font-weight:500;line-height:1.3;}
+.rule .r-draw{margin-top:6px;}
+.draw-bar{position:relative;height:24px;margin-top:2px;}
+.draw-bar .db-track{position:absolute;left:0;right:0;top:9px;height:6px;border-radius:3px;background:#EDEBE7;overflow:hidden;}
+.draw-bar .db-fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:3px;}
+.draw-bar .db-limit{position:absolute;top:2px;bottom:2px;width:2px;background:var(--ink);}
+.draw-bar .db-limlabel{position:absolute;top:-4px;font-size:12.5px;color:var(--sec);font-family:var(--mono);transform:translateX(-50%);white-space:nowrap;}
+.draw-bar .db-vals{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:var(--sec);margin-top:1px;}
+.draw-compare{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;}
+.draw-compare .dc-val{padding:3px 8px;border-radius:5px;background:#F5F3EF;}
+.draw-compare .dc-val.diff{background:var(--red-soft);color:var(--red);font-weight:600;}
+.draw-compare .dc-neq{color:var(--red);font-weight:700;}
+.draw-dates{font-family:var(--mono);font-size:12.5px;color:var(--sec);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.draw-dates .dd-chip{padding:2px 7px;border-radius:5px;background:#F5F3EF;color:var(--ink);}
+.draw-dates .dd-late{background:var(--red-soft);color:var(--red);}
+
+/* message draft overlay */
+.draft{
+  position:absolute; inset:0; background:#fff; z-index:5; display:flex; flex-direction:column;
+  transform:translateY(100%); transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.draft.show{transform:translateY(0);}
+.draft-head{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+.draft-head .dh-ic{width:32px;height:32px;border-radius:8px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;}
+.draft-head .dh-ic svg{width:16px;height:16px;}
+.draft-head h3{font-size:15px;font-weight:600;flex:1;}
+.draft-head .dh-close{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--sec);}
+.draft-head .dh-close:hover{background:#F1EFEB;}
+.draft-head .dh-close svg{width:16px;height:16px;}
+.draft-body{flex:1;overflow-y:auto;padding:16px 18px;}
+.draft-field{margin-bottom:14px;}
+.draft-field label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--sec);margin-bottom:5px;}
+.draft-field .df-val{font-size:13.5px;padding:9px 11px;background:#F7F6F3;border-radius:8px;border:1px solid var(--line);}
+.draft-field textarea{width:100%;min-height:150px;font-family:inherit;font-size:13.5px;line-height:1.5;padding:11px;border-radius:8px;border:1px solid var(--line);resize:vertical;background:#fff;color:var(--ink);}
+.draft-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;}
+.draft-foot .btn-act{flex:1;}
+
+/* applications drawer */
+.drawer-scrim{position:fixed;inset:0;background:rgba(20,20,20,.28);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;}
+.drawer-scrim.show{opacity:1;pointer-events:auto;}
+.drawer{
+  position:fixed;top:0;left:0;bottom:0;width:380px;background:#fff;z-index:41;
+  box-shadow:4px 0 24px rgba(0,0,0,.12); transform:translateX(-100%); transition:transform .28s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.drawer.show{transform:translateX(0);}
+.drawer-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+.drawer-head h3{font-size:16px;font-weight:700;flex:1;}
+.drawer-head .dh-close{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--sec);}
+.drawer-head .dh-close:hover{background:#F1EFEB;}
+.drawer-head .dh-close svg{width:18px;height:18px;}
+.drawer-body{flex:1;overflow-y:auto;padding:12px 12px 16px;}
+.app-row{
+  width:100%;text-align:left;display:flex;gap:11px;padding:12px 12px;border-radius:10px;border:1px solid transparent;
+  transition:background .13s,border-color .13s;margin-bottom:3px;align-items:flex-start;
+}
+.app-row:hover{background:#F7F6F3;}
+.app-row.active{background:#FBFAF8;border-color:var(--line);}
+.app-row .ar-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:0 0 8px;background:#C9C6C0;}
+.app-row .ar-dot.needs_action{background:var(--red);}
+.app-row .ar-dot.review{background:var(--amber);}
+.app-row .ar-dot.pass{background:var(--ink);}
+.app-row .ar-body{flex:1;min-width:0;}
+.app-row .ar-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.app-row .ar-sub{font-family:var(--mono);font-size:12.5px;color:var(--sec);margin-top:1px;}
+.app-row .ar-status{font-size:12.5px;color:var(--sec);margin-top:3px;}
+.drawer-foot{padding:14px 16px 18px;border-top:1px solid var(--line);}
+.checkall{
+  width:100%; height:40px; border-radius:9px; background:var(--ink); color:#fff; font-weight:600; font-size:14px;
+  display:flex; align-items:center; justify-content:center; gap:8px; transition:background .15s;
+}
+.checkall:hover{background:#000;}
+.checkall:disabled{opacity:.55; cursor:default;}
+.checkall svg{width:16px;height:16px;}
+.checkall-summary{font-size:12.5px; color:var(--sec); text-align:center; margin-top:9px; min-height:16px; line-height:1.3;}
+
+/* toast */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:12px 18px;border-radius:9px;font-size:13.5px;font-weight:500;
+  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s; z-index:100;
+  display:flex;align-items:center;gap:8px; box-shadow:0 6px 24px rgba(0,0,0,.2);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast svg{width:16px;height:16px;color:#fff;}
+
+.sample-tag{position:fixed;bottom:10px;left:12px;font-size:11px;color:#A8A5A0;letter-spacing:.02em;z-index:30;}
+.hidden{display:none !important;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-thumb{background:#D6D3CD;border-radius:5px;border:2px solid transparent;background-clip:content-box;}
+::-webkit-scrollbar-thumb:hover{background:#BEBAB3;background-clip:content-box;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-circle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 2H8.6a2 2 0 0 0-2 2v12.4a2 2 0 0 0 2 2h9.8a2 2 0 0 0 2-2V6.5z"/><polyline points="15 2 15 6 19 6"/><path d="M3 7v13a2 2 0 0 0 2 2h9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.4L22 18l-2.1.6L19 21l-.9-2.4L16 18l2.1-.6z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-loader-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol>
+    <symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h10"/><path d="M11 12h10"/><path d="M11 18h10"/><polyline points="3 6 4 7 6 5"/><polyline points="3 12 4 13 6 11"/><polyline points="3 18 4 19 6 17"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><polyline points="12 7 12 12 15 14"/></symbol>
+    <symbol id="i-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="i-message-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a7 7 0 0 1-9.9-9.9l6.6-6.6a7 7 0 0 1 9.9 9.9z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">HL</div>
+      <div class="bname">Hong Leong Bank<small>Retail Credit Ops</small></div>
+    </div>
+    <div class="tb-id">
+      <span class="id mono" id="tbId">PL-2024-12345</span>
+      <span class="who" id="tbWho">Tan Wei Ming · Personal Loan</span>
+    </div>
+    <div class="tb-meta">
+      <span id="tbMykad" class="mono">900101-14-5678</span>
+      <span class="dot"></span>
+      <span id="tbDate">Mon, 9 Dec 2024</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-all" id="allAppsBtn"><svg><use href="#i-files"/></svg>All applications</button>
+    <div class="status-chip pending" id="statusChip"><span class="sc-dot"></span><span id="statusText">Not checked</span></div>
+  </header>
+
+  <div class="cols">
+    <!-- LEFT RAIL — document checklist -->
+    <aside class="rail">
+      <div class="rail-head">
+        <div class="rh-title">Documents</div>
+        <div class="rh-sub" id="railSub">3 required · 2 received</div>
+      </div>
+      <div class="checklist" id="checklist"></div>
+      <div class="rail-foot">
+        <button class="upload-inline" id="uploadBtn"><svg><use href="#i-upload"/></svg><span id="uploadLabel">Upload document</span></button>
+      </div>
+    </aside>
+
+    <!-- CENTRE -->
+    <main class="center">
+      <div class="center-head">
+        <span class="ch-title" id="chTitle">Payslip</span>
+        <div class="ch-right">
+          <a class="pdf-link" id="pdfLink" href="#" target="_blank"><svg><use href="#i-download"/></svg>PDF</a>
+        </div>
+      </div>
+      <div class="desk" id="desk">
+        <div class="docview-wrap" id="docviewWrap">
+          <div class="docview" id="docview"><iframe id="docFrame" title="Document"></iframe></div>
+          <div class="overlay" id="overlay"></div>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,image/*" style="display:none">
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="panel">
+      <div class="panel-head">
+        <span class="ph-t">Findings</span>
+        <span class="ph-count" id="panelCount"></span>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+
+      <div class="draft" id="draft">
+        <div class="draft-head">
+          <div class="dh-ic"><svg><use href="#i-mail"/></svg></div>
+          <h3>Message to applicant</h3>
+          <button class="dh-close" id="draftClose"><svg><use href="#i-x"/></svg></button>
+        </div>
+        <div class="draft-body">
+          <div class="draft-field">
+            <label>To</label>
+            <div class="df-val" id="draftTo">Tan Wei Ming · +60 12-345 6789</div>
+          </div>
+          <div class="draft-field">
+            <label>Subject</label>
+            <div class="df-val" id="draftSubject">PL-2024-12345 — additional documents required</div>
+          </div>
+          <div class="draft-field">
+            <label>Message</label>
+            <textarea id="draftText"></textarea>
+          </div>
+        </div>
+        <div class="draft-foot">
+          <button class="btn-act" id="draftCancel">Cancel</button>
+          <button class="btn-act primary" id="draftSend"><svg><use href="#i-send"/></svg>Send request</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- applications drawer -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Applications</h3>
+    <button class="dh-close" id="drawerClose"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <button class="checkall" id="checkAllBtn"><svg><use href="#i-list-checks"/></svg>Check all applications</button>
+    <div class="checkall-summary" id="checkAllSummary"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg><use href="#i-check"/></svg><span id="toastText"></span></div>
+<div class="sample-tag">Sample data · for demonstration only</div>
+
+<script>
+/* ============ SAMPLE DATA ============ */
+const DOC_DEFS = [
+  {key:"payslip", name:"Payslip"},
+  {key:"epf_statement", name:"EPF Statement"},
+  {key:"ctos_report", name:"CTOS Report"}
+];
+
+const RECORDS = [
+  {
+    id:"PL-2024-12345", name:"Tan Wei Ming", nric:"900101-14-5678",
+    product:"Personal Loan", amount:"RM 45,000", date:"Mon, 9 Dec 2024",
+    address:"No. 12, Jalan Bukit Bintang, 55100 Kuala Lumpur",
+    phone:"+60 12-345 6789",
+    docs:["payslip","epf_statement"],
+    facts:{
+      "Applicant Name":"Tan Wei Ming","Application ID":"PL-2024-12345",
+      "Payslip Employer Name":"ABC Sdn Bhd","Payslip Net Pay":"RM 5,200.00",
+      "Payslip Pay Period":"October 2024","Payslip Employee Name":"Tan Wei Ming",
+      "Payslip Employee ID":"ABC-EMP-7890","Payslip Bank Account Number":"1234567890",
+      "EPF Employer Name":"XYZ Corp","EPF Monthly Contribution":"RM 4,800.00",
+      "EPF Member Number":"EPF-987654321","EPF Contribution Month":"October 2024",
+      "EPF Employee Name":"Tan Wei Ming","CTOS Report Reference Number":"CTOS-2024-567890",
+      "CTOS Report Date":"15 November 2024","CTOS Report Subject Name":"Tan Wei Ming",
+      "CTOS Report NRIC":"900101-14-5678","Applicant NRIC":"900101-14-5678",
+      "Applicant Address":"No. 12, Jalan Bukit Bintang, 55100 Kuala Lumpur",
+      "Applicant Phone Number":"+60 12-345 6789"
+    },
+    hero:true
+  },
+  {
+    id:"PL-2024-12346", name:"Nurul Aisyah binti Rahman", nric:"920315-10-6622",
+    product:"Personal Loan", amount:"RM 30,000", date:"Mon, 9 Dec 2024",
+    address:"Blk B-07-03, Taman Sri Petaling, 57000 Kuala Lumpur",
+    phone:"+60 13-882 4471",
+    docs:["payslip","epf_statement","ctos_report"],
+    facts:{
+      "Applicant Name":"Nurul Aisyah binti Rahman","Application ID":"PL-2024-12346",
+      "Payslip Employer Name":"Sime Darby Plantation Sdn Bhd","Payslip Net Pay":"RM 6,100.00",
+      "Payslip Pay Period":"October 2024","Payslip Employee Name":"Nurul Aisyah binti Rahman",
+      "Payslip Employee ID":"SDP-EMP-3321","Payslip Bank Account Number":"5522110099",
+      "EPF Employer Name":"Sime Darby Plantation Sdn Bhd","EPF Monthly Contribution":"RM 6,050.00",
+      "EPF Member Number":"EPF-223344556","EPF Contribution Month":"October 2024",
+      "EPF Employee Name":"Nurul Aisyah binti Rahman","CTOS Report Reference Number":"CTOS-2024-567891",
+      "CTOS Report Date":"12 November 2024","CTOS Report Subject Name":"Nurul Aisyah binti Rahman",
+      "CTOS Report NRIC":"920315-10-6622","Applicant NRIC":"920315-10-6622",
+      "Applicant Address":"Blk B-07-03, Taman Sri Petaling, 57000 Kuala Lumpur",
+      "Applicant Phone Number":"+60 13-882 4471"
+    }
+  },
+  {
+    id:"PL-2024-12347", name:"Lim Chee Keong", nric:"880722-08-5511",
+    product:"Personal Loan", amount:"RM 60,000", date:"Tue, 10 Dec 2024",
+    address:"22, Jalan SS2/24, 47300 Petaling Jaya, Selangor",
+    phone:"+60 16-771 2093",
+    docs:["payslip","epf_statement"],
+    facts:{
+      "Applicant Name":"Lim Chee Keong","Application ID":"PL-2024-12347",
+      "Payslip Employer Name":"Maybank Kim Eng Securities","Payslip Net Pay":"RM 9,800.00",
+      "Payslip Pay Period":"October 2024","Payslip Employee Name":"Lim Chee Keong",
+      "Payslip Employee ID":"MKE-EMP-1102","Payslip Bank Account Number":"8811223344",
+      "EPF Employer Name":"Maybank Kim Eng Securities","EPF Monthly Contribution":"RM 9,700.00",
+      "EPF Member Number":"EPF-778899001","EPF Contribution Month":"October 2024",
+      "EPF Employee Name":"Lim Chee Keong","CTOS Report Reference Number":"CTOS-2024-567892",
+      "CTOS Report Date":"13 November 2024","CTOS Report Subject Name":"Lim Chee Keong",
+      "CTOS Report NRIC":"880722-08-5511","Applicant NRIC":"880722-08-5511",
+      "Applicant Address":"22, Jalan SS2/24, 47300 Petaling Jaya, Selangor",
+      "Applicant Phone Number":"+60 16-771 2093"
+    }
+  },
+  {
+    id:"PL-2024-12348", name:"Kavitha a/p Subramaniam", nric:"910508-14-7788",
+    product:"Personal Loan", amount:"RM 25,000", date:"Tue, 10 Dec 2024",
+    address:"15, Jalan Ipoh Kecil, 51200 Kuala Lumpur",
+    phone:"+60 19-334 8876",
+    docs:["payslip","epf_statement","ctos_report"],
+    facts:{
+      "Applicant Name":"Kavitha a/p Subramaniam","Application ID":"PL-2024-12348",
+      "Payslip Employer Name":"Tenaga Nasional Berhad","Payslip Net Pay":"RM 4,350.00",
+      "Payslip Pay Period":"October 2024","Payslip Employee Name":"Kavitha a/p Subramaniam",
+      "Payslip Employee ID":"TNB-EMP-6654","Payslip Bank Account Number":"3344556677",
+      "EPF Employer Name":"Tenaga Nasional Berhad","EPF Monthly Contribution":"RM 4,300.00",
+      "EPF Member Number":"EPF-556677889","EPF Contribution Month":"October 2024",
+      "EPF Employee Name":"Kavitha a/p Subramaniam","CTOS Report Reference Number":"CTOS-2024-567893",
+      "CTOS Report Date":"11 November 2024","CTOS Report Subject Name":"Kavitha a/p Subramaniam",
+      "CTOS Report NRIC":"910508-14-7788","Applicant NRIC":"910508-14-7788",
+      "Applicant Address":"15, Jalan Ipoh Kecil, 51200 Kuala Lumpur",
+      "Applicant Phone Number":"+60 19-334 8876"
+    }
+  },
+  {
+    id:"PL-2024-12349", name:"Mohd Faizal bin Osman", nric:"870419-06-3321",
+    product:"Personal Loan", amount:"RM 50,000", date:"Wed, 11 Dec 2024",
+    address:"8, Jalan Ampang Hilir, 55000 Kuala Lumpur",
+    phone:"+60 12-990 1122",
+    docs:["payslip","epf_statement","ctos_report"],
+    facts:{
+      "Applicant Name":"Mohd Faizal bin Osman","Application ID":"PL-2024-12349",
+      "Payslip Employer Name":"Petronas Dagangan Berhad","Payslip Net Pay":"RM 7,200.00",
+      "Payslip Pay Period":"October 2024","Payslip Employee Name":"Mohd Faizal bin Osman",
+      "Payslip Employee ID":"PDB-EMP-2211","Payslip Bank Account Number":"9900112233",
+      "EPF Employer Name":"Petronas Dagangan Berhad","EPF Monthly Contribution":"RM 7,150.00",
+      "EPF Member Number":"EPF-112233445","EPF Contribution Month":"October 2024",
+      "EPF Employee Name":"Mohd Faizal bin Osman","CTOS Report Reference Number":"CTOS-2024-567894",
+      "CTOS Report Date":"14 November 2024","CTOS Report Subject Name":"Mohd Faizal bin Osman",
+      "CTOS Report NRIC":"870419-06-3321","Applicant NRIC":"870419-06-3321",
+      "Applicant Address":"8, Jalan Ampang Hilir, 55000 Kuala Lumpur",
+      "Applicant Phone Number":"+60 12-990 1122"
+    }
+  }
+];
+
+/* ============ STATE ============ */
+const state = {
+  activeId: RECORDS[0].id,
+  activeDoc: "payslip",
+  results: {},
+  running: {},
+  errors: {},
+  uploaded: {},
+  actions: {}
+};
+
+/* ============ HELPERS ============ */
+const $ = s => document.querySelector(s);
+const el = (t,c,h) => { const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; };
+const rec = id => RECORDS.find(r=>r.id===id);
+const activeRec = () => rec(state.activeId);
+const esc = s => String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+function docsFor(r){
+  const base = DOC_DEFS.map(d=>({...d, present:r.docs.includes(d.key)}));
+  const ups = (state.uploaded[r.id]||[]).map(u=>({key:u.key,name:u.name,present:true,uploaded:true,pdf:u.pdf}));
+  return base.concat(ups);
+}
+function statusOf(id){
+  if(state.running[id]) return "running";
+  if(state.errors[id]) return "error";
+  const res = state.results[id];
+  if(res) return res.verdict;
+  return "pending";
+}
+function statusLabel(id){
+  const s = statusOf(id);
+  return {running:"Checking…",error:"Check failed",pending:"Not checked",needs_action:"Needs action",review:"To review",pass:"Pass"}[s] || "Not checked";
+}
+
+/* ============ TOP BAR ============ */
+function renderTop(){
+  const r = activeRec();
+  $("#tbId").textContent = r.id;
+  $("#tbWho").textContent = r.name + " · " + r.product;
+  $("#tbMykad").textContent = r.nric;
+  $("#tbDate").textContent = r.date;
+  const s = statusOf(r.id);
+  const chip = $("#statusChip");
+  chip.className = "status-chip " + ((s==="running"||s==="error"||s==="pending") ? "pending" : s);
+  $("#statusText").textContent = statusLabel(r.id);
+}
+
+/* ============ LEFT RAIL — checklist ============ */
+function renderChecklist(){
+  const r = activeRec();
+  const docs = docsFor(r);
+  const list = $("#checklist");
+  list.innerHTML = "";
+  docs.forEach(d=>{
+    const isMissing = !d.present;
+    const slot = el("button","doc-slot"+(d.key===state.activeDoc?" active":"")+(isMissing?" missing":""));
+    slot.innerHTML = `
+      <span class="ds-ic"><svg><use href="#i-${isMissing?'circle-alert':'file-text'}"/></svg></span>
+      <span class="ds-body">
+        <span class="ds-name">${esc(d.name)}</span>
+        <span class="ds-state ${isMissing?'miss':'recv'}">
+          ${isMissing ? '<svg><use href="#i-circle-alert"/></svg>Required · not received' : '<svg><use href="#i-check"/></svg>Received'}
+        </span>
+      </span>`;
+    if(!isMissing){
+      slot.onclick = ()=>{ state.activeDoc = d.key; renderChecklist(); renderViewer(); };
+    } else {
+      slot.onclick = ()=>{ showToast("Upload the CTOS report to complete the file"); };
+    }
+    list.appendChild(slot);
+  });
+  const received = docs.filter(d=>d.present).length;
+  $("#railSub").textContent = `${docs.length} required · ${received} received`;
+}
+
+/* ============ VIEWER ============ */
+function renderViewer(){
+  const r = activeRec();
+  const docs = docsFor(r);
+  const d = docs.find(x=>x.key===state.activeDoc);
+  const wrap = $("#docviewWrap");
+  const pdfLink = $("#pdfLink");
+  const chTitle = $("#chTitle");
+  if(!d){
+    wrap.innerHTML = `<div class="placeholder"><div class="ph-ic"><svg><use href="#i-files"/></svg></div><h3>No documents yet</h3><p>Upload a document to begin the pre-check.</p></div>`;
+    pdfLink.style.display = "none";
+    chTitle.textContent = "Documents";
+    return;
+  }
+  if(!document.getElementById("docview")){
+    wrap.innerHTML = `<div class="docview" id="docview"><iframe id="docFrame" title="Document"></iframe></div><div class="overlay" id="overlay"></div>`;
+  }
+  chTitle.textContent = d.name;
+  const f = document.getElementById("docFrame");
+  const src = (d.uploaded && d.html) ? d.html : ("docs/" + d.key + ".html");
+  if(f.getAttribute("src") !== src) f.setAttribute("src", src);
+  f.setAttribute("title", d.name);
+  if(d.uploaded){
+    if(d.pdf){ pdfLink.style.display=""; pdfLink.href = "docs/"+d.key+".pdf"; }
+    else pdfLink.style.display = "none";
+  } else {
+    pdfLink.style.display = "";
+    pdfLink.href = "docs/"+d.key+".pdf";
+  }
+  fitFrame();
+}
+function fitFrame(){
+  const view = document.getElementById("docview");
+  const frame = document.getElementById("docFrame");
+  if(!view || !frame) return;
+  const k = view.clientWidth / 794;
+  frame.style.zoom = k;
+  frame.style.height = (view.clientHeight / k) + "px";
+}
+window.addEventListener("resize", fitFrame);
+
+/* ============ HIGHLIGHT MOMENT ============ */
+function showMoment(){
+  const ov = document.getElementById("overlay");
+  if(!ov) return;
+  // two bands: payslip net pay (upper) and EPF contribution (lower), with connector
+  ov.innerHTML = `
+    <svg width="100%" height="100%" style="position:absolute;inset:0;overflow:visible">
+      <path id="connector" d="" fill="none" stroke="#E30613" stroke-width="2" stroke-dasharray="5 4" opacity="0"/>
+    </svg>
+    <div class="hl-band" id="bandA" style="left:14%;top:30%;width:46%;height:9%">
+      <span class="hl-tag" style="left:0;top:-22px">Net pay · payslip</span>
+    </div>
+    <div class="hl-band" id="bandB" style="left:14%;top:58%;width:46%;height:9%">
+      <span class="hl-tag" style="left:0;top:-22px">Contribution · EPF</span>
+    </div>`;
+  ov.classList.add("show");
+  // draw connector between band centres
+  requestAnimationFrame(()=>{
+    const wrap = document.getElementById("docviewWrap");
+    const a = document.getElementById("bandA");
+    const b = document.getElementById("bandB");
+    if(!wrap||!a||!b) return;
+    const wr = wrap.getBoundingClientRect();
+    const ar = a.getBoundingClientRect();
+    const br = b.getBoundingClientRect();
+    const x1 = ar.right - wr.left, y1 = ar.top - wr.top + ar.height/2;
+    const x2 = br.right - wr.left, y2 = br.top - wr.top + br.height/2;
+    const midX = Math.max(x1,x2) + 18;
+    const path = `M ${x1} ${y1} H ${midX} V ${y2} H ${x2}`;
+    const c = document.getElementById("connector");
+    c.setAttribute("d", path);
+    c.style.transition = "opacity .5s ease .3s";
+    requestAnimationFrame(()=>{ c.style.opacity = "1"; });
+  });
+}
+function hideMoment(){
+  const ov = document.getElementById("overlay");
+  if(ov){ ov.classList.remove("show"); }
+}
+
+/* ============ PANEL ============ */
+function renderPanel(){
+  const r = activeRec();
+  const body = $("#panelBody");
+  const s = statusOf(r.id);
+  $("#panelCount").textContent = "";
+
+  if(s === "running"){ body.innerHTML = workingHTML(); runScanSteps(); return; }
+  if(s === "error"){ body.innerHTML = errorHTML(state.errors[r.id]); bindError(); return; }
+  if(s === "pending"){
+    body.innerHTML = `
+      <div class="panel-empty">
+        <div class="pe-ic"><svg><use href="#i-sparkles"/></svg></div>
+        <h3>Ready to pre-check</h3>
+        <p>Scan the payslip and EPF statement for income mismatches, missing items and review points.</p>
+        <button class="btn-primary" id="runBtn"><svg><use href="#i-sparkles"/></svg>Run AI pre-check</button>
+        <div class="agent-note"><svg><use href="#i-shield-check"/></svg>Runs on Huawei Agent Studio</div>
+      </div>`;
+    $("#runBtn").onclick = ()=> runCheck(r.id);
+    return;
+  }
+  const res = state.results[r.id];
+  body.innerHTML = resultHTML(r, res);
+  bindResult(r, res);
+  if(res.verdict==="needs_action") showMoment();
+}
+
+function workingHTML(){
+  return `
+    <div class="working">
+      <div class="spin"></div>
+      <h3>Reading documents…</h3>
+      <p>Comparing payslip and EPF figures</p>
+      <div class="scan-steps" id="scanSteps">
+        <div class="scan-step" data-i="0"><span class="ss-dot"><svg><use href="#i-check"/></svg></span>Extract payslip net pay</div>
+        <div class="scan-step" data-i="1"><span class="ss-dot"><svg><use href="#i-check"/></svg></span>Extract EPF contribution</div>
+        <div class="scan-step" data-i="2"><span class="ss-dot"><svg><use href="#i-check"/></svg></span>Compare amounts &amp; employers</div>
+        <div class="scan-step" data-i="3"><span class="ss-dot"><svg><use href="#i-check"/></svg></span>Check document completeness</div>
+      </div>
+    </div>`;
+}
+let scanTimer = null;
+function runScanSteps(){
+  clearInterval(scanTimer);
+  const steps = document.querySelectorAll("#scanSteps .scan-step");
+  let i = 0;
+  const tick = ()=>{
+    steps.forEach((s,idx)=> s.classList.toggle("on", idx<=i));
+    i++;
+    if(i>steps.length) clearInterval(scanTimer);
+  };
+  tick();
+  scanTimer = setInterval(tick, 420);
+}
+
+function errorHTML(msg){
+  return `
+    <div class="err-box">
+      <div class="eb-ic"><svg><use href="#i-triangle-alert"/></svg></div>
+      <h3>Couldn't complete the check</h3>
+      <p>${esc(msg||"The service didn't respond. Please try again.")}</p>
+      <button class="btn-retry" id="retryBtn"><svg><use href="#i-refresh-cw"/></svg>Retry</button>
+    </div>`;
+}
+function bindError(){ const b=$("#retryBtn"); if(b) b.onclick = ()=> runCheck(state.activeId); }
+
+function verdictBadge(v){
+  const map = {
+    needs_action:{cls:"needs_action",ic:"triangle-alert",t:"Needs action"},
+    review:{cls:"review",ic:"circle-alert",t:"To review"},
+    pass:{cls:"pass",ic:"circle-check",t:"Pass"}
+  };
+  const m = map[v] || map.review;
+  return `<span class="rs-badge ${m.cls}"><svg><use href="#i-${m.ic}"/></svg>${m.t}</span>`;
+}
+
+function drawHTML(draw){
+  if(!draw) return "";
+  if(draw.show==="bar"){
+    const scale = draw.limit*2.2;
+    const pct = Math.min(100, (draw.value / scale) * 100);
+    const limPct = (draw.limit / scale) * 100;
+    const parts = draw.parts || [];
+    return `<div class="draw-bar">
+      <div class="db-track"><div class="db-fill" style="width:${pct}%"></div></div>
+      <div class="db-limit" style="left:${limPct}%"></div>
+      <div class="db-limlabel" style="left:${limPct}%">limit ${draw.limit*100}%</div>
+      <div class="db-vals"><span>${parts[0]?('RM '+parts[0]):''}</span><span>${parts[1]?('RM '+parts[1]):''}</span></div>
+    </div>`;
+  }
+  if(draw.show==="compare"){
+    return `<div class="draw-compare"><span class="dc-val diff">${esc(draw.a)}</span><span class="dc-neq">≠</span><span class="dc-val diff">${esc(draw.b)}</span></div>`;
+  }
+  if(draw.show==="dates"){
+    return `<div class="draw-dates"><span class="dd-chip">${esc(draw.date)}</span><span>→</span><span class="dd-chip ${draw.direction==='before'?'dd-late':''}">${esc(draw.as_of)}</span></div>`;
+  }
+  return "";
+}
+function ruleMark(result){
+  if(result==="pass") return `<span class="r-mark pass"><svg><use href="#i-check"/></svg></span>`;
+  if(result==="fail") return `<span class="r-mark fail"><svg><use href="#i-x"/></svg></span>`;
+  return `<span class="r-mark unknown"><svg><use href="#i-info"/></svg></span>`;
+}
+
+function resultHTML(r, res){
+  const checks = res.checks || [];
+  let html = `<div class="result-status">${verdictBadge(res.verdict)}</div>`;
+
+  // Findings first — severity sorted, mismatch first
+  const findings = buildFindings(r, res);
+  if(findings.length){
+    html += `<div class="sec-label"><svg><use href="#i-triangle-alert"/></svg>Findings</div>`;
+    findings.forEach((f,idx)=>{
+      html += `<div class="finding${idx===0?' primary-finding':''}" data-find="${idx}">
+        <div class="f-top"><span class="f-sev ${f.sev}"></span><span class="f-title">${esc(f.title)}</span></div>
+        <div class="f-desc">${esc(f.desc)}</div>
+        ${f.compare?`<div class="f-compare">
+          <div class="fc-col"><div class="fc-l">${esc(f.compare.la)}</div><div class="fc-v">${esc(f.compare.va)}</div></div>
+          <div class="fc-col"><div class="fc-l">${esc(f.compare.lb)}</div><div class="fc-v ${f.compare.bad?'bad':''}">${esc(f.compare.vb)}</div></div>
+        </div>`:""}
+        ${f.delta?`<div class="f-delta"><svg><use href="#i-arrow-right"/></svg>${esc(f.delta)}</div>`:""}
+      </div>`;
+    });
+  }
+
+  // rule checks (compact, below findings)
+  if(checks.length){
+    html += `<div class="sec-label"><svg><use href="#i-list-checks"/></svg>Checked by rule</div>`;
+    checks.forEach(c=>{
+      html += `<div class="rule">${ruleMark(c.result)}<div class="r-body">
+        <div class="r-name">${esc(c.rule)}</div>
+        ${c.draw && c.draw.show!=="status" ? `<div class="r-draw">${drawHTML(c.draw)}</div>` : ""}
+      </div></div>`;
+    });
+  }
+
+  // actions
+  const acts = state.actions[r.id] || {};
+  html += `<div class="actions">`;
+  if(acts.requestedCtos){
+    html += `<button class="btn-act done"><svg><use href="#i-check"/></svg>CTOS requested</button>`;
+  } else {
+    html += `<button class="btn-act primary" data-act="ctos"><svg><use href="#i-file-text"/></svg>Request missing CTOS</button>`;
+  }
+  if(acts.clarification){
+    html += `<button class="btn-act done"><svg><use href="#i-check"/></svg>Clarification sent</button>`;
+  } else {
+    html += `<button class="btn-act" data-act="clarify"><svg><use href="#i-message-square"/></svg>Request income clarification</button>`;
+  }
+  html += `</div>`;
+  html += `<div class="agent-note"><svg><use href="#i-shield-check"/></svg>Checked on Huawei Agent Studio</div>`;
+  return html;
+}
+
+function buildFindings(r, res){
+  const out = [];
+  const f = r.facts;
+  const hasIncome = res.payslip_net_pay!=null && res.epf_contribution!=null;
+  const employerMismatch = res.employer_match===false;
+
+  // 1. income mismatch (lead)
+  if(hasIncome){
+    const diff = Math.abs(res.payslip_net_pay - res.epf_contribution);
+    const pct = (diff / res.epf_contribution * 100).toFixed(2);
+    out.push({
+      sev:"high", title:"Income mismatch",
+      desc:"Net pay differs from EPF contribution beyond the 10% tolerance.",
+      compare:{la:"Payslip net pay", va:"RM "+fmt(res.payslip_net_pay), lb:"EPF contribution", vb:"RM "+fmt(res.epf_contribution), bad:true},
+      delta:"Δ RM "+fmt(diff)+" · "+pct+"% over"
+    });
+  }
+  // 2. employer mismatch
+  if(employerMismatch){
+    out.push({
+      sev:"high", title:"Employer name mismatch",
+      desc:"Payslip and EPF statement name different employers — verify employment.",
+      compare:{la:"Payslip employer", va:f["Payslip Employer Name"]||"—", lb:"EPF employer", vb:f["EPF Employer Name"]||"—", bad:true}
+    });
+  }
+  // 3. missing CTOS
+  const missingCtos = !r.docs.includes("ctos_report") && !(state.uploaded[r.id]||[]).some(u=>/ctos/i.test(u.name));
+  if(missingCtos){
+    out.push({
+      sev:"med", title:"CTOS report missing",
+      desc:"Required for personal loan · not received in this file."
+    });
+  }
+  return out;
+}
+function fmt(n){ return Number(n).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+function bindResult(r, res){
+  document.querySelectorAll(".finding").forEach(card=>{
+    card.onclick = ()=>{
+      document.querySelectorAll(".finding").forEach(c=>c.classList.remove("active"));
+      card.classList.add("active");
+      const idx = +card.dataset.find;
+      const findings = buildFindings(r, res);
+      const f = findings[idx];
+      if(f && /Employer|Income/.test(f.title)){ switchDoc("epf_statement"); }
+      // re-show moment for income/employer
+      if(f && /Employer|Income/.test(f.title)) showMoment();
+    };
+  });
+  document.querySelectorAll("[data-act]").forEach(b=>{
+    b.onclick = ()=>{ openDraft(r, b.dataset.act); };
+  });
+}
+function switchDoc(key){
+  const r = activeRec();
+  const docs = docsFor(r);
+  if(docs.find(d=>d.key===key && d.present)){ state.activeDoc = key; renderChecklist(); renderViewer(); }
+}
+
+/* ============ DRAFT ============ */
+function openDraft(r, kind){
+  const draft = $("#draft");
+  $("#draftTo").textContent = r.name + " · " + r.phone;
+  $("#draftSubject").textContent = r.id + (kind==="ctos" ? " — CTOS report required" : " — income clarification");
+  const txt = kind==="ctos"
+    ? `Dear ${r.name},\n\nThank you for your personal loan application ${r.id}.\n\nTo proceed with our assessment, we require your latest CTOS credit report (reference ${r.facts["CTOS Report Reference Number"]}). Kindly submit it at your earliest convenience.\n\nThank you.\nHong Leong Bank · Retail Credit Ops`
+    : `Dear ${r.name},\n\nThank you for your personal loan application ${r.id}.\n\nWe noted a difference between the net pay on your payslip (${r.facts["Payslip Net Pay"]}) and your EPF contribution (${r.facts["EPF Monthly Contribution"]}). Could you kindly clarify this discrepancy, or provide supporting documents?\n\nThank you.\nHong Leong Bank · Retail Credit Ops`;
+  $("#draftText").value = txt;
+  draft.dataset.kind = kind;
+  draft.classList.add("show");
+}
+function closeDraft(){ $("#draft").classList.remove("show"); }
+function sendDraft(){
+  const kind = $("#draft").dataset.kind;
+  const r = activeRec();
+  state.actions[r.id] = state.actions[r.id] || {};
+  if(kind==="ctos") state.actions[r.id].requestedCtos = true;
+  else state.actions[r.id].clarification = true;
+  closeDraft();
+  renderPanel();
+  showToast(kind==="ctos" ? "CTOS request sent to applicant" : "Clarification request sent");
+}
+
+/* ============ AI RUN ============ */
+async function runCheck(id){
+  const r = rec(id);
+  if(state.running[id]) return;
+  state.running[id] = true;
+  delete state.errors[id];
+  if(id===state.activeId){ renderTop(); renderChecklist(); renderPanel(); }
+  renderDrawer();
+  const payslipText = buildPayslipText(r);
+  const epfText = buildEpfText(r);
+  const docKeys = docsFor(r).filter(d=>d.present).map(d=>d.key);
+  try{
+    const resp = await fetch("api/income_mismatch_check",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({payslip_text:payslipText, epf_text:epfText, _docs:docKeys})
+    });
+    const d = await resp.json();
+    if(d && d.ok && d.result){ state.results[id] = d.result; }
+    else { throw new Error((d && d.error) || "The check could not be completed."); }
+  }catch(err){
+    state.errors[id] = err.message || "Network error";
+  }finally{
+    state.running[id] = false;
+    renderDrawer();
+    if(id===state.activeId){ renderTop(); renderPanel(); }
+    updateCheckAllSummary();
+  }
+}
+function buildPayslipText(r){
+  const f = r.facts;
+  return `Payslip\nEmployee: ${f["Payslip Employee Name"]||r.name}\nEmployee ID: ${f["Payslip Employee ID"]||""}\nEmployer: ${f["Payslip Employer Name"]||""}\nNet Pay: ${f["Payslip Net Pay"]||""}\nPay Period: ${f["Payslip Pay Period"]||""}\nBank Account: ${f["Payslip Bank Account Number"]||""}`;
+}
+function buildEpfText(r){
+  const f = r.facts;
+  return `EPF Statement\nMember: ${f["EPF Employee Name"]||r.name}\nMember No: ${f["EPF Member Number"]||""}\nEmployer: ${f["EPF Employer Name"]||""}\nMonthly Contribution: ${f["EPF Monthly Contribution"]||""}\nContribution Month: ${f["EPF Contribution Month"]||""}`;
+}
+
+/* ============ DRAWER ============ */
+function renderDrawer(){
+  const body = $("#drawerBody");
+  body.innerHTML = "";
+  RECORDS.forEach(r=>{
+    const s = statusOf(r.id);
+    const row = el("button","app-row"+(r.id===state.activeId?" active":""));
+    const dotCls = (s==="needs_action"||s==="review"||s==="pass") ? s : "";
+    row.innerHTML = `
+      <span class="ar-dot ${dotCls}"></span>
+      <span class="ar-body">
+        <span class="ar-name">${esc(r.name)}</span>
+        <span class="ar-sub">${r.id}</span>
+        <span class="ar-status">${r.amount} · ${statusLabel(r.id)}</span>
+      </span>`;
+    row.onclick = ()=> openRecord(r.id);
+    body.appendChild(row);
+  });
+}
+function openDrawer(){ renderDrawer(); $("#drawer").classList.add("show"); $("#drawerScrim").classList.add("show"); }
+function closeDrawer(){ $("#drawer").classList.remove("show"); $("#drawerScrim").classList.remove("show"); }
+
+/* ============ CHECK ALL ============ */
+let checkAllRunning = false;
+async function checkAll(){
+  if(checkAllRunning) return;
+  checkAllRunning = true;
+  const btn = $("#checkAllBtn");
+  btn.disabled = true;
+  const queue = RECORDS.filter(r=>!state.results[r.id] && !state.running[r.id]).map(r=>r.id);
+  $("#checkAllSummary").textContent = queue.length ? "Checking " + queue.length + " applications…" : "All applications already checked.";
+  const CONCURRENCY = 2;
+  let idx = 0;
+  async function worker(){
+    while(idx < queue.length){
+      const id = queue[idx++];
+      await runCheck(id);
+      updateCheckAllSummary();
+    }
+  }
+  const workers = [];
+  for(let i=0;i<CONCURRENCY;i++) workers.push(worker());
+  await Promise.all(workers);
+  checkAllRunning = false;
+  btn.disabled = false;
+  updateCheckAllSummary(true);
+}
+function updateCheckAllSummary(final){
+  let pass=0, na=0, rev=0, done=0;
+  RECORDS.forEach(r=>{
+    const res = state.results[r.id];
+    if(res){ done++; if(res.verdict==="pass")pass++; else if(res.verdict==="needs_action")na++; else if(res.verdict==="review")rev++; }
+  });
+  const summary = $("#checkAllSummary");
+  if(done===0){ summary.textContent=""; return; }
+  if(done===RECORDS.length || final){
+    summary.textContent = `${pass} pass · ${na} need action · ${rev} to review`;
+  } else {
+    summary.textContent = `${done}/${RECORDS.length} checked · ${pass} pass · ${na} need action · ${rev} to review`;
+  }
+}
+
+/* ============ UPLOAD ============ */
+function triggerUpload(){ $("#fileInput").click(); }
+async function handleUpload(file){
+  if(!file) return;
+  const r = activeRec();
+  const btn = $("#uploadBtn");
+  const lbl = $("#uploadLabel");
+  btn.classList.add("busy");
+  lbl.textContent = "Reading…";
+  const fd = new FormData();
+  fd.append("file", file);
+  try{
+    const resp = await fetch("upload",{method:"POST", body:fd});
+    const d = await resp.json();
+    if(d && d.ok){
+      state.uploaded[r.id] = state.uploaded[r.id] || [];
+      state.uploaded[r.id].push({key:d.key, name:d.name, pdf:d.pdf, html:"docs/"+d.key+".html"});
+      state.activeDoc = d.key;
+      renderChecklist(); renderViewer();
+      showToast("Document added: " + d.name);
+    } else {
+      showToast((d && d.detail) || "Upload failed");
+    }
+  }catch(err){
+    showToast("Upload failed — please try again");
+  }finally{
+    btn.classList.remove("busy");
+    lbl.textContent = "Upload document";
+    $("#fileInput").value = "";
+  }
+}
+
+/* ============ NAV ============ */
+function openRecord(id){
+  state.activeId = id;
+  const r = rec(id);
+  const docs = docsFor(r);
+  const fp = docs.find(d=>d.present);
+  state.activeDoc = fp ? fp.key : null;
+  closeDraft();
+  hideMoment();
+  closeDrawer();
+  renderAll();
+}
+
+/* ============ TOAST ============ */
+let toastTimer=null;
+function showToast(msg){
+  const t = $("#toast");
+  $("#toastText").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* ============ RENDER ALL ============ */
+function renderAll(){
+  renderTop();
+  renderChecklist();
+  renderViewer();
+  renderPanel();
+}
+
+/* ============ INIT ============ */
+function init(){
+  $("#allAppsBtn").onclick = openDrawer;
+  $("#drawerClose").onclick = closeDrawer;
+  $("#drawerScrim").onclick = closeDrawer;
+  $("#checkAllBtn").onclick = checkAll;
+  $("#uploadBtn").onclick = triggerUpload;
+  $("#fileInput").onchange = e=> handleUpload(e.target.files[0]);
+  $("#draftClose").onclick = closeDraft;
+  $("#draftCancel").onclick = closeDraft;
+  $("#draftSend").onclick = sendDraft;
+  renderAll();
+  updateCheckAllSummary();
+  document.getElementById("docFrame").addEventListener("load", fitFrame);
+  setTimeout(fitFrame, 300);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

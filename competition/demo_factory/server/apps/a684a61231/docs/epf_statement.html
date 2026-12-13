@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EPF Statement — Tan Wei Ming</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    color: #1a1a1a;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: #ffffff;
+  }
+  .page {
+    position: relative;
+    width: 182mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-32deg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 120pt;
+    font-weight: 700;
+    letter-spacing: 8pt;
+    color: rgba(0, 0, 0, 0.055);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 999;
+    user-select: none;
+  }
+
+  /* Letterhead */
+  .letterhead {
+    border-bottom: 3px double #14532d;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .lh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .lh-brand {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .lh-brand .name {
+    font-size: 17pt;
+    font-weight: 700;
+    color: #14532d;
+    letter-spacing: 0.5pt;
+  }
+  .lh-brand .sub {
+    font-size: 8.5pt;
+    color: #444;
+    letter-spacing: 1.2pt;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .lh-right {
+    text-align: right;
+    font-size: 8pt;
+    color: #333;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+  }
+  .lh-right .reg { font-weight: 700; }
+
+  /* Title block */
+  .doc-title {
+    text-align: center;
+    margin: 10px 0 4px;
+  }
+  .doc-title h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14pt;
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin: 0;
+    color: #111;
+  }
+  .doc-title .subtitle {
+    font-size: 9pt;
+    color: #555;
+    letter-spacing: 1pt;
+    margin-top: 3px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* Meta strip */
+  .meta-strip {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    font-family: Arial, Helvetica, sans-serif;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+    padding: 5px 2px;
+    margin: 10px 0 14px;
+    color: #222;
+  }
+  .meta-strip span b { font-weight: 700; }
+
+  /* Section headings */
+  h2.section {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1.5pt;
+    background: #14532d;
+    color: #fff;
+    padding: 4px 8px;
+    margin: 16px 0 8px;
+    font-weight: 700;
+  }
+
+  /* Data tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  table.data th, table.data td {
+    border: 1px solid #b8b8b8;
+    padding: 5px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  table.data th {
+    background: #eef2ee;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    width: 34%;
+    font-weight: 700;
+    color: #14532d;
+  }
+  table.data td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data tr.total td {
+    background: #f4f6f4;
+    font-weight: 700;
+    border-top: 2px solid #14532d;
+  }
+
+  /* Contribution table */
+  table.contrib {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin-top: 4px;
+  }
+  table.contrib thead th {
+    background: #14532d;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    padding: 6px 6px;
+    border: 1px solid #14532d;
+    text-align: left;
+  }
+  table.contrib tbody td {
+    border: 1px solid #b8b8b8;
+    padding: 5px 6px;
+  }
+  table.contrib tbody td.amt { text-align: right; font-variant-numeric: tabular-nums; }
+  table.contrib tbody tr:nth-child(even) td { background: #fafbfa; }
+  table.contrib tbody tr.highlight td {
+    background: #f0f5f0;
+    font-weight: 700;
+  }
+
+  /* Notes */
+  .notes {
+    font-size: 8pt;
+    color: #444;
+    margin-top: 10px;
+    line-height: 1.5;
+    border-top: 1px dotted #999;
+    padding-top: 8px;
+  }
+  .notes ol { margin: 4px 0 0 16px; padding: 0; }
+  .notes li { margin-bottom: 3px; }
+
+  /* Signature area */
+  .sign-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 20px;
+  }
+  .sign-box {
+    flex: 1;
+    font-size: 8.5pt;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .sign-line {
+    border-top: 1px solid #333;
+    margin-top: 42px;
+    padding-top: 4px;
+    color: #222;
+  }
+  .sign-line .role { font-weight: 700; }
+  .sign-line .small { font-size: 7.5pt; color: #555; }
+
+  /* Stamp */
+  .stamp-wrap {
+    position: relative;
+    height: 0;
+  }
+  .stamp {
+    position: absolute;
+    right: 8mm;
+    top: -6mm;
+    width: 46mm;
+    height: 46mm;
+    border: 2.5px solid #9b1c1c;
+    border-radius: 50%;
+    color: #9b1c1c;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    transform: rotate(-12deg);
+    opacity: 0.82;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4mm;
+  }
+  .stamp .arc-top {
+    font-size: 6.5pt;
+    letter-spacing: 1pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .stamp .mid {
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 1pt;
+    margin: 2px 0;
+    border-top: 1px solid #9b1c1c;
+    border-bottom: 1px solid #9b1c1c;
+    padding: 2px 0;
+  }
+  .stamp .arc-bot {
+    font-size: 6pt;
+    letter-spacing: 0.6pt;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 26px;
+    border-top: 1px solid #999;
+    padding-top: 6px;
+    font-size: 7.5pt;
+    color: #555;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .kv-inline { font-size: 9pt; }
+  .kv-inline b { font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+
+<div class="page">
+
+  <!-- LETTERHEAD -->
+  <div class="letterhead">
+    <div class="lh-top">
+      <div class="lh-brand">
+        <div class="name">Kumpulan Wang Simpanan Pekerja</div>
+        <div class="sub">Employees Provident Fund &nbsp;·&nbsp; Statement of Account</div>
+      </div>
+      <div class="lh-right">
+        <div class="reg">KWSP / EPF Malaysia</div>
+        <div>Member Services Division</div>
+        <div>Statement Ref: EPF-STMT-2024-10-4471</div>
+        <div>Issued: 05 November 2024</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <div class="doc-title">
+    <h1>Monthly Contribution Statement</h1>
+    <div class="subtitle">Contribution Month: October 2024 &nbsp;|&nbsp; Statement Period: 01 Oct 2024 – 31 Oct 2024</div>
+  </div>
+
+  <!-- META STRIP -->
+  <div class="meta-strip">
+    <span><b>Member No.:</b> EPF-987654321</span>
+    <span><b>Statement Date:</b> 05 November 2024</span>
+    <span><b>Page:</b> 1 of 1</span>
+  </div>
+
+  <!-- MEMBER PARTICULARS -->
+  <h2 class="section">A. Member Particulars</h2>
+  <table class="data">
+    <tr>
+      <th>Member Name</th>
+      <td>Tan Wei Ming</td>
+      <th>NRIC No.</th>
+      <td>900101-14-5678</td>
+    </tr>
+    <tr>
+      <th>Member Number</th>
+      <td>EPF-987654321</td>
+      <th>Date of Birth</th>
+      <td>01 January 1990</td>
+    </tr>
+    <tr>
+      <th>Registered Address</th>
+      <td colspan="3">No. 12, Jalan Bukit Bintang, 55100 Kuala Lumpur</td>
+    </tr>
+    <tr>
+      <th>Contact Number</th>
+      <td>+60 12-345 6789</td>
+      <th>Citizenship</th>
+      <td>Malaysian</td>
+    </tr>
+  </table>
+
+  <!-- EMPLOYER PARTICULARS -->
+  <h2 class="section">B. Employer Particulars (as registered for contribution month)</h2>
+  <table class="data">
+    <tr>
+      <th>Employer Name</th>
+      <td>XYZ Corp</td>
+      <th>Employer EPF No.</th>
+      <td>E-4471902-K</td>
+    </tr>
+    <tr>
+      <th>Contribution Month</th>
+      <td>October 2024</td>
+      <th>Payment Status</th>
+      <td>Received — Credited</td>
+    </tr>
+    <tr>
+      <th>Date Credited</th>
+      <td>04 November 2024</td>
+      <th>Contribution Type</th>
+      <td>Monthly (Statutory)</td>
+    </tr>
+  </table>
+
+  <!-- CONTRIBUTION DETAILS -->
+  <h2 class="section">C. Contribution Details — October 2024</h2>
+  <table class="contrib">
+    <thead>
+      <tr>
+        <th style="width:26%">Component</th>
+        <th style="width:20%">Employer Share</th>
+        <th style="width:20%">Employee Share</th>
+        <th style="width:18%">Total (RM)</th>
+        <th style="width:16%">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Statutory EPF Contribution</td>
+        <td class="amt">RM 3,360.00</td>
+        <td class="amt">RM 1,440.00</td>
+        <td class="amt">RM 4,800.00</td>
+        <td>Credited</td>
+      </tr>
+      <tr>
+        <td>Additional Voluntary Contribution</td>
+        <td class="amt">RM 0.00</td>
+        <td class="amt">RM 0.00</td>
+        <td class="amt">RM 0.00</td>
+        <td>—</td>
+      </tr>
+      <tr class="highlight">
+        <td>Monthly Contribution (Total)</td>
+        <td class="amt">RM 3,360.00</td>
+        <td class="amt">RM 1,440.00</td>
+        <td class="amt">RM 4,800.00</td>
+        <td>Credited</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="data" style="margin-top:10px;">
+    <tr>
+      <th>Employer Name (Recorded)</th>
+      <td>XYZ Corp</td>
+      <th>Monthly Contribution</th>
+      <td class="num">RM 4,800.00</td>
+    </tr>
+    <tr>
+      <th>Contribution Month</th>
+      <td>October 2024</td>
+      <th>Member Name (Recorded)</th>
+      <td>Tan Wei Ming</td>
+    </tr>
+    <tr>
+      <th>Opening Balance (01 Oct 2024)</th>
+      <td class="num">RM 118,420.55</td>
+      <th>Closing Balance (31 Oct 2024)</th>
+      <td class="num">RM 123,220.55</td>
+    </tr>
+  </table>
+
+  <!-- NOTES -->
+  <div class="notes">
+    <b>Notes:</b>
+    <ol>
+      <li>This statement is issued by Kumpulan Wang Simpanan Pekerja (KWSP) and reflects contributions credited to the member's account for the stated contribution month.</li>
+      <li>Contribution amounts are as remitted by the registered employer and validated against the member's registered particulars.</li>
+      <li>Any discrepancy in employer name or contribution amount should be reported to the Member Services Division within thirty (30) days of the statement date.</li>
+      <li>This statement is computer-generated and is valid without a handwritten signature. It is issued for record and verification purposes only.</li>
+      <li>Figures shown are in Malaysian Ringgit (RM) and are exclusive of any dividend declared for the year.</li>
+    </ol>
+  </div>
+
+  <!-- SIGNATURE / STAMP -->
+  <div class="stamp-wrap">
+    <div class="stamp">
+      <div class="arc-top">Kumpulan Wang<br>Simpanan Pekerja</div>
+      <div class="mid">VERIFIED</div>
+      <div class="arc-bot">Member Services<br>05 NOV 2024</div>
+    </div>
+  </div>
+
+  <div class="sign-area">
+    <div class="sign-box">
+      <div class="sign-line">
+        <div class="role">Authorised Officer</div>
+        <div class="small">Member Services Division</div>
+        <div class="small">Kumpulan Wang Simpanan Pekerja</div>
+      </div>
+    </div>
+    <div class="sign-box">
+      <div class="sign-line">
+        <div class="role">Statement Reference</div>
+        <div class="small">EPF-STMT-2024-10-4471</div>
+        <div class="small">Issued: 05 November 2024</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>KWSP / EPF Malaysia — Member Services Division</span>
+    <span>Statement Ref: EPF-STMT-2024-10-4471 &nbsp;·&nbsp; Member: EPF-987654321</span>
+  </div>
+
+</div>
+</body>
+</html>

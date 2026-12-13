@@ -1,0 +1,5080 @@
+{
+ "7ba1549356": {
+  "id": "7ba1549356",
+  "created": 1796892775.1841614,
+  "updated": 1796894256.5431025,
+  "seed": 8102228,
+  "customer": "Takaful Malaysia",
+  "title": "Claim Mismatch Checker",
+  "status": "ready",
+  "notes": "Takaful Malaysia, motor claims dept, Shah Alam. Spoke to En. Hafiz (claims manager) 10 Dec.\n- ~1,200 own-damage claims a month, adjusters check police report, workshop quote and driving licence by hand\n- Typical catches: licence expired on accident date, report lodged late (>24h), quote above market value, car reg not matching the certificate\n- Want to see an adjuster open a claim and get the mismatches flagged before approving\n- English. Adjuster makes the call.",
+  "retry": null,
+  "brief": {
+   "about": "Malaysian takaful operator offering Family and General Takaful, based in Kuala Lumpur.",
+   "site": "https://www.takaful-malaysia.com.my",
+   "want": "See an adjuster open a claim and get mismatches flagged before approving.",
+   "today": "Motor claims dept in Shah Alam handles ~1,200 own-damage claims a month; adjusters manually check police report, workshop quote and driving licence.",
+   "musts": [
+    "English",
+    "Adjuster makes the call"
+   ],
+   "facts": [
+    {
+     "text": "Takaful Malaysia incorporated 29 November 1984; composite licence split into two in 2018.",
+     "url": "https://www.takaful-malaysia.com.my/en/about-us",
+     "title": "About Us"
+    },
+    {
+     "text": "Group total assets RM18.61 billion as at 30 June 2026.",
+     "url": "https://www.takaful-malaysia.com.my/en/about-us/background",
+     "title": "Background"
+    },
+    {
+     "text": "Own damage claims: report within 24 hours, approved workshop, adjuster assesses.",
+     "url": "https://malaysia4u.com/car-insurance-guide",
+     "title": "Car Insurance & Takaful Malaysia: NCD, Claims, Premiums"
+    },
+    {
+     "text": "Claim documents include police report, driving licence copy, repair estimate.",
+     "url": "https://malaysia4u.com/insurance-guide",
+     "title": "Insurance in Malaysia: Claims, Exclusions and Takaful"
+    }
+   ],
+   "sources": [
+    {
+     "title": "About Us",
+     "url": "https://www.takaful-malaysia.com.my/en/about-us"
+    },
+    {
+     "title": "Background",
+     "url": "https://www.takaful-malaysia.com.my/en/about-us/background"
+    },
+    {
+     "title": "Car Insurance & Takaful Malaysia: NCD, Claims, Premiums",
+     "url": "https://malaysia4u.com/car-insurance-guide"
+    },
+    {
+     "title": "Insurance in Malaysia: Claims, Exclusions and Takaful",
+     "url": "https://malaysia4u.com/insurance-guide"
+    }
+   ]
+  },
+  "points": [
+   {
+    "key": "customer",
+    "label": "Customer unit",
+    "value": "Takaful Malaysia, motor claims dept",
+    "guessed": false
+   },
+   {
+    "key": "user",
+    "label": "Users",
+    "value": "adjuster",
+    "guessed": false
+   },
+   {
+    "key": "job",
+    "label": "Task",
+    "value": "open a claim and get mismatches flagged",
+    "guessed": false
+   },
+   {
+    "key": "input",
+    "label": "Input",
+    "value": "police report, workshop quote, driving licence",
+    "guessed": false
+   },
+   {
+    "key": "output",
+    "label": "Output",
+    "value": "mismatches flagged before approving",
+    "guessed": false
+   },
+   {
+    "key": "wow",
+    "label": "Lead with",
+    "value": "mismatches flagged before approving",
+    "guessed": false
+   }
+  ],
+  "questions": [],
+  "thread": [
+   {
+    "id": "c10ce5e5",
+    "role": "user",
+    "kind": "notes",
+    "at": 1796892775.1841774,
+    "text": "Takaful Malaysia, motor claims dept, Shah Alam. Spoke to En. Hafiz (claims manager) 10 Dec.\n- ~1,200 own-damage claims a month, adjusters check police report, workshop quote and driving licence by hand\n- Typical catches: licence expired on accident date, report lodged late (>24h), quote above market value, car reg not matching the certificate\n- Want to see an adjuster open a claim and get the mismatches flagged before approving\n- English. Adjuster makes the call."
+   },
+   {
+    "id": "56740596",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1796892775.184816,
+    "steps": [
+     {
+      "label": "Reading your notes",
+      "state": "done"
+     },
+     {
+      "label": "Searching the web",
+      "state": "done"
+     },
+     {
+      "label": "Writing the brief",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "07dd67ad",
+    "role": "factory",
+    "kind": "brief",
+    "at": 1796892787.4881387
+   },
+   {
+    "id": "9de437cc",
+    "role": "factory",
+    "kind": "text",
+    "at": 1796892806.6747131,
+    "text": "The demo story is ready on the right. Build it, or tell me what to change."
+   },
+   {
+    "id": "6336f52c",
+    "role": "factory",
+    "kind": "build",
+    "at": 1796892807.5906014,
+    "text": "Building it now. Watch it on the right."
+   },
+   {
+    "id": "a00aea43",
+    "role": "factory",
+    "kind": "result",
+    "at": 1796894156.7417781,
+    "version": 1,
+    "text": "Click through it on the right. All data in it is made up."
+   }
+  ],
+  "plan": {
+   "title": "Claim Mismatch Checker",
+   "for": "for Takaful Malaysia Motor Claims",
+   "pitch": "Flags mismatches in motor claim documents for adjusters before they approve.",
+   "story": {
+    "setting": "Shah Alam, 10 Dec morning: adjuster Siti opens claim CLM-2024-12345 for a collision.",
+    "hero": "Ahmad bin Abdullah, claim CLM-2024-12345",
+    "plants": [
+     "Driving licence expired 3 months before accident date",
+     "Police report lodged 2 days after accident",
+     "Workshop quote RM 8,500 exceeds market value RM 6,000",
+     "Car registration in report not matching certificate"
+    ],
+    "outcome": "Adjuster reviews flagged mismatches and decides to investigate further."
+   },
+   "scenes": [
+    {
+     "title": "Claim opened",
+     "shows": "Adjuster opens claim CLM-2024-12345 and sees document summary.",
+     "ai": null,
+     "lead": false
+    },
+    {
+     "title": "Documents uploaded",
+     "shows": "Police report, workshop quote, and driving licence displayed.",
+     "ai": null,
+     "lead": false
+    },
+    {
+     "title": "Mismatches flagged",
+     "shows": "AI highlights four mismatches with details and severity.",
+     "ai": "flag_mismatches",
+     "lead": true
+    },
+    {
+     "title": "Adjuster decision",
+     "shows": "Adjuster reviews flags and marks claim for further investigation.",
+     "ai": null,
+     "lead": false
+    }
+   ],
+   "docs": [
+    {
+     "key": "police_report",
+     "name": "Police Report",
+     "shows": "Accident date, location, vehicle reg, report date"
+    },
+    {
+     "key": "workshop_quote",
+     "name": "Workshop Quote",
+     "shows": "Repair items, total cost, vehicle reg"
+    },
+    {
+     "key": "driving_licence",
+     "name": "Driving Licence",
+     "shows": "Licence number, expiry date, holder name"
+    }
+   ],
+   "data": "5 sample claims; 1 hero with 4 planted problems, others clean or minor issues",
+   "language": "English",
+   "not_included": "No real customer data, no automated approval",
+   "ai": [
+    {
+     "key": "flag_mismatches",
+     "name": "Flag Mismatches",
+     "what": "Compares documents and flags mismatches against rules",
+     "inputs": [
+      {
+       "name": "police_report",
+       "description": "Text content of police report"
+      },
+      {
+       "name": "workshop_quote",
+       "description": "Text content of workshop quote"
+      },
+      {
+       "name": "driving_licence",
+       "description": "Text content of driving licence"
+      }
+     ],
+     "steps": [
+      {
+       "name": "Extract facts",
+       "instruction": "Extract key facts from each document: accident date, report date, licence expiry, vehicle registration, quote amount, market value."
+      },
+      {
+       "name": "Check rules",
+       "instruction": "Apply rules: licence expiry must be after accident date; report lodged within 24 hours; quote not exceed market value; vehicle registration matches certificate."
+      }
+     ],
+     "returns": {
+      "mismatches": "List of mismatches with description and severity",
+      "summary": "Overall summary of findings",
+      "verdict": "Overall verdict: clear or flagged"
+     },
+     "rules": [
+      {
+       "label": "Licence valid on accident date",
+       "kind": "days_left_min",
+       "field": "licence_expiry",
+       "value": 0
+      },
+      {
+       "label": "Report lodged within 24 hours",
+       "kind": "max",
+       "field": "report_delay_hours",
+       "value": 24
+      },
+      {
+       "label": "Quote not exceed market value",
+       "kind": "max",
+       "field": "quote_amount",
+       "value": 6000
+      },
+      {
+       "label": "Vehicle registration matches",
+       "kind": "same",
+       "field": "vehicle_reg_report",
+       "other": "vehicle_reg_certificate"
+      }
+     ],
+     "facts": {
+      "licence_expiry": "Date of licence expiry (YYYY-MM-DD)",
+      "accident_date": "Date of accident (YYYY-MM-DD)",
+      "report_delay_hours": "Hours between accident and report (number)",
+      "quote_amount": "Workshop quote total in RM (number)",
+      "market_value": "Market value of vehicle in RM (number)",
+      "vehicle_reg_report": "Vehicle registration in police report (string)",
+      "vehicle_reg_certificate": "Vehicle registration in certificate (string)"
+     },
+     "sample": {
+      "police_report": "Accident date: 2024-11-01, Report date: 2024-11-03, Vehicle reg: WXY 1234",
+      "workshop_quote": "Total quote: RM 8,500, Vehicle reg: WXY 1234",
+      "driving_licence": "Licence expiry: 2024-08-01, Holder: Ahmad bin Abdullah"
+     }
+    }
+   ],
+   "card": {
+    "Claim Number": "CLM-2024-12345",
+    "Policyholder Name": "Ahmad bin Abdullah",
+    "Policyholder ID Number": "800101-10-5678",
+    "Policyholder Address": "No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor",
+    "Vehicle Registration Number": "WXY 1234",
+    "Vehicle Make and Model": "Perodua Myvi 1.3",
+    "Vehicle Year": "2018",
+    "Accident Date": "2024-11-01",
+    "Police Report Date": "2024-11-03",
+    "Police Report Number": "PR-2024-11-0456",
+    "Workshop Name": "Bengkel Jaya Auto Sdn Bhd",
+    "Workshop Address": "Lot 5, Jalan Industri 2, Kawasan Perindustrian Ringan, 43300 Seri Kembangan, Selangor",
+    "Workshop Quote Amount": "RM 8,500",
+    "Driving Licence Number": "D1234567",
+    "Driving Licence Expiry Date": "2024-08-01",
+    "Bank Account Number": "1234567890",
+    "Bank Name": "Maybank Berhad",
+    "Market Value of Vehicle": "RM 6,000",
+    "Certificate of Registration Number": "VOC-2018-789012"
+   }
+  },
+  "build": {
+   "stages": [
+    {
+     "label": "Writing sample documents",
+     "detail": "3 of 3 documents ready",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796892807.591574,
+     "ended": 1796892886.385862
+    },
+    {
+     "label": "Setting up Agent Studio",
+     "detail": "1 of 1 workflows ready in Customer Demos",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796892886.386483,
+     "ended": 1796892905.0660722
+    },
+    {
+     "label": "Testing the story",
+     "detail": "AI found 3 of 4 planted problems after one fix",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796892905.0667684,
+     "ended": 1796892927.3103962
+    },
+    {
+     "label": "Fixing the AI",
+     "detail": "1 of 1 workflows ready in Customer Demos",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796892906.2912498,
+     "ended": 1796892923.1838038
+    },
+    {
+     "label": "Designing the look",
+     "detail": "A claims desk, not a dashboard: one claim file laid out like a case folder, where the AI acts as a second pair of eyes that has already read all three documents and pinned its findings in the margin.",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796892927.3109133,
+     "ended": 1796892997.0430384
+    },
+    {
+     "label": "Building and testing",
+     "detail": "62 KB, story walked 5 times",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796892997.045169,
+     "ended": 1796894150.1634436
+    },
+    {
+     "label": "Final check",
+     "detail": "Story walks with no errors",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796894150.1643293,
+     "ended": 1796894155.4215355
+    }
+   ],
+   "log": [
+    {
+     "at": 1796893375.790976,
+     "text": "Wrote probe.html"
+    },
+    {
+     "at": 1796893505.232391,
+     "text": "Wrote index.html"
+    },
+    {
+     "at": 1796893536.0205252,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1796893539.1066422,
+     "text": "Looked at screenshot 6-4-mismatches-flagged.png"
+    },
+    {
+     "at": 1796893550.4092448,
+     "text": "Looked at screenshot 1-first-screen.png"
+    },
+    {
+     "at": 1796893557.541665,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893558.610338,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893559.3092866,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893560.8209653,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893568.7481103,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893570.2441232,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893571.1759026,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893572.074624,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893577.5567408,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893578.6864824,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893580.2199755,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893590.118543,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893591.5965946,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893592.0475674,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893592.9191022,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893602.7193594,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893616.4638572,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893628.6346931,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893634.4886749,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893650.0230393,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893658.056678,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893696.5016634,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1796893701.193043,
+     "text": "Looked at screenshot 5-rail-working-state.png"
+    },
+    {
+     "at": 1796893710.9383316,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893719.7851803,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893720.3218403,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893721.0025623,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893721.7024734,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893746.7183847,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893752.935931,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893765.0007288,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893765.5077248,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893778.8608122,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893830.3271363,
+     "text": "Walked the story in Chrome: no errors; design review: changes needed"
+    },
+    {
+     "at": 1796893840.161521,
+     "text": "Looked at screenshot 6-4-mismatches-flagged.png"
+    },
+    {
+     "at": 1796893881.137927,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893895.6038492,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893904.8406687,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893914.5054102,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893915.1096163,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893915.9658742,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893933.2595007,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796893940.2589016,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894020.1910377,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894036.1793754,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894042.1477182,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894064.9558973,
+     "text": "Walked the story in Chrome: no errors"
+    },
+    {
+     "at": 1796894070.504885,
+     "text": "Looked at screenshot 6-4-mismatches-flagged.png"
+    },
+    {
+     "at": 1796894084.275159,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894092.4054372,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894093.4389496,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894121.809152,
+     "text": "Walked the story in Chrome: no errors"
+    },
+    {
+     "at": 1796894141.655585,
+     "text": "Looked at screenshot 4-result.png"
+    }
+   ]
+  },
+  "versions": [
+   {
+    "n": 1,
+    "note": "First build",
+    "at": 1796894155.42253,
+    "kb": 63.0,
+    "checked": true
+   }
+  ],
+  "suggestions": [
+   "Add multi-claim dashboard view",
+   "Show severity color coding",
+   "Export flagged claim report PDF"
+  ],
+  "docs": [
+   {
+    "key": "police_report",
+    "name": "Police Report",
+    "shows": "Accident date, location, vehicle reg, report date",
+    "pdf": true
+   },
+   {
+    "key": "workshop_quote",
+    "name": "Workshop Quote",
+    "shows": "Repair items, total cost, vehicle reg",
+    "pdf": true
+   },
+   {
+    "key": "driving_licence",
+    "name": "Driving Licence",
+    "shows": "Licence number, expiry date, holder name",
+    "pdf": true
+   }
+  ],
+  "workflows": [
+   {
+    "key": "flag_mismatches",
+    "name": "Takaful Malaysia - Claim Mismatch Checker - Flag Mismatches",
+    "what": "Compares documents and flags mismatches against rules",
+    "id": "71d970fc-abdf-4d70-a540-179134015a91",
+    "version": "1796892906402",
+    "inputs": [
+     "police_report",
+     "workshop_quote",
+     "driving_licence"
+    ],
+    "returns": [
+     "mismatches",
+     "summary",
+     "verdict",
+     "checks"
+    ],
+    "rules": [
+     "Licence valid on accident date",
+     "Report lodged within 24 hours",
+     "Quote not exceed market value",
+     "Vehicle registration matches"
+    ],
+    "ok": true,
+    "secs": 16.7,
+    "space": "Customer Demos",
+    "test_output": "{\"mismatches\": [{\"description\": \"Driving licence expired 2024-08-01, before the accident on 2024-11-01 (rule: licence must be valid on accident date)\", \"severity\": \"high\"}, {\"description\": \"Police report lodged 2024-11-03, 48 hours after the 2024-11-01 accident, exceeding the 24-hour limit\", \"severity\": \"high\"}, {\"description\": \"Workshop quote RM 8,500 exceeds the vehicle market value of RM 6,000\", \"severity\": \"high\"}], \"summary\": \"Three rule failures: licence expired before the accident, police report lodged outside the 24-hour window, and repair quote above market value. Vehicle registration WXY 1234 is consistent across the police report, workshop quote and licence, so no registration mismatch. No additional issues found beyond the rule checks.\", \"verdict\": \"needs_action\", \"checks\": [{\"id\": \"R1\", \"rule\": \"Licence valid on accident date\", \"result\": \"fail\", \"evidence\": \"2024-08-01 (-861 days left, min 0)\"}, {\"id\": \"R2\", \"rule\": \"Report lodged within 24 hours\", \"result\": \"fail\", \"evidence\": \"48 (max 24)\"}, {\"id\": \"R3\", \"rule\": \"Quote not exceed market value\", \"result\": \"fail\", \"evidence\": \"8500 (max 6000)\"}, {\"id\": \"R4\", \"rule\": \"Vehicle registration matches\", \"result\": \"pass\", \"evidence\": \"WXY 1234 vs WXY 1234\"}]}"
+   }
+  ],
+  "story_test": {
+   "plants": [
+    {
+     "text": "Driving licence expired 3 months before accident date",
+     "found": true
+    },
+    {
+     "text": "Police report lodged 2 days after accident",
+     "found": true
+    },
+    {
+     "text": "Workshop quote RM 8,500 exceeds market value RM 6,000",
+     "found": true
+    },
+    {
+     "text": "Car registration in report not matching certificate",
+     "found": false
+    }
+   ],
+   "fixed": true,
+   "at": 1796892927.310392
+  },
+  "design": "# Claim Mismatch Checker — design.md\n\n## Idea\nA claims desk, not a dashboard: one claim file laid out like a case folder, where the AI acts as a second pair of eyes that has already read all three documents and pinned its findings in the margin.\n\n## Layout\n1280x800, single screen, no wizard.\n- **Top bar (64px):** claim reference in mono, insured name, \"Motor Takaful · Own Damage\", and the accident date. Right side: adjuster initials.\n- **Left column (360px):** the document folder — three stacked document cards (Police Report, Workshop Quote, Driving Licence), each with a thumbnail, page count, and one extracted key value. Selected card is lifted with a green left edge.\n- **Main area (920px, the rest):** document page view of the selected card, values highlighted inline where they were read.\n- **Right drawer (400px, overlays main):** the Mismatch Check rail — this is where the AI output lives, so findings never cover the evidence entirely.\n- **Sticky footer (72px):** \"Request documents · Refer to investigation · Approve claim\", with a required-reason field appearing on the first two.\nScenes: 1 opens on the folder + claim header; 2 clicks each document card in turn; 3 runs the check and the rail fills; 4 selects \"Refer to investigation\", types a two-line reason, confirms — the header gains an amber \"Under investigation\" strip.\n\n## The moment\nThe rail slides in with a count header, **\"4 mismatches found\"**, then four rows stagger in at 120ms. Each row is one comparison, not a sentence: `DRIVING LICENCE · expiry` over `ACCIDENT DATE` in two columns, the gap (e.g. days/months) in mono between them, a severity chip (High/Medium) at right, and the source document named underneath. High-severity rows carry a 3px amber-red left bar. The eye lands on the count, then the two High bars — two seconds, no reading required.\n\n## Brand and colour\nApproximate Takaful Malaysia identity — I am not certain of official hexes: brand green `#0B6B4F`, gold `#C9A227`. Use green for the top bar, selected states and the primary action only; gold for the logo lockup and the rule under the header. Neutrals: paper `#F7F6F2`, surface `#FFFFFF`, ink `#15191C`, line `#E3E0D8`. Severity: amber `#B45309`, red `#B3261E` — risk colour appears nowhere else.\n\n## Type\nIBM Plex Sans (engineered, institutional — right for adjusters). JetBrains Mono for claim IDs, plate numbers, RM amounts, dates.\nScale: 26 claim title / 18 section / 15 body / 13.5 labels / 13 chips and captions.\n\n## Details\n- Plate numbers and policy numbers always monospaced, with `O`/`0` visually distinguished.\n- RM amounts right-aligned, tabular figures, no decimals unless present in source.\n- Each flag names its source document and page, clickable to jump the page view.\n- Accident-to-lodgement shown as a two-point mini timeline with the day gap.\n- Footer verbs are claims-desk verbs: \"Refer to investigation\", never \"Flag\".\n\n## Avoid\n- Four KPI tiles at the top; the count lives in one line in the rail.\n- Traffic-light red/green on every row — only genuine severity gets colour.\n- Modal pop-ups or a multi-step wizard hiding the documents behind the findings.",
+  "uploads": [
+   {
+    "key": "up_df943be1",
+    "name": "police_report_photo.jpg",
+    "pdf": false
+   }
+  ]
+ },
+ "64fe038ee3": {
+  "id": "64fe038ee3",
+  "created": 1796894280.8348143,
+  "updated": 1797129721.7168841,
+  "seed": 6618627,
+  "customer": "Public Bank",
+  "title": "Refinance Pre-Check",
+  "status": "ready",
+  "notes": "Public Bank, Retail Lending Centre KL. Met Ms Tan (VP mortgage ops) 10 Dec.\n- Mortgage refinance applications ~800/mth; processors check salary slips, EPF statement, valuation report, sale & purchase agreement manually\n- Usual issues: DSR above 70%, valuation older than 6 months, borrower age + tenure past 70, name on S&P not matching IC\n- Want a processor to open one application and see what fails before sending to credit\n- English UI. Credit decides.",
+  "retry": null,
+  "brief": {
+   "about": "Malaysian bank headquartered in Kuala Lumpur, founded 1966",
+   "site": "https://www.publicbankgroup.com",
+   "want": "A processor to open one application and see what fails before sending to credit.",
+   "today": "Retail Lending Centre KL handles ~800 refinance applications/mth; processors manually check salary slips, EPF statements, valuation reports and S&P agreements.",
+   "musts": [
+    "English UI",
+    "Credit decides"
+   ],
+   "facts": [
+    {
+     "text": "Founded 1966; listed on Bursa Malaysia 6 April 1967",
+     "url": "https://www.publicbankgroup.com/about-us/who-we-are",
+     "title": "Who We Are"
+    },
+    {
+     "text": "Market leader in consumer banking and retail commercial banking for SMEs",
+     "url": "https://www.publicbankgroup.com/about-us/who-we-are",
+     "title": "Who We Are"
+    },
+    {
+     "text": "Headquarters at Menara Public Bank, 146 Jalan Ampang, Kuala Lumpur",
+     "url": "https://www.globaldata.com/company-profile/public-bank-berhad",
+     "title": "Public Bank Berhad Company Profile - Public Bank Berhad Overview - GlobalData"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Who We Are",
+     "url": "https://www.publicbankgroup.com/about-us/who-we-are"
+    },
+    {
+     "title": "Public Bank Berhad Company Profile - Public Bank Berhad Overview - GlobalData",
+     "url": "https://www.globaldata.com/company-profile/public-bank-berhad"
+    }
+   ]
+  },
+  "points": [
+   {
+    "key": "customer",
+    "label": "Customer unit",
+    "value": "Public Bank Retail Lending Centre KL",
+    "guessed": false
+   },
+   {
+    "key": "user",
+    "label": "Users",
+    "value": "mortgage processors",
+    "guessed": false
+   },
+   {
+    "key": "job",
+    "label": "Task",
+    "value": "open one application and see what fails",
+    "guessed": false
+   },
+   {
+    "key": "input",
+    "label": "Input",
+    "value": "salary slips, EPF statement, valuation report, S&P",
+    "guessed": false
+   },
+   {
+    "key": "output",
+    "label": "Output",
+    "value": "see what fails before sending to credit",
+    "guessed": false
+   },
+   {
+    "key": "wow",
+    "label": "Lead with",
+    "value": "DSR breach flagged",
+    "guessed": false
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "point": "wow",
+    "text": "Which result should the demo open with?",
+    "options": [
+     {
+      "label": "Catch DSR above 70% instantly",
+      "hint": "Most common failure",
+      "value": "DSR breach flagged"
+     },
+     {
+      "label": "Flag stale valuation over 6 months",
+      "hint": "Clear, visual check",
+      "value": "Valuation age flagged"
+     },
+     {
+      "label": "Name mismatch on S&P vs IC",
+      "hint": "Dramatic catch",
+      "value": "Name mismatch caught"
+     }
+    ],
+    "answer": 0,
+    "custom": null
+   }
+  ],
+  "thread": [
+   {
+    "id": "ae0b79ff",
+    "role": "user",
+    "kind": "notes",
+    "at": 1796894280.8348317,
+    "text": "Public Bank, Retail Lending Centre KL. Met Ms Tan (VP mortgage ops) 10 Dec.\n- Mortgage refinance applications ~800/mth; processors check salary slips, EPF statement, valuation report, sale & purchase agreement manually\n- Usual issues: DSR above 70%, valuation older than 6 months, borrower age + tenure past 70, name on S&P not matching IC\n- Want a processor to open one application and see what fails before sending to credit\n- English UI. Credit decides."
+   },
+   {
+    "id": "93efa71e",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1796894280.83615,
+    "steps": [
+     {
+      "label": "Reading your notes",
+      "state": "done"
+     },
+     {
+      "label": "Searching the web",
+      "state": "done"
+     },
+     {
+      "label": "Writing the brief",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "33ca27be",
+    "role": "factory",
+    "kind": "brief",
+    "at": 1796894288.1382446
+   },
+   {
+    "id": "6de1561d",
+    "role": "factory",
+    "kind": "question",
+    "at": 1796894290.3153818,
+    "question": "q1"
+   },
+   {
+    "id": "12eddebb",
+    "role": "factory",
+    "kind": "text",
+    "at": 1796894302.1736476,
+    "text": "I filled the open points with my best guess. The demo story is ready on the right. Build it, or tell me what to change."
+   },
+   {
+    "id": "09cf3386",
+    "role": "factory",
+    "kind": "build",
+    "at": 1796894302.6375306,
+    "text": "Building it now. Watch it on the right."
+   },
+   {
+    "id": "9f8bf64a",
+    "role": "factory",
+    "kind": "result",
+    "at": 1796894721.498737,
+    "version": 1,
+    "text": "Click through it on the right. All data in it is made up."
+   }
+  ],
+  "plan": {
+   "title": "Refinance Pre-Check",
+   "for": "for Public Bank Retail Lending Centre KL",
+   "pitch": "A processor opens one refinance application and sees what fails before sending to credit.",
+   "story": {
+    "setting": "Monday morning, a mortgage processor at Public Bank KL opens a new refinance file for a borrower.",
+    "hero": "Lim Wei Ming, application RF-2025-0347",
+    "plants": [
+     "DSR is 74% (above 70% limit)",
+     "Valuation report dated 8 months ago",
+     "Borrower age 62 + 15-year tenure = 77",
+     "S&P name 'Lim Wei Ming' vs IC 'Lim Wei Min'"
+    ],
+    "outcome": "Processor flags issues and requests updated valuation and corrected S&P."
+   },
+   "scenes": [
+    {
+     "title": "Application lands",
+     "shows": "Processor opens RF-2025-0347, sees four uploaded documents.",
+     "ai": null,
+     "lead": false
+    },
+    {
+     "title": "AI reads documents",
+     "shows": "AI extracts key facts from salary slips, EPF, valuation, and S&P.",
+     "ai": "extract_facts",
+     "lead": false
+    },
+    {
+     "title": "Rules check runs",
+     "shows": "System checks DSR, valuation age, age+tenure, and name match.",
+     "ai": "check_rules",
+     "lead": false
+    },
+    {
+     "title": "DSR breach flagged",
+     "shows": "Processor sees DSR 74% flagged red, plus three other issues.",
+     "ai": "check_rules",
+     "lead": true
+    }
+   ],
+   "docs": [
+    {
+     "key": "salary_slips",
+     "name": "Salary Slips (3 months)",
+     "shows": "Monthly gross salary RM 8,500, net RM 7,200"
+    },
+    {
+     "key": "epf_statement",
+     "name": "EPF Statement",
+     "shows": "Monthly EPF contribution RM 1,020, balance RM 120,000"
+    },
+    {
+     "key": "valuation_report",
+     "name": "Valuation Report",
+     "shows": "Property value RM 650,000, dated 8 months ago"
+    },
+    {
+     "key": "sale_purchase_agreement",
+     "name": "Sale & Purchase Agreement",
+     "shows": "Borrower name 'Lim Wei Ming', purchase price RM 600,000"
+    }
+   ],
+   "data": "5 sample applications; RF-2025-0347 has all four planted problems.",
+   "language": "English",
+   "not_included": "No real customer data; credit decision not automated.",
+   "ai": [
+    {
+     "key": "extract_facts",
+     "name": "Extract Facts",
+     "what": "Extracts key facts from the four documents.",
+     "inputs": [
+      {
+       "name": "documents",
+       "description": "Text content of salary slips, EPF statement, valuation report, and S&P."
+      }
+     ],
+     "steps": [
+      {
+       "name": "Extract",
+       "instruction": "Extract the following facts from the provided documents: monthly gross income, monthly debt obligations, borrower age, loan tenure, property valuation amount, valuation date, borrower name on S&P, borrower name on IC. Return as JSON."
+      }
+     ],
+     "returns": {
+      "monthly_gross_income": "number",
+      "monthly_debt_obligations": "number",
+      "borrower_age": "number",
+      "loan_tenure_years": "number",
+      "property_valuation": "number",
+      "valuation_date": "date",
+      "sp_name": "string",
+      "ic_name": "string"
+     },
+     "rules": [],
+     "facts": {},
+     "sample": {
+      "documents": "Salary slips: gross RM 8,500/month. EPF statement: contribution RM 1,020/month. Valuation report: property value RM 650,000, dated 2025-04-10. S&P: borrower name 'Lim Wei Ming'. IC: name 'Lim Wei Min'. Loan tenure: 15 years. Borrower age: 62. Monthly debt obligations: RM 6,300."
+     }
+    },
+    {
+     "key": "check_rules",
+     "name": "Check Rules",
+     "what": "Applies hard rules to extracted facts and returns issues.",
+     "inputs": [
+      {
+       "name": "facts",
+       "description": "JSON of extracted facts from extract_facts step."
+      }
+     ],
+     "steps": [
+      {
+       "name": "Check",
+       "instruction": "Given the facts, check each rule and list any breaches with a short description. Rules: DSR must be <= 70%; valuation date must be within 6 months; borrower age + loan tenure must be <= 70; name on S&P must match name on IC."
+      }
+     ],
+     "returns": {
+      "verdict": "string (PASS/FAIL)",
+      "issues": "list of strings",
+      "dsr": "number",
+      "age_plus_tenure": "number",
+      "valuation_age_days": "number"
+     },
+     "rules": [
+      {
+       "label": "DSR max 70%",
+       "kind": "ratio_max",
+       "field": "monthly_debt_obligations",
+       "other": "monthly_gross_income",
+       "value": 0.7
+      },
+      {
+       "label": "Valuation within 6 months",
+       "kind": "age_max_days",
+       "field": "valuation_date",
+       "value": 180
+      },
+      {
+       "label": "Age plus tenure max 70",
+       "kind": "max",
+       "field": "age_plus_tenure",
+       "value": 70
+      },
+      {
+       "label": "S&P name matches IC",
+       "kind": "same",
+       "field": "sp_name",
+       "other": "ic_name"
+      }
+     ],
+     "facts": {
+      "monthly_debt_obligations": "Monthly debt obligations in RM",
+      "monthly_gross_income": "Monthly gross income in RM",
+      "valuation_date": "Date of valuation report (YYYY-MM-DD)",
+      "age_plus_tenure": "Borrower age plus loan tenure in years",
+      "sp_name": "Borrower name on S&P",
+      "ic_name": "Borrower name on IC"
+     },
+     "sample": {
+      "facts": "{\"monthly_debt_obligations\": 6300, \"monthly_gross_income\": 8500, \"valuation_date\": \"2025-04-10\", \"age_plus_tenure\": 77, \"sp_name\": \"Lim Wei Ming\", \"ic_name\": \"Lim Wei Min\"}"
+     }
+    }
+   ],
+   "card": {
+    "Applicant Name": "Lim Wei Ming",
+    "Application Reference Number": "RF-2025-0347",
+    "Identity Card Name": "Lim Wei Min",
+    "Identity Card Number": "820514-10-5531",
+    "Monthly Gross Income": "RM 8,500",
+    "EPF Monthly Contribution": "RM 1,020",
+    "Property Valuation Amount": "RM 650,000",
+    "Valuation Report Date": "2025-04-10",
+    "Sale and Purchase Agreement Borrower Name": "Lim Wei Ming",
+    "Sale and Purchase Agreement Date": "2025-03-15",
+    "Loan Tenure": "15 years",
+    "Borrower Age": "62",
+    "Monthly Debt Obligations": "RM 6,300",
+    "Debt Service Ratio": "74%",
+    "Property Address": "No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor",
+    "Employer Name": "Syarikat Maju Jaya Sdn Bhd",
+    "Bank Account Number": "1234567890",
+    "Salary Slip Month 1": "January 2025",
+    "Salary Slip Month 2": "February 2025",
+    "Salary Slip Month 3": "March 2025"
+   }
+  },
+  "build": {
+   "stages": [
+    {
+     "label": "Writing sample documents",
+     "detail": "3 of 3 documents ready",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796894302.6390922,
+     "ended": 1796894338.739747
+    },
+    {
+     "label": "Setting up Agent Studio",
+     "detail": "2 of 2 workflows ready in Customer Demos",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796894338.7407775,
+     "ended": 1796894346.1049492
+    },
+    {
+     "label": "Testing the story",
+     "detail": "AI found 4 of 4 planted problems",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796894346.1064553,
+     "ended": 1796894347.197387
+    },
+    {
+     "label": "Designing the look",
+     "detail": "A credit pre-check desk, not a dashboard: one application opened like a file, every policy breach a visible line with its evidence attached.",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796894347.1985703,
+     "ended": 1796894398.7538888
+    },
+    {
+     "label": "Building and testing",
+     "detail": "54 KB, story walked 1 time",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796894398.756375,
+     "ended": 1796894708.6795714
+    },
+    {
+     "label": "Final check",
+     "detail": "Story walks with no errors",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796894708.6809046,
+     "ended": 1796894718.3693054
+    }
+   ],
+   "log": [
+    {
+     "at": 1796894531.4905212,
+     "text": "Wrote index.html"
+    },
+    {
+     "at": 1796894563.2383568,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1796894566.5463774,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894578.362089,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894585.0506458,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894588.7362697,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894600.3255463,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894604.5302818,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894607.6328225,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894617.036855,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894625.8553019,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894633.3079758,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894641.8776524,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894645.432478,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894657.567495,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894661.5937147,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894664.5081058,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894667.3300512,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894670.257144,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894678.694344,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894681.438475,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894686.5801363,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894692.8919644,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796894700.855092,
+     "text": "Fixed index.html"
+    }
+   ]
+  },
+  "versions": [
+   {
+    "n": 1,
+    "note": "First build",
+    "at": 1796894718.3708441,
+    "kb": 54.2,
+    "checked": true
+   }
+  ],
+  "suggestions": [
+   "Add document upload preview",
+   "Show rule breach explanations",
+   "Export flagged issues summary"
+  ],
+  "docs": [
+   {
+    "key": "salary_slips",
+    "name": "Salary Slips (3 months)",
+    "shows": "Monthly gross salary RM 8,500, net RM 7,200",
+    "pdf": true
+   },
+   {
+    "key": "epf_statement",
+    "name": "EPF Statement",
+    "shows": "Monthly EPF contribution RM 1,020, balance RM 120,000",
+    "pdf": true
+   },
+   {
+    "key": "valuation_report",
+    "name": "Valuation Report",
+    "shows": "Property value RM 650,000, dated 8 months ago",
+    "pdf": true
+   }
+  ],
+  "workflows": [
+   {
+    "key": "extract_facts",
+    "name": "Public Bank - Refinance Pre-Check - Extract Facts",
+    "what": "Extracts key facts from the four documents.",
+    "id": "5e35c705-a3d3-4c68-aaad-cc06b94092bb",
+    "version": "1796894338895",
+    "inputs": [
+     "documents"
+    ],
+    "returns": [
+     "monthly_gross_income",
+     "monthly_debt_obligations",
+     "borrower_age",
+     "loan_tenure_years",
+     "property_valuation",
+     "valuation_date",
+     "sp_name",
+     "ic_name"
+    ],
+    "rules": [],
+    "ok": true,
+    "secs": 2.6,
+    "space": "Customer Demos",
+    "test_output": "{\"monthly_gross_income\": 8500, \"monthly_debt_obligations\": 6300, \"borrower_age\": 62, \"loan_tenure_years\": 15, \"property_valuation\": 650000, \"valuation_date\": \"2025-04-10\", \"sp_name\": \"Lim Wei Ming\", \"ic_name\": \"Lim Wei Min\"}"
+   },
+   {
+    "key": "check_rules",
+    "name": "Public Bank - Refinance Pre-Check - Check Rules",
+    "what": "Applies hard rules to extracted facts and returns issues.",
+    "id": "55742908-24e7-4d61-8c21-c52cfa1b6229",
+    "version": "1796894341675",
+    "inputs": [
+     "facts"
+    ],
+    "returns": [
+     "verdict",
+     "issues",
+     "dsr",
+     "age_plus_tenure",
+     "valuation_age_days",
+     "checks"
+    ],
+    "rules": [
+     "DSR max 70%",
+     "Valuation within 6 months",
+     "Age plus tenure max 70",
+     "S&P name matches IC"
+    ],
+    "ok": true,
+    "secs": 4.4,
+    "space": "Customer Demos",
+    "test_output": "{\"verdict\": \"needs_action\", \"issues\": [\"DSR of 74% exceeds the 70% maximum\", \"Valuation date 2025-04-10 is 609 days old, exceeding the 6-month (180-day) limit\", \"Borrower age plus loan tenure is 77, exceeding the maximum of 70\", \"Name on S&P (Lim Wei Ming) does not match name on IC (Lim Wei Min)\"], \"dsr\": 0.74, \"age_plus_tenure\": 77, \"valuation_age_days\": 609, \"checks\": [{\"id\": \"R1\", \"rule\": \"DSR max 70%\", \"result\": \"fail\", \"evidence\": \"0.74 (max 0.7)\"}, {\"id\": \"R2\", \"rule\": \"Valuation within 6 months\", \"result\": \"fail\", \"evidence\": \"2025-04-10 (609 days old, max 180)\"}, {\"id\": \"R3\", \"rule\": \"Age plus tenure max 70\", \"result\": \"fail\", \"evidence\": \"77 (max 70)\"}, {\"id\": \"R4\", \"rule\": \"S&P name matches IC\", \"result\": \"fail\", \"evidence\": \"Lim Wei Ming vs Lim Wei Min\"}]}"
+   }
+  ],
+  "story_test": {
+   "plants": [
+    {
+     "text": "DSR is 74% (above 70% limit)",
+     "found": true
+    },
+    {
+     "text": "Valuation report dated 8 months ago",
+     "found": true
+    },
+    {
+     "text": "Borrower age 62 + 15-year tenure = 77",
+     "found": true
+    },
+    {
+     "text": "S&P name 'Lim Wei Ming' vs IC 'Lim Wei Min'",
+     "found": true
+    }
+   ],
+   "fixed": false,
+   "at": 1796894347.1973825
+  },
+  "design": "## Idea\nA credit pre-check desk, not a dashboard: one application opened like a file, every policy breach a visible line with its evidence attached.\n\n## Layout\n1280×800, one page, no navigation. A 56px top bar in brand blue: bank name, application ID in mono, status pill. Below it a 44px run strip of four pipeline segments — Documents · Extract · Rules · Review — which the presenter clicks or arrows through. Body: left 288px, the four uploaded documents as rows (type, pages, extraction state); centre ~600px, four rule rows of 96px (mono rule code, rule name, threshold, verdict chip, expandable evidence line); right 344px, actions for re-valuation, corrected S&P and notes, with \"Send to credit\" disabled and a reason line. Scene 1 lists the documents, rules \"not run\"; scene 2 fills each document row with extracted-fact counts; scene 3 resolves rules top to bottom.\n\n## The moment\nScene 4, same screen. The DSR row expands in place to 220px: the ratio in 40px mono above a bar whose fill has passed the 70% cap tick, one sentence beside it naming the breach and its two inputs. The other three issues compress into 64px rows below — one big, three small, all above the fold, nothing behind a tab.\n\n## Brand and colour\nNo logo file: #0B3B72 blue and #D8232A red are approximations to confirm against brand. Blue is chrome only — top bar, primary button, active segment — never on data rows or verdicts. Severity gets its own palette (#C0392B breach, #B26A00 warn, #1E7A46 pass) so brand red never reads as failure. Neutrals: #FFFFFF surface, #F5F5F2 rail, #E3E3DE hairlines, #16181C text, #5C626B secondary.\n\n## Type\nIBM Plex Sans — engineered, corporate, right for a rules engine — plus JetBrains Mono for IDs, amounts, rule codes and the hero ratio. 12.5px uppercase labels, 14px metadata, 15px body, 17px rule names, 21px section heads, 40px breach value. Tabular figures throughout.\n\n## Details\n- Source chips (\"Valuation Report · p.4\") highlight the matching document row.\n- The two names overlaid character by character, the differing one boxed.\n- Rule codes carry credit-policy clause numbers; processors know them by heart.\n- RM with sen in mono, dates as DD/MM/YYYY.\n\n## Avoid\n- Four KPI tiles over a grey table.\n- Breaches behind accordions, tabs or scroll.\n- Sparkle-icon AI chat; AI appears only as provenance.",
+  "measure": {
+   "steps": 2,
+   "calls": 3,
+   "in_avg": 1858,
+   "in_max": 1917,
+   "out_avg": 94,
+   "tokens": 5856,
+   "how": "measured run",
+   "at": 1797069033.5862596
+  },
+  "sizing": {
+   "ask": {
+    "model": "Qwen3-32B",
+    "cases_day": 10,
+    "peak_pct": 20.0,
+    "speed": "normal",
+    "ttft_s": 10.0,
+    "tpot_ms": 50.0
+   },
+   "peak_calls_hour": 6,
+   "ttft_ms": 15000,
+   "tpot_ms": 60,
+   "headroom": 0.3,
+   "need_qps": 0.0017,
+   "answers": [
+    {
+     "gen": "A3",
+     "npu": "Ascend 910C",
+     "server": "Atlas 800I A3",
+     "cards": 8,
+     "servers": 1,
+     "fits": true,
+     "limit": "memory",
+     "memory": {
+      "weights_gb": 33,
+      "kv_gb": 0.5,
+      "kv_per_request_gb": 0.53,
+      "runtime_gb": 3.3,
+      "total_gb": 37,
+      "context": 2011,
+      "concurrency": 1,
+      "npu_gb": 128,
+      "min_npus": 1
+     },
+     "tested": {
+      "setup": "A3 Standalone server",
+      "gen": "A3",
+      "server": "Atlas 800I A3",
+      "how": "single server",
+      "setups": 1,
+      "cards_per_setup": 2,
+      "cards": 2,
+      "fits": true,
+      "row": {
+       "model": "Qwen3-32B",
+       "setup": "A3 Standalone server",
+       "device": "A3 Standalone server",
+       "cards": 2,
+       "format": "W8A8",
+       "layout": "TP4",
+       "mode": "",
+       "inp": 2048,
+       "out": 2048,
+       "conc": 99.9612,
+       "ttft": 6563.919,
+       "tpot": 51.1434,
+       "qps": 0.8985,
+       "source": {
+        "file": "昇腾大模型推理性能基线--vLLM_Ascend（0.11.0）-25.1124-刷新1125_en Ascend foundation model inference performance baseline--vLLM_Ascend (0.11.0) -25.1124-Updated on 1125.xlsx",
+        "sheet": "Qwen",
+        "row": 72
+       }
+      },
+      "measured_qps": 0.8985,
+      "adjusted_qps": 3.594,
+      "input_bucket": 2048,
+      "input_covered": true,
+      "used_pct": 0
+     },
+     "used_pct": 0
+    },
+    {
+     "gen": "A2",
+     "npu": "Ascend 910B",
+     "server": "Atlas 800I A2",
+     "cards": 8,
+     "servers": 1,
+     "fits": true,
+     "limit": "memory",
+     "memory": {
+      "weights_gb": 33,
+      "kv_gb": 0.5,
+      "kv_per_request_gb": 0.53,
+      "runtime_gb": 3.3,
+      "total_gb": 37,
+      "context": 2011,
+      "concurrency": 1,
+      "npu_gb": 64,
+      "min_npus": 1
+     },
+     "tested": {
+      "setup": "A2 Standalone server",
+      "gen": "A2",
+      "server": "Atlas 800I A2",
+      "how": "single server",
+      "setups": 1,
+      "cards_per_setup": 4,
+      "cards": 4,
+      "fits": true,
+      "row": {
+       "model": "Qwen3-32B",
+       "setup": "A2 Standalone server",
+       "device": "A2 Standalone server",
+       "cards": 4,
+       "format": "W8A8",
+       "layout": "TP4",
+       "mode": "",
+       "inp": 2048,
+       "out": 2048,
+       "conc": 99.9558,
+       "ttft": 7705.1928,
+       "tpot": 51.9082,
+       "qps": 0.876,
+       "source": {
+        "file": "昇腾大模型推理性能基线--vLLM_Ascend（0.11.0）-25.1124-刷新1125_en Ascend foundation model inference performance baseline--vLLM_Ascend (0.11.0) -25.1124-Updated on 1125.xlsx",
+        "sheet": "Qwen",
+        "row": 64
+       }
+      },
+      "measured_qps": 0.876,
+      "adjusted_qps": 3.504,
+      "input_bucket": 2048,
+      "input_covered": true,
+      "used_pct": 0
+     },
+     "used_pct": 0
+    }
+   ],
+   "setups": [
+    {
+     "setup": "A3 Standalone server",
+     "gen": "A3",
+     "server": "Atlas 800I A3",
+     "how": "single server",
+     "setups": 1,
+     "cards_per_setup": 2,
+     "cards": 2,
+     "fits": true,
+     "row": {
+      "model": "Qwen3-32B",
+      "setup": "A3 Standalone server",
+      "device": "A3 Standalone server",
+      "cards": 2,
+      "format": "W8A8",
+      "layout": "TP4",
+      "mode": "",
+      "inp": 2048,
+      "out": 2048,
+      "conc": 99.9612,
+      "ttft": 6563.919,
+      "tpot": 51.1434,
+      "qps": 0.8985,
+      "source": {
+       "file": "昇腾大模型推理性能基线--vLLM_Ascend（0.11.0）-25.1124-刷新1125_en Ascend foundation model inference performance baseline--vLLM_Ascend (0.11.0) -25.1124-Updated on 1125.xlsx",
+       "sheet": "Qwen",
+       "row": 72
+      }
+     },
+     "measured_qps": 0.8985,
+     "adjusted_qps": 3.594,
+     "input_bucket": 2048,
+     "input_covered": true,
+     "used_pct": 0
+    },
+    {
+     "setup": "A2 Standalone server",
+     "gen": "A2",
+     "server": "Atlas 800I A2",
+     "how": "single server",
+     "setups": 1,
+     "cards_per_setup": 4,
+     "cards": 4,
+     "fits": true,
+     "row": {
+      "model": "Qwen3-32B",
+      "setup": "A2 Standalone server",
+      "device": "A2 Standalone server",
+      "cards": 4,
+      "format": "W8A8",
+      "layout": "TP4",
+      "mode": "",
+      "inp": 2048,
+      "out": 2048,
+      "conc": 99.9558,
+      "ttft": 7705.1928,
+      "tpot": 51.9082,
+      "qps": 0.876,
+      "source": {
+       "file": "昇腾大模型推理性能基线--vLLM_Ascend（0.11.0）-25.1124-刷新1125_en Ascend foundation model inference performance baseline--vLLM_Ascend (0.11.0) -25.1124-Updated on 1125.xlsx",
+       "sheet": "Qwen",
+       "row": 64
+      }
+     },
+     "measured_qps": 0.876,
+     "adjusted_qps": 3.504,
+     "input_bucket": 2048,
+     "input_covered": true,
+     "used_pct": 0
+    }
+   ]
+  },
+  "video": {
+   "state": "ready",
+   "n": 1,
+   "at": 1797129721.716124,
+   "problems": []
+  }
+ },
+ "0e6e1b2c96": {
+  "id": "0e6e1b2c96",
+  "created": 1796895234.4779782,
+  "updated": 1797128936.8640842,
+  "seed": 945691,
+  "customer": "AmBank",
+  "title": "HP Rule Check",
+  "status": "ready",
+  "notes": "AmBank, hire purchase (car loans) ops, Menara AmBank. Met Encik Rizal, head of HP processing, 10 Dec.\n- ~2,000 HP applications/mth from dealers. Processors check payslips, IC, vehicle booking form, CTOS report by hand\n- Bounces: DSR over 60%, loan over 90% of car price, applicant under 21 or over 60 at end of tenure, IC name differs from booking form\n- Want a processor to open an application and see what fails at a glance before credit\n- English. Credit decides.",
+  "retry": null,
+  "brief": {
+   "about": "Malaysian bank headquartered in Kuala Lumpur, part of AMMB Holdings.",
+   "site": "https://www.ambankgroup.com",
+   "want": "Agent reads each document, flags DSR, loan-to-price, age and name mismatches.",
+   "today": "About 2,000 HP applications a month from dealers; processors manually check payslips, IC, booking form and CTOS report.",
+   "musts": [
+    "English",
+    "Credit decides"
+   ],
+   "facts": [
+    {
+     "text": "Malaysia-based bank with 175 branches; HQ in Kuala Lumpur.",
+     "url": "https://en.wikipedia.org/wiki/AmBank",
+     "title": "AmBank"
+    },
+    {
+     "text": "Offers hire purchase (car loan) packages as a local Malaysian bank.",
+     "url": "https://jpj.my/banks/ambank.htm",
+     "title": "AmBank Hire Purchase (Car Loan) - JPJ.MY"
+    },
+    {
+     "text": "Menara AmBank is a 46-storey office building in Kuala Lumpur.",
+     "url": "https://www.thestar.com.my/business/business-news/2026/06/09/ambank-to-buy-menara-ambank-for-rm331mil",
+     "title": "AmBank to buy Menara AmBank for RM331mil | The Star"
+    }
+   ],
+   "sources": [
+    {
+     "title": "AmBank",
+     "url": "https://en.wikipedia.org/wiki/AmBank"
+    },
+    {
+     "title": "AmBank Hire Purchase (Car Loan) - JPJ.MY",
+     "url": "https://jpj.my/banks/ambank.htm"
+    },
+    {
+     "title": "AmBank to buy Menara AmBank for RM331mil | The Star",
+     "url": "https://www.thestar.com.my/business/business-news/2026/06/09/ambank-to-buy-menara-ambank-for-rm331mil"
+    }
+   ]
+  },
+  "points": [
+   {
+    "key": "customer",
+    "label": "Customer unit",
+    "value": "AmBank hire purchase ops",
+    "guessed": false
+   },
+   {
+    "key": "user",
+    "label": "Users",
+    "value": "HP processors",
+    "guessed": false
+   },
+   {
+    "key": "job",
+    "label": "Task",
+    "value": "HP Application Rule Check",
+    "guessed": false
+   },
+   {
+    "key": "input",
+    "label": "Input",
+    "value": "HP applications from dealers",
+    "guessed": false
+   },
+   {
+    "key": "output",
+    "label": "Output",
+    "value": "see what fails at a glance",
+    "guessed": false
+   },
+   {
+    "key": "wow",
+    "label": "Lead with",
+    "value": "Open on DSR fail",
+    "guessed": false
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "point": "wow",
+    "text": "Which result should the demo open with?",
+    "options": [
+     {
+      "label": "DSR over 60% caught instantly",
+      "hint": "Most common bounce, clearest win",
+      "value": "Open on DSR fail"
+     },
+     {
+      "label": "All four bounces on one application",
+      "hint": "Shows full at-a-glance check",
+      "value": "Open on full rule check"
+     },
+     {
+      "label": "Name mismatch IC vs booking form",
+      "hint": "Manual catch processors often miss",
+      "value": "Open on name mismatch"
+     }
+    ],
+    "answer": 0,
+    "custom": null
+   }
+  ],
+  "thread": [
+   {
+    "id": "1f560f22",
+    "role": "user",
+    "kind": "notes",
+    "at": 1796895234.4779942,
+    "text": "AmBank, hire purchase (car loans) ops, Menara AmBank. Met Encik Rizal, head of HP processing, 10 Dec.\n- ~2,000 HP applications/mth from dealers. Processors check payslips, IC, vehicle booking form, CTOS report by hand\n- Bounces: DSR over 60%, loan over 90% of car price, applicant under 21 or over 60 at end of tenure, IC name differs from booking form\n- Want a processor to open an application and see what fails at a glance before credit\n- English. Credit decides."
+   },
+   {
+    "id": "de099702",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1796895234.4797873,
+    "steps": [
+     {
+      "label": "Reading your notes",
+      "state": "done"
+     },
+     {
+      "label": "Searching the web",
+      "state": "done"
+     },
+     {
+      "label": "Writing the brief",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "b44cd09d",
+    "role": "factory",
+    "kind": "brief",
+    "at": 1796895243.0271397
+   },
+   {
+    "id": "de7eec84",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1796895243.0271523,
+    "steps": [
+     {
+      "label": "Searching their priorities",
+      "state": "done"
+     },
+     {
+      "label": "Weighing use cases",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "88a93d29",
+    "role": "factory",
+    "kind": "text",
+    "at": 1796895413.3805997,
+    "text": "The notes don't name a use case yet, so I looked for where AI would help AmBank most. Pick one on the right, or describe your own."
+   },
+   {
+    "id": "854634e1",
+    "role": "user",
+    "kind": "text",
+    "at": 1796895487.7278857,
+    "text": "Let's demo: HP Application Rule Check"
+   },
+   {
+    "id": "e2863ae6",
+    "role": "factory",
+    "kind": "question",
+    "at": 1796895493.149169,
+    "question": "q1"
+   },
+   {
+    "id": "88445f84",
+    "role": "factory",
+    "kind": "text",
+    "at": 1796896227.1369464,
+    "text": "I filled the open points with my best guess. The demo story is ready on the right. Build it, or tell me what to change."
+   },
+   {
+    "id": "a41c8899",
+    "role": "factory",
+    "kind": "build",
+    "at": 1796896236.656817,
+    "text": "Building it now. Watch it on the right."
+   },
+   {
+    "id": "68afc00f",
+    "role": "factory",
+    "kind": "result",
+    "at": 1796897488.4508243,
+    "version": 1,
+    "text": "Click through it on the right. All data in it is made up."
+   }
+  ],
+  "plan": {
+   "title": "HP Rule Check",
+   "for": "for AmBank hire purchase ops",
+   "pitch": "Reads each dealer HP application and shows processors what fails before credit review.",
+   "story": {
+    "setting": "A Monday morning at Menara AmBank, a batch of dealer hire purchase applications lands in the processor's queue.",
+    "hero": "Nurul Aisyah binti Kamarudin, HP-2024-1187",
+    "plants": [
+     "DSR is 68%, above the 60% cap",
+     "Loan is 94% of car price, over 90%",
+     "IC name reads Nurul Aisyah Kamarudin, booking form says Nurul Aisyah binti Kamarudin",
+     "Applicant turns 61 before tenure ends"
+    ],
+    "outcome": "Processor flags the file back to the dealer and holds credit submission."
+   },
+   "scenes": [
+    {
+     "title": "Application lands",
+     "shows": "Processor opens HP-2024-1187 from the dealer queue.",
+     "ai": null,
+     "lead": false
+    },
+    {
+     "title": "Documents read",
+     "shows": "Payslip, IC and booking form parsed into facts.",
+     "ai": "extract_application_facts",
+     "lead": false
+    },
+    {
+     "title": "Fails at a glance",
+     "shows": "DSR fail first, then loan ratio, name and age flags.",
+     "ai": "check_hp_rules",
+     "lead": true
+    },
+    {
+     "title": "Back to dealer",
+     "shows": "Processor notes issues and returns the file to the dealer.",
+     "ai": null,
+     "lead": false
+    }
+   ],
+   "docs": [
+    {
+     "key": "payslip",
+     "name": "Payslip",
+     "shows": "Monthly net pay, allowances, employer, three months"
+    },
+    {
+     "key": "ic_copy",
+     "name": "MyKad (IC) copy",
+     "shows": "Full name, IC number, date of birth"
+    },
+    {
+     "key": "booking_form",
+     "name": "Vehicle booking form",
+     "shows": "Applicant name, car price, loan amount, tenure"
+    }
+   ],
+   "data": "8 HP applications; 3 with planted problems, hero has all four",
+   "language": "English",
+   "not_included": "No credit decisioning, no real customer data",
+   "ai": [
+    {
+     "key": "extract_application_facts",
+     "name": "Extract application facts",
+     "what": "Reads payslip, IC and booking form into structured facts.",
+     "inputs": [
+      {
+       "name": "payslip_text",
+       "description": "Text of the applicant's payslip"
+      },
+      {
+       "name": "ic_text",
+       "description": "Text of the MyKad copy"
+      },
+      {
+       "name": "booking_form_text",
+       "description": "Text of the vehicle booking form"
+      }
+     ],
+     "steps": [
+      {
+       "name": "Read documents",
+       "instruction": "Extract from the payslip: monthly net pay in RM, employer name. From the IC: full name as printed, IC number, date of birth. From the booking form: applicant name as written, car price in RM, loan amount in RM, tenure in months. Return only what is printed; do not correct or normalise names."
+      }
+     ],
+     "returns": {
+      "monthly_net_pay": "number in RM",
+      "ic_name": "name as printed on IC",
+      "booking_name": "name as written on booking form",
+      "date_of_birth": "YYYY-MM-DD",
+      "car_price": "number in RM",
+      "loan_amount": "number in RM",
+      "tenure_months": "number"
+     },
+     "rules": [],
+     "facts": {},
+     "sample": {
+      "payslip_text": "AmBank payslip, Nurul Aisyah binti Kamarudin, net pay RM 4,200.00 per month",
+      "ic_text": "MyKad: Nurul Aisyah Kamarudin, 880312-14-5521, DOB 12 March 1988",
+      "booking_form_text": "Booking form: applicant Nurul Aisyah binti Kamarudin, car price RM 95,000, loan RM 89,300, tenure 84 months"
+     }
+    },
+    {
+     "key": "check_hp_rules",
+     "name": "Check HP rules",
+     "what": "Applies AmBank HP rules to the extracted facts and lists failures.",
+     "inputs": [
+      {
+       "name": "application_facts",
+       "description": "Extracted facts for one HP application"
+      }
+     ],
+     "steps": [
+      {
+       "name": "Assess rules",
+       "instruction": "Given the application facts, check AmBank hire purchase rules: DSR must not exceed 60%, loan must not exceed 90% of car price, applicant must be at least 21 and not over 60 at end of tenure, IC name must match booking form name. List each failure with the rule and the actual value. Lead with DSR."
+      }
+     ],
+     "returns": {
+      "verdict": "pass or fail",
+      "issues": "list of failed rules with values",
+      "dsr": "debt service ratio as percent",
+      "loan_to_price": "loan as fraction of car price",
+      "age_at_tenure_end": "age in years",
+      "summary": "one-line plain summary"
+     },
+     "rules": [
+      {
+       "label": "DSR at most 60%",
+       "kind": "max",
+       "field": "dsr_percent",
+       "value": 60
+      },
+      {
+       "label": "Loan at most 90% of price",
+       "kind": "ratio_max",
+       "field": "loan_amount",
+       "other": "car_price",
+       "value": 0.9
+      },
+      {
+       "label": "Age at least 21",
+       "kind": "min",
+       "field": "age_at_tenure_end",
+       "value": 21
+      },
+      {
+       "label": "Age at most 60 at tenure end",
+       "kind": "max",
+       "field": "age_at_tenure_end",
+       "value": 60
+      },
+      {
+       "label": "IC name matches booking name",
+       "kind": "same",
+       "field": "ic_name",
+       "other": "booking_name"
+      }
+     ],
+     "facts": {
+      "dsr_percent": "debt service ratio, percent",
+      "loan_amount": "loan in RM",
+      "car_price": "car price in RM",
+      "age_at_tenure_end": "applicant age in years at end of tenure",
+      "ic_name": "name as printed on IC",
+      "booking_name": "name as written on booking form"
+     },
+     "sample": {
+      "application_facts": "monthly_net_pay RM 4,200; monthly commitments RM 2,856; dsr_percent 68; car_price RM 95,000; loan_amount RM 89,300; tenure_months 84; date_of_birth 1988-03-12; age_at_tenure_end 61; ic_name Nurul Aisyah Kamarudin; booking_name Nurul Aisyah binti Kamarudin"
+     }
+    }
+   ],
+   "card": {
+    "Applicant Full Name (as per MyKad)": "Nurul Aisyah Kamarudin",
+    "Applicant Full Name (as per booking form)": "Nurul Aisyah binti Kamarudin",
+    "MyKad Number": "880312-14-5521",
+    "Date of Birth": "12 March 1988",
+    "Payslip Employer": "AmBank",
+    "Payslip Net Pay": "RM 4,200.00 per month",
+    "Monthly Commitments": "RM 2,856",
+    "Debt Service Ratio (DSR)": "68%",
+    "Car Price": "RM 95,000",
+    "Loan Amount": "RM 89,300",
+    "Loan-to-Value (LTV) Ratio": "94%",
+    "Tenure": "84 months",
+    "Age at Tenure End": "61",
+    "Booking Form Applicant Name": "Nurul Aisyah binti Kamarudin",
+    "Booking Form Car Price": "RM 95,000",
+    "Booking Form Loan Amount": "RM 89,300",
+    "Booking Form Tenure": "84 months",
+    "Reference Number": "HP-2024-1187"
+   }
+  },
+  "build": {
+   "stages": [
+    {
+     "label": "Writing sample documents",
+     "detail": "3 of 3 documents ready",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796896236.6592917,
+     "ended": 1796896268.7880528
+    },
+    {
+     "label": "Setting up Agent Studio",
+     "detail": "2 of 2 workflows ready in Customer Demos",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796896268.7901154,
+     "ended": 1796896280.212307
+    },
+    {
+     "label": "Testing the story",
+     "detail": "AI found 4 of 4 planted problems",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796896280.213971,
+     "ended": 1796896283.118398
+    },
+    {
+     "label": "Designing the look",
+     "detail": "A compliance desk, not a dashboard: one application at a time laid out like a paper file, with a hard verdict column that reads like an underwriter's stamp.",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796896283.120265,
+     "ended": 1796896304.0324183
+    },
+    {
+     "label": "Building and testing",
+     "detail": "Walked the story in Chrome: no errors; design review: changes needed",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796896304.0366328,
+     "ended": 1796896575.5573716
+    },
+    {
+     "label": "Final check",
+     "detail": "Story walks with no errors",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1796896575.5594046,
+     "ended": 1796897486.1640327
+    }
+   ],
+   "log": [
+    {
+     "at": 1796896437.8525271,
+     "text": "Wrote index.html"
+    },
+    {
+     "at": 1796896528.1225924,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1796896535.7962346,
+     "text": "Looked at screenshot 6-verdicts-filled-DSR-lead.png"
+    },
+    {
+     "at": 1796896545.7425447,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896546.5231652,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896547.2876177,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896548.4664834,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896552.2335463,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896553.9512055,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896554.4046345,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896555.6546483,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896557.2772093,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896558.0173533,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896566.4034777,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896567.102044,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896567.6365132,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896568.1249156,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896568.57669,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896569.2848856,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896697.010312,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896700.7228434,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896711.9367607,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896721.031403,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896725.4915318,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896728.381728,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896739.5316749,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896743.0187924,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896753.202901,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896757.4664702,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796896986.8853717,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1796896995.9053519,
+     "text": "Looked at screenshot 6-verdicts-filled-DSR-lead.png"
+    },
+    {
+     "at": 1796897038.9035954,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897050.9431546,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897062.6012971,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897070.522607,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897079.7082763,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897084.9903502,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897092.3247786,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897132.268524,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897140.682334,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897144.6485023,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897151.2874243,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897158.6647701,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897162.894769,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897170.249352,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897294.5092509,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1796897299.76068,
+     "text": "Looked at screenshot 6-verdicts-filled-DSR-lead.png"
+    },
+    {
+     "at": 1796897314.664133,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897330.1268005,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897347.062894,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897370.750301,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897376.5412512,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897385.3014445,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897403.1720955,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897406.3273134,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897429.5894046,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897437.3020084,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897444.5450234,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1796897471.4091563,
+     "text": "Walked the story in Chrome: no errors; design review: changes needed"
+    }
+   ]
+  },
+  "versions": [
+   {
+    "n": 1,
+    "note": "First build",
+    "at": 1796897486.1663017,
+    "kb": 67.8,
+    "checked": true
+   }
+  ],
+  "suggestions": [
+   "Add batch queue overview",
+   "Show rule thresholds inline",
+   "Export flagged files list"
+  ],
+  "research": {
+   "queries": [
+    "AmBank annual report strategy priorities",
+    "AmBank AI assistant chatbot launched in use",
+    "AmBank customer complaints",
+    "AmBank backlog manual process staff workload"
+   ],
+   "sources": [
+    {
+     "title": "https://cdn1.i3investor.com/my/files/st88k/1015_AMBANK/annual/2020-03-31/1015_AMBANK_AnnualReport_2020-03-31_AMMB%20Integrated%20Report%202020%20-%20Part%201_814194236.pdf",
+     "url": "https://cdn1.i3investor.com/my/files/st88k/1015_AMBANK/annual/2020-03-31/1015_AMBANK_AnnualReport_2020-03-31_AMMB%20Integrated%20Report%202020%20-%20Part%201_814194236.pdf"
+    },
+    {
+     "title": "[PDF] INTEGRATED ANNUAL REPORT 2025 - AmBank Group",
+     "url": "https://www.ambankgroup.com/docs/ambankgrouplibraries/investors-docs/annual-report/fy2025/documents/AmBank-Integrated-Annual-Report-2025.pdf"
+    },
+    {
+     "title": "AMMB Holdings Berhad",
+     "url": "https://news.futunn.com/resource/11758904"
+    },
+    {
+     "title": "What Do the Strategic Principles of AmBank Group Reveal? – PESTLE Analysis",
+     "url": "https://pestle-analysis.com/blogs/company-strategic-principles/ambankgroup"
+    },
+    {
+     "title": "AMY: AmBank Launches Virtual Assistant To Service Customers Online",
+     "url": "https://vulcanpost.com/650410/ambank-amy-ai-customer-service-mobile-app-banking"
+    },
+    {
+     "title": "AmBank launches first virtual financial assistant for customer service",
+     "url": "https://theedgemalaysia.com/article/ambank-launches-first-virtual-financial-assistant-customer-service"
+    },
+    {
+     "title": "AmBank Combines Customer Service And Advisor Into Virtual Assistant",
+     "url": "https://vulcanpost.com/651404/ambank-virtual-assistant-credit-card-customer-service-app"
+    },
+    {
+     "title": "Ambank's New Fintech Playbook Involves a Chatbot and Robo-Advisors - Fintech News Malaysia",
+     "url": "https://fintechnews.my/18896/banking/ambank-chatbot-amy-robo-advisor"
+    },
+    {
+     "title": "Ambank Asset Management",
+     "url": "https://ambank.co.uk/legal/complaints"
+    },
+    {
+     "title": "AMBank Reviews and Complaints | ComplaintsBoard",
+     "url": "https://www.complaintsboard.com/reviews/ambank-a556781"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Digitalisation is one of the backbone of WT29.",
+     "title": "[PDF] INTEGRATED ANNUAL REPORT 2025 - AmBank Group",
+     "url": "https://www.ambankgroup.com/docs/ambankgrouplibraries/investors-docs/annual-report/fy2025/documents/AmBank-Integrated-Annual-Report-2025.pdf"
+    },
+    {
+     "text": "Priorities for FY2026 include operational efficiency and digitalisation.",
+     "title": "[PDF] INTEGRATED ANNUAL REPORT 2025 - AmBank Group",
+     "url": "https://www.ambankgroup.com/docs/ambankgrouplibraries/investors-docs/annual-report/fy2025/documents/AmBank-Integrated-Annual-Report-2025.pdf"
+    },
+    {
+     "text": "AMY is an AI-based virtual financial assistant for customer service.",
+     "title": "AMY: AmBank Launches Virtual Assistant To Service Customers Online",
+     "url": "https://vulcanpost.com/650410/ambank-amy-ai-customer-service-mobile-app-banking"
+    },
+    {
+     "text": "AMY’s first release assists customers on credit card services.",
+     "title": "AmBank launches first virtual financial assistant for customer service",
+     "url": "https://theedgemalaysia.com/article/ambank-launches-first-virtual-financial-assistant-customer-service"
+    },
+    {
+     "text": "AMY functions through self-guided chats and chat menus.",
+     "title": "AmBank Combines Customer Service And Advisor Into Virtual Assistant",
+     "url": "https://vulcanpost.com/651404/ambank-virtual-assistant-credit-card-customer-service-app"
+    }
+   ],
+   "considered": [
+    {
+     "title": "Card Service Request Triage",
+     "why_not": "AMY already handles credit card service requests; overlap."
+    },
+    {
+     "title": "Card Limit Change Guide",
+     "why_not": "AMY already handles credit card limit changes; overlap."
+    },
+    {
+     "title": "Dealer Status Enquiry Triage",
+     "why_not": "Status enquiry is lower-value HP support; same team as stronger pick."
+    },
+    {
+     "title": "Credit Pack Summary Draft",
+     "why_not": "HP summary is downstream of rule-check; same process, no source proof."
+    },
+    {
+     "title": "Policy Document Q&A",
+     "why_not": "Generic policy Q&A; no source proof, rests on digitalisation pillar."
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "HP Application Rule Check",
+    "who": "HP processing team",
+    "problem": "Processors check payslips, IC, booking form and CTOS by hand against lending rules.",
+    "what": "Agent reads each document, flags DSR, loan-to-price, age and name mismatches.",
+    "seen": false,
+    "evidence": []
+   },
+   {
+    "title": "HP Missing Document Request",
+    "who": "HP processing team",
+    "problem": "Dealers send incomplete hire purchase packs; processors identify missing payslips, IC or booking forms.",
+    "what": "Agent checks pack checklist and drafts a missing-document note to dealer.",
+    "seen": false,
+    "evidence": []
+   },
+   {
+    "title": "Complaint Response Draft",
+    "who": "Customer service team",
+    "problem": "Complaints include delays, processing errors or staff conduct; staff draft written replies.",
+    "what": "Agent drafts an acknowledgement from complaint details and policy; staff edit.",
+    "seen": true,
+    "evidence": [
+     {
+      "quote": "Delays or errors in processing",
+      "title": "Ambank Asset Management",
+      "url": "https://ambank.co.uk/legal/complaints"
+     },
+     {
+      "quote": "Conduct of AMBANK staff or representatives",
+      "title": "Ambank Asset Management",
+      "url": "https://ambank.co.uk/legal/complaints"
+     }
+    ]
+   }
+  ],
+  "idea": 0,
+  "docs": [
+   {
+    "key": "payslip",
+    "name": "Payslip",
+    "shows": "Monthly net pay, allowances, employer, three months",
+    "pdf": true
+   },
+   {
+    "key": "ic_copy",
+    "name": "MyKad (IC) copy",
+    "shows": "Full name, IC number, date of birth",
+    "pdf": true
+   },
+   {
+    "key": "booking_form",
+    "name": "Vehicle booking form",
+    "shows": "Applicant name, car price, loan amount, tenure",
+    "pdf": true
+   }
+  ],
+  "workflows": [
+   {
+    "key": "extract_application_facts",
+    "name": "AmBank - HP Rule Check - Extract application facts",
+    "what": "Reads payslip, IC and booking form into structured facts.",
+    "id": "78dd3148-2e25-4ffe-ba92-17e1e20c5ad3",
+    "version": "1796896268998",
+    "inputs": [
+     "payslip_text",
+     "ic_text",
+     "booking_form_text"
+    ],
+    "returns": [
+     "monthly_net_pay",
+     "ic_name",
+     "booking_name",
+     "date_of_birth",
+     "car_price",
+     "loan_amount",
+     "tenure_months"
+    ],
+    "rules": [],
+    "ok": true,
+    "secs": 5.2,
+    "space": "Customer Demos",
+    "test_output": "{\"monthly_net_pay\": 4200.00, \"ic_name\": \"NURUL AISYAH KAMARUDIN\", \"booking_name\": \"Nurul Aisyah binti Kamarudin\", \"date_of_birth\": \"1988-03-12\", \"car_price\": 95000, \"loan_amount\": 89300, \"tenure_months\": 84}"
+   },
+   {
+    "key": "check_hp_rules",
+    "name": "AmBank - HP Rule Check - Check HP rules",
+    "what": "Applies AmBank HP rules to the extracted facts and lists failures.",
+    "id": "e4d08139-1df5-4892-9582-38173ef319db",
+    "version": "1796896274408",
+    "inputs": [
+     "application_facts"
+    ],
+    "returns": [
+     "verdict",
+     "issues",
+     "dsr",
+     "loan_to_price",
+     "age_at_tenure_end",
+     "summary",
+     "checks"
+    ],
+    "rules": [
+     "DSR at most 60%",
+     "Loan at most 90% of price",
+     "Age at least 21",
+     "Age at most 60 at tenure end",
+     "IC name matches booking name"
+    ],
+    "ok": true,
+    "secs": 5.8,
+    "space": "Customer Demos",
+    "test_output": "{\"verdict\": \"needs_action\", \"issues\": [\"DSR 68% exceeds maximum 60%\", \"Loan-to-price 0.94 exceeds maximum 0.90\", \"Age at tenure end 61 exceeds maximum 60\", \"IC name 'NURUL AISYAH KAMARUDIN' does not match booking name 'Nurul Aisyah binti Kamarudin'\"], \"dsr\": 68, \"loan_to_price\": 0.94, \"age_at_tenure_end\": 61, \"summary\": \"Application fails four AmBank hire purchase rules: DSR 68% over 60% cap, loan at 94% of price over 90% cap, age 61 at tenure end over 60 limit, and IC name mismatch with booking form.\", \"checks\": [{\"id\": \"R1\", \"rule\": \"DSR at most 60%\", \"result\": \"fail\", \"evidence\": \"68 (max 60)\", \"draw\": {\"show\": \"bar\", \"value\": 68.0, \"limit\": 60.0, \"side\": \"max\"}}, {\"id\": \"R2\", \"rule\": \"Loan at most 90% of price\", \"result\": \"fail\", \"evidence\": \"0.94 (max 0.9)\", \"draw\": {\"show\": \"bar\", \"value\": 0.94, \"limit\": 0.9, \"side\": \"max\", \"parts\": [\"89300\", \"95000\"]}}, {\"id\": \"R3\", \"rule\": \"Age at least 21\", \"result\": \"pass\", \"evidence\": \"61 (min 21)\", \"draw\": {\"show\": \"bar\", \"value\": 61.0, \"limit\": 21.0, \"side\": \"min\"}}, {\"id\": \"R4\", \"rule\": \"Age at most 60 at tenure end\", \"result\": \"fail\", \"evidence\": \"61 (max 60)\", \"draw\": {\"show\": \"bar\", \"value\": 61.0, \"limit\": 60.0, \"side\": \"max\"}}, {\"id\": \"R5\", \"rule\": \"IC name matches booking name\", \"result\": \"fail\", \"evidence\": \"NURUL AISYAH KAMARUDIN vs Nurul Aisyah binti Kamarudin\", \"draw\": {\"show\": \"compare\", \"a\": \"NURUL AISYAH KAMARUDIN\", \"b\": \"Nurul Aisyah binti Kamarudin\"}}]}"
+   }
+  ],
+  "story_test": {
+   "plants": [
+    {
+     "text": "DSR is 68%, above the 60% cap",
+     "found": true
+    },
+    {
+     "text": "Loan is 94% of car price, over 90%",
+     "found": true
+    },
+    {
+     "text": "IC name reads Nurul Aisyah Kamarudin, booking form says Nurul Aisyah binti Kamarudin",
+     "found": true
+    },
+    {
+     "text": "Applicant turns 61 before tenure ends",
+     "found": true
+    }
+   ],
+   "fixed": false,
+   "at": 1796896283.118393
+  },
+  "design": "## Idea\nA compliance desk, not a dashboard: one application at a time laid out like a paper file, with a hard verdict column that reads like an underwriter's stamp.\n\n## Layout\n1280x800, three fixed regions, no page scroll on first paint.\n- **Left rail, 264px, full height, canvas #F4F5F7** — the dealer queue. Grouped by dealer: ref, dealer code, submitted time, one status dot. Header “Dealer queue · Monday batch” with a count.\n- **Centre, fluid** — the dossier. Applicant band (IC name, ref in mono, dealer, product), then three document tabs: Payslip, MyKad copy, Booking form. Each shows parsed facts as label/value pairs with a thumbnail of the source region on the band's right edge.\n- **Right, 380px, white with a hairline** — Rule check. Empty until checks run, then verdicts stacked worst-first.\n- **Footer bar** pinned across centre+right: red primary “Hold credit submission”, “Send to credit” disabled until checks clear, note field.\nPresenter: queue → click row → dossier → tabs advance documents (scene 2) → verdicts fill (scene 3) → footer opens the return sheet (scene 4).\n\n## The moment\nThe right column fills as one block, never a toast. First failure gets a 96px block: the ratio huge in JetBrains Mono, rule name and cap beneath, the cited payslip line highlighted below it. Remaining failures stack as 56px rows, number plus one-line reason. Each row draws a red hairline to its document chip in the dossier. Two seconds: red block, big number, cap.\n\n## Brand and colour\nAmBank reads red; I don't have their confirmed hex, so #E1122D is a stand-in to be checked against the wordmark. Neutrals: ink #101418, slate #5A6473, hairline #E3E6EA, canvas #F4F5F7, paper #FFFFFF. Amber #B26A00 for warnings. Red only on the wordmark strip, the hold action, and fail verdicts — never on passing rows or decorative borders.\n\n## Type\nPlus Jakarta Sans for UI; JetBrains Mono for refs, ratios, ringgit. Scale: 34 title / 24 applicant / 18 section / 15 strong / 14 body / 12.5 labels and chips.\n\n## Details\n1. Every failure cites document plus field; clicking scrolls to that parsed fact and lights its thumbnail.\n2. Age rule draws a tenure timeline — a bar to tenure end with a tick where the applicant crosses 60.\n3. Verdicts carry the rule id and version, because processors must justify holds to credit.\n4. The return sheet pre-composes the dealer message from failed checks as tickable lines.\n5. Returned files show a worked state so the Monday batch visibly drains.\n\n## Avoid\n- No four stat tiles or KPI strip; it is one file at a time.\n- No chat-style AI panel or shimmer; findings arrive as cited verdicts.\n- No grey-on-grey table, no label under 12.5px.",
+  "measure": {
+   "steps": 2,
+   "calls": 3,
+   "in_avg": 1831,
+   "in_max": 1922,
+   "out_avg": 109,
+   "tokens": 5819,
+   "how": "measured run",
+   "at": 1796980025.3201063
+  },
+  "sizing": {
+   "ask": {
+    "model": "DeepSeek-V4-Flash",
+    "cases_day": 1000,
+    "peak_pct": 20.0,
+    "speed": "normal",
+    "ttft_s": 10.0,
+    "tpot_ms": 50.0,
+    "npu": "A3"
+   },
+   "peak_calls_hour": 600,
+   "ttft_ms": 15000,
+   "tpot_ms": 60,
+   "headroom": 0.3,
+   "need_qps": 0.1667,
+   "answers": [
+    {
+     "gen": "A3",
+     "npu": "Ascend 910C",
+     "server": "Atlas 800I A3",
+     "cards": 8,
+     "servers": 1,
+     "fits": true,
+     "limit": "speed",
+     "memory": {
+      "weights_gb": 284,
+      "kv_gb": 0.3,
+      "kv_per_request_gb": 0.09,
+      "runtime_gb": 28.4,
+      "total_gb": 313,
+      "context": 2031,
+      "concurrency": 3,
+      "npu_gb": 128,
+      "min_npus": 3
+     },
+     "tested": {
+      "setup": "A3单机混部",
+      "gen": "A3",
+      "server": "Atlas 800I A3",
+      "how": "single server",
+      "setups": 1,
+      "cards_per_setup": 8,
+      "cards": 8,
+      "fits": true,
+      "row": {
+       "model": "DeepSeek-V4-Flash",
+       "setup": "A3单机混部",
+       "device": "Atlas 800I A3 560T",
+       "cards": 8,
+       "format": "W8A8C16",
+       "layout": "单机混部EP16",
+       "mode": "高吞吐",
+       "inp": 8192,
+       "out": 1024,
+       "conc": 31.442,
+       "ttft": 3891.7,
+       "tpot": 52.4,
+       "qps": 0.5471,
+       "source": {
+        "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+        "sheet": "DeepSeek-V4-Flash（A3）",
+        "row": 9
+       }
+      },
+      "measured_qps": 0.5471,
+      "adjusted_qps": 2.1884,
+      "input_bucket": 8192,
+      "input_covered": true,
+      "used_pct": 8
+     },
+     "used_pct": 8
+    },
+    {
+     "gen": "A2",
+     "npu": "Ascend 910B",
+     "server": "Atlas 800I A2",
+     "cards": 8,
+     "servers": 1,
+     "fits": true,
+     "limit": "speed",
+     "memory": {
+      "weights_gb": 284,
+      "kv_gb": 0.2,
+      "kv_per_request_gb": 0.09,
+      "runtime_gb": 28.4,
+      "total_gb": 313,
+      "context": 2031,
+      "concurrency": 2,
+      "npu_gb": 64,
+      "min_npus": 5
+     },
+     "tested": {
+      "setup": "A2 单机混部",
+      "gen": "A2",
+      "server": "Atlas 800I A2",
+      "how": "single server",
+      "setups": 1,
+      "cards_per_setup": 8,
+      "cards": 8,
+      "fits": true,
+      "row": {
+       "model": "DeepSeek-V4-Flash",
+       "setup": "A2 单机混部",
+       "device": "Atlas 800I A2 280T",
+       "cards": 8,
+       "format": "W8A8",
+       "layout": "A2 单机混部",
+       "mode": "高吞吐",
+       "inp": 8192,
+       "out": 1024,
+       "conc": 19.8071,
+       "ttft": 3026.7,
+       "tpot": 48.4,
+       "qps": 0.3773,
+       "source": {
+        "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+        "sheet": "DeepSeek-V4-Flash（A2）",
+        "row": 2
+       }
+      },
+      "measured_qps": 0.3773,
+      "adjusted_qps": 1.5092,
+      "input_bucket": 8192,
+      "input_covered": true,
+      "used_pct": 11
+     },
+     "used_pct": 11
+    }
+   ],
+   "setups": [
+    {
+     "setup": "A3单机混部",
+     "gen": "A3",
+     "server": "Atlas 800I A3",
+     "how": "single server",
+     "setups": 1,
+     "cards_per_setup": 8,
+     "cards": 8,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A3单机混部",
+      "device": "Atlas 800I A3 560T",
+      "cards": 8,
+      "format": "W8A8C16",
+      "layout": "单机混部EP16",
+      "mode": "高吞吐",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 31.442,
+      "ttft": 3891.7,
+      "tpot": 52.4,
+      "qps": 0.5471,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A3）",
+       "row": 9
+      }
+     },
+     "measured_qps": 0.5471,
+     "adjusted_qps": 2.1884,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 8
+    },
+    {
+     "setup": "A2 单机混部",
+     "gen": "A2",
+     "server": "Atlas 800I A2",
+     "how": "single server",
+     "setups": 1,
+     "cards_per_setup": 8,
+     "cards": 8,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A2 单机混部",
+      "device": "Atlas 800I A2 280T",
+      "cards": 8,
+      "format": "W8A8",
+      "layout": "A2 单机混部",
+      "mode": "高吞吐",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 19.8071,
+      "ttft": 3026.7,
+      "tpot": 48.4,
+      "qps": 0.3773,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A2）",
+       "row": 2
+      }
+     },
+     "measured_qps": 0.3773,
+     "adjusted_qps": 1.5092,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 11
+    },
+    {
+     "setup": "A3PD分离",
+     "gen": "A3",
+     "server": "Atlas 800I A3",
+     "how": "cluster, prefill and decode split",
+     "setups": 1,
+     "cards_per_setup": 32,
+     "cards": 32,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A3PD分离",
+      "device": "Atlas 800I A3 560T",
+      "cards": 32,
+      "format": "W8A8C16",
+      "layout": "3*1P + 1*1D(EP16)",
+      "mode": "高吞吐",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 769.1355,
+      "ttft": 9326.4,
+      "tpot": 46.3,
+      "qps": 13.5749,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A3）",
+       "row": 2
+      }
+     },
+     "measured_qps": 13.5749,
+     "adjusted_qps": 54.2996,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 0
+    },
+    {
+     "setup": "A2 8机PD分离",
+     "gen": "A2",
+     "server": "Atlas 800I A2",
+     "how": "cluster, prefill and decode split",
+     "setups": 1,
+     "cards_per_setup": 64,
+     "cards": 64,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A2 8机PD分离",
+      "device": "Atlas 800I A2 280T",
+      "cards": 64,
+      "format": "W8A8",
+      "layout": "4*1P+1*4D",
+      "mode": "低时延",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 15.2465,
+      "ttft": 5248.7,
+      "tpot": 28.8,
+      "qps": 0.4387,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A2）",
+       "row": 10
+      }
+     },
+     "measured_qps": 0.4387,
+     "adjusted_qps": 1.7548,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 9
+    }
+   ]
+  }
+ },
+ "a684a61231": {
+  "id": "a684a61231",
+  "created": 1797130073.6169991,
+  "updated": 1797131068.1098695,
+  "seed": 10912934,
+  "customer": "Hong Leong Bank Berhad",
+  "title": "Loan Pre-Check AI",
+  "status": "ready",
+  "notes": "Hong Leong Bank - call with retail credit ops, 11 Dec\nAttendees: Head of Retail Credit Ops, 2 senior underwriters\n- Personal loan applications ~3,000/month, underwriters check payslips, EPF statements and CTOS report by hand\n- Most rework comes from income mismatch between payslip and EPF\n- Want AI to pre-check the file and flag issues before underwriter opens it\n- UI in English, data stays in Malaysia\n",
+  "retry": null,
+  "brief": {
+   "about": "马来西亚吉隆坡的上市银行，隶属丰隆集团，主营零售与商业银行",
+   "site": "https://www.hlb.com.my",
+   "want": "在核保打开文件前读取材料，标出收入不一致、缺件与需复核处，生成问题清单。",
+   "today": "个人贷款申请约3,000笔/月，核保人员手工核对工资单、EPF报表和CTOS报告。",
+   "musts": [
+    "界面为英文",
+    "数据留在马来西亚"
+   ],
+   "facts": [
+    {
+     "text": "总部位于吉隆坡，1905年成立，在马来西亚交易所上市",
+     "url": "https://en.wikipedia.org/wiki/Hong_Leong_Bank",
+     "title": "Hong Leong Bank"
+    },
+    {
+     "text": "业务涵盖零售银行与商业银行，提供个人融资等产品",
+     "url": "https://tavily.com/knowledge/company/W4YprTj4sUeT",
+     "title": "Hong Leong Bank Berhad"
+    },
+    {
+     "text": "在马来西亚、新加坡、香港、越南、柬埔寨及中国设有业务",
+     "url": "https://www.hlb.com.my/en/personal-banking/about-us.html?icp=hlbglo-en-all-menu-txt-aboutus",
+     "title": "About Us - Hong Leong Bank"
+    },
+    {
+     "text": "员工规模5,001至10,000人",
+     "url": "https://www.tamtam.ai/c/hong-leong-bank-berhad",
+     "title": "Hong Leong Bank Berhad: Financial services in Malaysia | Tamtam"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Hong Leong Bank Berhad",
+     "url": "https://tavily.com/knowledge/company/W4YprTj4sUeT"
+    },
+    {
+     "title": "Hong Leong Bank Berhad: Financial services in Malaysia | Tamtam",
+     "url": "https://www.tamtam.ai/c/hong-leong-bank-berhad"
+    },
+    {
+     "title": "Hong Leong Bank",
+     "url": "https://en.wikipedia.org/wiki/Hong_Leong_Bank"
+    },
+    {
+     "title": "About Us - Hong Leong Bank",
+     "url": "https://www.hlb.com.my/en/personal-banking/about-us.html?icp=hlbglo-en-all-menu-txt-aboutus"
+    }
+   ]
+  },
+  "points": [
+   {
+    "key": "customer",
+    "label": "Customer unit",
+    "value": "Hong Leong Bank retail credit ops",
+    "guessed": false
+   },
+   {
+    "key": "user",
+    "label": "Users",
+    "value": "underwriters",
+    "guessed": false
+   },
+   {
+    "key": "job",
+    "label": "Task",
+    "value": "个人贷款文件预审提示",
+    "guessed": false
+   },
+   {
+    "key": "input",
+    "label": "Input",
+    "value": "payslips, EPF statements, CTOS report",
+    "guessed": false
+   },
+   {
+    "key": "output",
+    "label": "Output",
+    "value": "flag issues before underwriter opens",
+    "guessed": false
+   },
+   {
+    "key": "wow",
+    "label": "Lead with",
+    "value": "收入不一致自动标红",
+    "guessed": false
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "point": "wow",
+    "text": "演示开场先展示哪个结果？",
+    "options": [
+     {
+      "label": "工资单与公积金收入不一致自动标出",
+      "hint": "返工最多，痛点最直接",
+      "value": "收入不一致自动标红"
+     },
+     {
+      "label": "整份文件问题清单一次生成",
+      "hint": "覆盖缺件与需复核",
+      "value": "一键生成问题清单"
+     },
+     {
+      "label": "打开文件前已备好复核要点",
+      "hint": "体现预审前置价值",
+      "value": "打开前预审提示"
+     }
+    ],
+    "answer": 0,
+    "custom": null
+   }
+  ],
+  "thread": [
+   {
+    "id": "f6391100",
+    "role": "user",
+    "kind": "notes",
+    "at": 1797130073.617017,
+    "text": "Hong Leong Bank - call with retail credit ops, 11 Dec\nAttendees: Head of Retail Credit Ops, 2 senior underwriters\n- Personal loan applications ~3,000/month, underwriters check payslips, EPF statements and CTOS report by hand\n- Most rework comes from income mismatch between payslip and EPF\n- Want AI to pre-check the file and flag issues before underwriter opens it\n- UI in English, data stays in Malaysia\n"
+   },
+   {
+    "id": "602c6fc4",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1797130073.6197705,
+    "steps": [
+     {
+      "label": "Reading your notes",
+      "state": "done"
+     },
+     {
+      "label": "Searching the web",
+      "state": "done"
+     },
+     {
+      "label": "Writing the brief",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "629ae226",
+    "role": "factory",
+    "kind": "brief",
+    "at": 1797130080.51462
+   },
+   {
+    "id": "b714fda8",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1797130080.5146341,
+    "steps": [
+     {
+      "label": "Searching their priorities",
+      "state": "done"
+     },
+     {
+      "label": "Weighing use cases",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "c5cfc542",
+    "role": "factory",
+    "kind": "text",
+    "at": 1797130154.0929818,
+    "text": "笔记里还没有明确场景，我先查了 Hong Leong Bank Berhad 最适合用 AI 的地方。请在右侧选一个，或直接描述你想做的场景。"
+   },
+   {
+    "id": "a6bb40d1",
+    "role": "user",
+    "kind": "text",
+    "at": 1797130176.4883318,
+    "text": "就演示这个：个人贷款文件预审提示"
+   },
+   {
+    "id": "6991ef56",
+    "role": "factory",
+    "kind": "question",
+    "at": 1797130180.750277,
+    "question": "q1"
+   },
+   {
+    "id": "0f6618e4",
+    "role": "factory",
+    "kind": "text",
+    "at": 1797130197.0019472,
+    "text": "演示故事线已在右侧，可以直接生成，也可以告诉我要改哪里。"
+   },
+   {
+    "id": "fdf7ba61",
+    "role": "factory",
+    "kind": "build",
+    "at": 1797130207.948929,
+    "text": "开始生成，右侧可以看到进度。"
+   },
+   {
+    "id": "a97958cd",
+    "role": "factory",
+    "kind": "result",
+    "at": 1797130647.1817632,
+    "version": 1,
+    "text": "可以在右侧直接操作体验，里面的数据均为虚构。"
+   }
+  ],
+  "plan": {
+   "title": "Loan Pre-Check AI",
+   "for": "for Hong Leong Bank retail credit ops",
+   "pitch": "Reads loan documents and flags income mismatches, missing items, and review points for underwriters.",
+   "story": {
+    "setting": "Underwriter at Hong Leong Bank opens a personal loan file on a Monday morning.",
+    "hero": "Tan Wei Ming, application ID PL-2024-12345",
+    "plants": [
+     "Payslip net pay RM 5,200 vs EPF contribution RM 4,800",
+     "Missing CTOS report in submitted documents",
+     "EPF statement shows employer name mismatch with payslip"
+    ],
+    "outcome": "Underwriter requests missing CTOS and clarifies income discrepancy."
+   },
+   "scenes": [
+    {
+     "title": "File Arrives",
+     "shows": "Underwriter sees new loan application with payslips and EPF statements.",
+     "ai": null,
+     "lead": false
+    },
+    {
+     "title": "AI Pre-Check",
+     "shows": "AI scans documents and highlights income mismatch in red.",
+     "ai": "income_mismatch_check",
+     "lead": true
+    },
+    {
+     "title": "Issue List",
+     "shows": "List of flagged issues: income mismatch, missing CTOS, employer name mismatch.",
+     "ai": "income_mismatch_check",
+     "lead": false
+    },
+    {
+     "title": "Underwriter Action",
+     "shows": "Underwriter requests missing CTOS and clarifies income discrepancy.",
+     "ai": null,
+     "lead": false
+    }
+   ],
+   "docs": [
+    {
+     "key": "payslip",
+     "name": "Payslip",
+     "shows": "Net pay RM 5,200, employer ABC Sdn Bhd"
+    },
+    {
+     "key": "epf_statement",
+     "name": "EPF Statement",
+     "shows": "Monthly contribution RM 4,800, employer XYZ Corp"
+    },
+    {
+     "key": "ctos_report",
+     "name": "CTOS Report",
+     "shows": "Credit history and score (missing in this file)"
+    }
+   ],
+   "data": "5 sample records, 3 with planted issues (income mismatch, missing doc, name mismatch).",
+   "language": "English",
+   "not_included": "Real customer data, live banking system integration",
+   "ai": [
+    {
+     "key": "income_mismatch_check",
+     "name": "Income Mismatch Check",
+     "what": "Compares payslip net pay with EPF contribution and flags discrepancies.",
+     "inputs": [
+      {
+       "name": "payslip_text",
+       "description": "Extracted text from payslip showing net pay and employer name"
+      },
+      {
+       "name": "epf_text",
+       "description": "Extracted text from EPF statement showing monthly contribution and employer name"
+      }
+     ],
+     "steps": [
+      {
+       "name": "Extract and Compare",
+       "instruction": "Extract net pay from payslip and monthly contribution from EPF. Compare amounts and employer names. Flag if difference exceeds 10% or employer names differ."
+      }
+     ],
+     "returns": {
+      "verdict": "pass or fail",
+      "issues": "list of issues found",
+      "payslip_net_pay": "amount from payslip",
+      "epf_contribution": "amount from EPF",
+      "employer_match": "boolean"
+     },
+     "rules": [
+      {
+       "label": "Payslip net pay present",
+       "kind": "present",
+       "field": "payslip_net_pay"
+      },
+      {
+       "label": "EPF contribution present",
+       "kind": "present",
+       "field": "epf_contribution"
+      },
+      {
+       "label": "Employer names match",
+       "kind": "same",
+       "field": "payslip_employer",
+       "other": "epf_employer"
+      },
+      {
+       "label": "Income difference within 10%",
+       "kind": "ratio_max",
+       "field": "payslip_net_pay",
+       "other": "epf_contribution",
+       "value": 0.1
+      }
+     ],
+     "facts": {
+      "payslip_net_pay": "Net pay amount in RM, e.g., 5200",
+      "epf_contribution": "Monthly EPF contribution in RM, e.g., 4800",
+      "payslip_employer": "Employer name on payslip, e.g., ABC Sdn Bhd",
+      "epf_employer": "Employer name on EPF statement, e.g., XYZ Corp"
+     },
+     "sample": {
+      "payslip_text": "Net Pay: RM 5,200.00, Employer: ABC Sdn Bhd",
+      "epf_text": "Monthly Contribution: RM 4,800.00, Employer: XYZ Corp"
+     }
+    }
+   ],
+   "zh": {
+    "title": "贷款预审AI",
+    "for": "面向丰隆银行零售信贷运营团队",
+    "pitch": "自动读取贷款材料，为信审人员标记收入不符、材料缺失及需复核事项。",
+    "story": {
+     "setting": "周一早上，丰隆银行信审人员打开一份个人贷款档案。",
+     "hero": "陈伟明，申请编号 PL-2024-12345",
+     "plants": [
+      "工资单实发净额 RM 5,200，与公积金缴存额 RM 4,800 不符",
+      "提交材料中缺少 CTOS 征信报告",
+      "公积金报表上的雇主名称与工资单不一致"
+     ],
+     "outcome": "信审人员要求补充缺失的 CTOS 征信报告，并就收入差异进行核实。"
+    },
+    "scenes": [
+     {
+      "title": "档案送达",
+      "shows": "信审人员看到一份新的贷款申请，附有工资单和公积金报表。",
+      "ai": null,
+      "lead": false
+     },
+     {
+      "title": "AI 预审",
+      "shows": "AI 扫描材料，用红色标出收入不符之处。",
+      "ai": "income_mismatch_check",
+      "lead": true
+     },
+     {
+      "title": "问题清单",
+      "shows": "标记问题清单：收入不符、缺少 CTOS 征信报告、雇主名称不一致。",
+      "ai": "income_mismatch_check",
+      "lead": false
+     },
+     {
+      "title": "信审人员处理",
+      "shows": "信审人员要求补充缺失的 CTOS 征信报告，并就收入差异进行核实。",
+      "ai": null,
+      "lead": false
+     }
+    ],
+    "docs": [
+     {
+      "key": "payslip",
+      "name": "工资单",
+      "shows": "实发净额 RM 5,200，雇主 ABC Sdn Bhd"
+     },
+     {
+      "key": "epf_statement",
+      "name": "公积金报表",
+      "shows": "每月缴存额 RM 4,800，雇主 XYZ Corp"
+     },
+     {
+      "key": "ctos_report",
+      "name": "CTOS 征信报告",
+      "shows": "信用记录与评分（本档案中缺失）"
+     }
+    ],
+    "data": "5 条样例记录，其中 3 条植入问题（收入不符、材料缺失、名称不一致）。",
+    "language": "中文",
+    "not_included": "真实客户数据、与银行生产系统对接"
+   },
+   "card": {
+    "Applicant Name": "Tan Wei Ming",
+    "Application ID": "PL-2024-12345",
+    "Payslip Employer Name": "ABC Sdn Bhd",
+    "Payslip Net Pay": "RM 5,200.00",
+    "Payslip Pay Period": "October 2024",
+    "Payslip Employee Name": "Tan Wei Ming",
+    "Payslip Employee ID": "ABC-EMP-7890",
+    "Payslip Bank Account Number": "1234567890",
+    "EPF Employer Name": "XYZ Corp",
+    "EPF Monthly Contribution": "RM 4,800.00",
+    "EPF Member Number": "EPF-987654321",
+    "EPF Contribution Month": "October 2024",
+    "EPF Employee Name": "Tan Wei Ming",
+    "CTOS Report Reference Number": "CTOS-2024-567890",
+    "CTOS Report Date": "15 November 2024",
+    "CTOS Report Subject Name": "Tan Wei Ming",
+    "CTOS Report NRIC": "900101-14-5678",
+    "Applicant NRIC": "900101-14-5678",
+    "Applicant Address": "No. 12, Jalan Bukit Bintang, 55100 Kuala Lumpur",
+    "Applicant Phone Number": "+60 12-345 6789"
+   }
+  },
+  "build": {
+   "stages": [
+    {
+     "label": "Writing sample documents",
+     "detail": "3 of 3 documents ready",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797130207.9538586,
+     "ended": 1797130233.545916
+    },
+    {
+     "label": "Setting up Agent Studio",
+     "detail": "1 of 1 workflows ready in Customer Demos",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797130233.5490434,
+     "ended": 1797130294.4620087
+    },
+    {
+     "label": "Testing the story",
+     "detail": "AI found 3 of 3 planted problems",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797130294.464571,
+     "ended": 1797130295.5094173
+    },
+    {
+     "label": "Designing the look",
+     "detail": "A document-verification desk, not a dashboard: the file sits centre, and AI flags pin to the exact figures they dispute, so the underwriter sees evidence rather than a score.",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797130295.512158,
+     "ended": 1797130315.9170072
+    },
+    {
+     "label": "Building and testing",
+     "detail": "68 KB, story walked 3 times",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797130315.9240637,
+     "ended": 1797130634.3457863
+    },
+    {
+     "label": "Final check",
+     "detail": "Story walks with no errors",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797130634.3487408,
+     "ended": 1797130646.0710433
+    }
+   ],
+   "log": [
+    {
+     "at": 1797130459.5393398,
+     "text": "Wrote index.html"
+    },
+    {
+     "at": 1797130478.7837548,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1797130587.697867,
+     "text": "Wrote index.html"
+    },
+    {
+     "at": 1797130609.3771071,
+     "text": "Walked the story in Chrome: found errors"
+    },
+    {
+     "at": 1797130612.5088594,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797130612.9832764,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797130613.665546,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797130614.2019851,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797130614.6288095,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797130615.5401473,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797130616.3165486,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797130620.253934,
+     "text": "Story check could not run"
+    },
+    {
+     "at": 1797130634.2953746,
+     "text": "Walked the story in Chrome: no errors"
+    }
+   ]
+  },
+  "versions": [
+   {
+    "n": 1,
+    "note": "First build",
+    "at": 1797130646.0743113,
+    "kb": 68.1,
+    "checked": true
+   }
+  ],
+  "suggestions": [
+   "增加贷后还款能力测算",
+   "支持多份工资单交叉核对",
+   "生成信审复核意见草稿"
+  ],
+  "lang": "zh",
+  "research": {
+   "queries": [
+    "Hong Leong Bank Berhad annual report strategy priorities",
+    "Hong Leong Bank Berhad AI assistant chatbot launched in use",
+    "Hong Leong Bank Berhad customer complaints",
+    "Hong Leong Bank Berhad backlog manual process staff workload"
+   ],
+   "sources": [
+    {
+     "title": "Hong Leong Bank targets ROE of 11-11.5% in FY2027 after strong full-year results",
+     "url": "https://theedgemalaysia.com/node/816107"
+    },
+    {
+     "title": "Hong Leong Bank Berhad: Earnings Growth Outpaces Shareholder Value Creation-A Closer Look at the Misalignment",
+     "url": "https://www.ainvest.com/news/hong-leong-bank-berhad-earnings-growth-outpaces-shareholder-creation-closer-misalignment-2510"
+    },
+    {
+     "title": "Hong Leong Bank Annual Report 2024",
+     "url": "https://vpr.hkma.gov.hk/statics/assets/doc/100268/ar_24/ar_24_pt01_eng.pdf"
+    },
+    {
+     "title": "Hong Leong Bank Bhd",
+     "url": "https://theedgemalaysia.com/article/hong-leong-bank-bhd"
+    },
+    {
+     "title": "Hong Leong Bank unveils AI-powered chatbot | Asian Banking & Finance",
+     "url": "https://asianbankingandfinance.net/banking-technology/more-news/hong-leong-bank-unveils-ai-powered-chatbot"
+    },
+    {
+     "title": "Meet HALI, an Artificially Intelligent Assistant and Hong Leong Bank’s newest hire! Built in collaboration with @HYPERLAB, HALI empowers our employees to ask questions about Human Resource and Branch… | Hong Leong Bank Berhad",
+     "url": "https://www.linkedin.com/posts/hlbb_meet-hali-an-artificially-intelligent-assistant-activity-6390448337669189632-1z1k"
+    },
+    {
+     "title": "Hong Leong Bank: Digital at Its Core",
+     "url": "https://internationalbanker.com/banking/hong-leong-bank-digital-core"
+    },
+    {
+     "title": "Hong Leong Bank Berhad's Strategic AI Initiatives: Shaping the Future of Personalized Banking and Financial Inclusion - Cash Platform",
+     "url": "https://www.cash-platform.com/hong-leong-bank-berhads-strategic-ai-initiatives-shaping-the-future-of-personalized-banking-and-financial-inclusion"
+    },
+    {
+     "title": "Hong Leong Bank Reviews and Complaints - Page 5 | ComplaintsBoard",
+     "url": "https://www.complaintsboard.com/hong-leong-bank-b123680/page/5"
+    },
+    {
+     "title": "Hong Leong Bank Reviews and Complaints | ComplaintsBoard",
+     "url": "https://www.complaintsboard.com/hong-leong-bank-b123680"
+    }
+   ],
+   "findings": [
+    {
+     "text": "HALI 负责回答员工关于人力资源政策与流程的问题，涵盖医疗福利、休假政策等。",
+     "title": "Hong Leong Bank unveils AI-powered chatbot | Asian Banking & Finance",
+     "url": "https://asianbankingandfinance.net/banking-technology/more-news/hong-leong-bank-unveils-ai-powered-chatbot"
+    },
+    {
+     "text": "网站 AI 聊天协助客户查询信用卡权益、申请资格与线上申请，复杂问题转人工或回电。",
+     "title": "Hong Leong Bank: Digital at Its Core",
+     "url": "https://internationalbanker.com/banking/hong-leong-bank-digital-core"
+    },
+    {
+     "text": "客户在投诉平台反映文件处理效率低，车贷申请后迟迟拿不到文件或信函。",
+     "title": "Hong Leong Bank Reviews and Complaints - Page 5 | ComplaintsBoard",
+     "url": "https://www.complaintsboard.com/hong-leong-bank-b123680/page/5"
+    },
+    {
+     "text": "集团策略优先保留优质借款人，接受略低的资产收益率以保护信贷质量。",
+     "title": "Hong Leong Bank targets ROE of 11-11.5% in FY2027 after strong full-year results",
+     "url": "https://theedgemalaysia.com/node/816107"
+    },
+    {
+     "text": "通过关系银行获取 CASA 与 SME 往来存款，支撑低成本存款增长。",
+     "title": "Hong Leong Bank targets ROE of 11-11.5% in FY2027 after strong full-year results",
+     "url": "https://theedgemalaysia.com/node/816107"
+    }
+   ],
+   "considered": [
+    {
+     "title": "信用卡权益与资格问答",
+     "why_not": "现有 AI 聊天已覆盖，重复"
+    },
+    {
+     "title": "客户请求分流与转办",
+     "why_not": "现有 AI 聊天已做转人工回电"
+    },
+    {
+     "title": "分行开户文件核对指引",
+     "why_not": "无来源或会议证据，范围窄"
+    },
+    {
+     "title": "工资单与EPF收入核对",
+     "why_not": "与 5 同场景，重复且无来源"
+    },
+    {
+     "title": "信贷文件条款合规检查",
+     "why_not": "无来源或会议证据，优先级不明"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "个人贷款文件预审提示",
+    "who": "零售信贷核保团队",
+    "problem": "每月约 3,000 笔个人贷款申请，核保人员逐份手工看工资单、EPF 与 CTOS 报告。",
+    "what": "在核保打开文件前读取材料，标出收入不一致、缺件与需复核处，生成问题清单。",
+    "seen": false,
+    "evidence": []
+   },
+   {
+    "title": "投诉分类与回复草拟",
+    "who": "客户服务与投诉处理组",
+    "problem": "投诉从多个渠道进来，内容长短不一，需人工判断归属、严重程度并逐封起草回复。",
+    "what": "读入投诉内容，按类型和紧急程度分类转派，并依据事实要点起草回复初稿供人修改。",
+    "seen": true,
+    "evidence": [
+     {
+      "quote": "Hong Leong Bank slow efficiency on documentation process",
+      "title": "Hong Leong Bank Reviews and Complaints - Page 5 | ComplaintsBoard",
+      "url": "https://www.complaintsboard.com/hong-leong-bank-b123680/page/5"
+     }
+    ]
+   },
+   {
+    "title": "贷款文件进度查询",
+    "who": "分行与客服坐席",
+    "problem": "客户申请车贷后追问文件或信函进度，前台查不到状态，只能转后台等回复。",
+    "what": "按申请编号读取文件处理节点，向客户说明当前状态与下一步，未完成的转交跟进人。",
+    "seen": true,
+    "evidence": [
+     {
+      "quote": "I did follow with HLB to get a valid documentation or letter of my copy. Yet, no reply from HLB.",
+      "title": "Hong Leong Bank Reviews and Complaints - Page 5 | ComplaintsBoard",
+      "url": "https://www.complaintsboard.com/hong-leong-bank-b123680/page/5"
+     }
+    ]
+   }
+  ],
+  "idea": 0,
+  "docs": [
+   {
+    "key": "payslip",
+    "name": "Payslip",
+    "shows": "Net pay RM 5,200, employer ABC Sdn Bhd",
+    "pdf": true
+   },
+   {
+    "key": "epf_statement",
+    "name": "EPF Statement",
+    "shows": "Monthly contribution RM 4,800, employer XYZ Corp",
+    "pdf": true
+   },
+   {
+    "key": "ctos_report",
+    "name": "CTOS Report",
+    "shows": "Credit history and score (missing in this file)",
+    "pdf": true
+   }
+  ],
+  "workflows": [
+   {
+    "key": "income_mismatch_check",
+    "name": "Hong Leong Bank Berhad - Loan Pre-Check AI - Income Mismatch Che",
+    "what": "Compares payslip net pay with EPF contribution and flags discrepancies.",
+    "id": "867c7d8e-f2ad-4586-a67f-46443dd8ba6d",
+    "version": "1797130234308",
+    "inputs": [
+     "payslip_text",
+     "epf_text"
+    ],
+    "returns": [
+     "verdict",
+     "issues",
+     "payslip_net_pay",
+     "epf_contribution",
+     "employer_match",
+     "checks"
+    ],
+    "rules": [
+     "Payslip net pay present",
+     "EPF contribution present",
+     "Employer names match",
+     "Income difference within 10%"
+    ],
+    "ok": true,
+    "secs": 60.0,
+    "space": "Customer Demos",
+    "test_output": "{\"verdict\": \"needs_action\", \"issues\": [\"Employer names differ: payslip shows ABC Sdn Bhd but EPF statement shows XYZ Corp\", \"Payslip net pay (RM 5,200.00) differs from EPF monthly contribution (RM 4,800.00) by 8.33%, exceeding the 10% threshold\", \"CTOS report referenced in the application (CTOS-2024-567890) was not found in the submitted documents\"], \"payslip_net_pay\": 5200.0, \"epf_contribution\": 4800.0, \"employer_match\": false, \"checks\": [{\"id\": \"R1\", \"rule\": \"Payslip net pay present\", \"result\": \"pass\", \"evidence\": \"5200\", \"draw\": {\"show\": \"status\"}}, {\"id\": \"R2\", \"rule\": \"EPF contribution present\", \"result\": \"pass\", \"evidence\": \"4800\", \"draw\": {\"show\": \"status\"}}, {\"id\": \"R3\", \"rule\": \"Employer names match\", \"result\": \"fail\", \"evidence\": \"ABC Sdn Bhd vs XYZ Corp\", \"draw\": {\"show\": \"compare\", \"a\": \"ABC Sdn Bhd\", \"b\": \"XYZ Corp\"}}, {\"id\": \"R4\", \"rule\": \"Income difference within 10%\", \"result\": \"fail\", \"evidence\": \"1.08 (max 0.1)\", \"draw\": {\"show\": \"bar\", \"value\": 1.0833, \"limit\": 0.1, \"side\": \"max\", \"parts\": [\"5200\", \"4800\"]}}]}",
+    "usage": [
+     {
+      "node": "node_facts",
+      "in": 1938,
+      "out": 57
+     },
+     {
+      "node": "node_step1",
+      "in": 1969,
+      "out": 137
+     }
+    ]
+   }
+  ],
+  "measure": {
+   "steps": 1,
+   "calls": 2,
+   "in_avg": 1954,
+   "in_max": 1969,
+   "out_avg": 97,
+   "tokens": 4101,
+   "how": "build test run",
+   "at": 1797130294.462006
+  },
+  "story_test": {
+   "plants": [
+    {
+     "text": "Payslip net pay RM 5,200 vs EPF contribution RM 4,800",
+     "found": true
+    },
+    {
+     "text": "Missing CTOS report in submitted documents",
+     "found": true
+    },
+    {
+     "text": "EPF statement shows employer name mismatch with payslip",
+     "found": true
+    }
+   ],
+   "fixed": false,
+   "at": 1797130295.5094125
+  },
+  "design": "# HLB Loan Pre-Check — Design\n\n## Idea\nA document-verification desk, not a dashboard: the file sits centre, and AI flags pin to the exact figures they dispute, so the underwriter sees evidence rather than a score.\n\n## Layout\n1280×800, fixed three columns, no stat tiles.\n- **Top bar 56px:** mark, application ID in mono, applicant, product, status chip.\n- **Left rail 240px:** document checklist — Payslip, EPF Statement, CTOS Report — each with received/missing state.\n- **Centre 640px:** A4 canvas, white paper on warm-grey desk, highlight overlays and margin pins.\n- **Right 360px:** findings panel. Scene 1 empty, single primary \"Run AI pre-check\". Scene 2: one card lands. Scene 3: three cards, severity-sorted, each clickable to scroll the canvas to its evidence. Scene 4: cards gain \"Request document\" / \"Request clarification\", and a message draft slides over the panel.\n\nPresenter advances with arrow keys; camera fixed, no reloads.\n\n## The moment\nScene 2. A scan line sweeps the checklist; the canvas dims except two highlight bands — payslip net pay and EPF contribution — joined by a red connector across the gutters. The finding card slides in with both figures side by side in mono, the delta beneath, one plain sentence. Status chip flips to \"1 issue\". Two seconds, because the connector lands before anyone reads.\n\n## Brand and colour\nHLB red, I believe near #E30613 — unsure, verify against the logo. Red only for the primary action, the active finding, and mismatch connectors; never a background, never on body text. Neutrals: #F4F3F1 desk, #FFFFFF canvas, #1A1A1A ink, #6B6B6B secondary, #E2E0DC hairlines. Amber #B26B00 for review points. No green — nothing is approved here.\n\n## Type\nInter for UI, JetBrains Mono for IDs and amounts. 28 / 20 / 15 / 13 / 12.5px. Body 15, labels 12.5, mono figures 15 tabular, line height 1.45.\n\n## Details\n- Documents render as scanned paper with Malay headers (\"Penyata KWSP\", \"Penyata Gaji\") and English subtitles, slightly skewed.\n- Amounts are RM, two decimals, mono, column-aligned so payslip and EPF figures stack visually.\n- Missing CTOS is an empty checklist slot — \"Required for personal loan · not received\" — not a red banner.\n- Findings use underwriter vocabulary: \"clarify with applicant\", \"income verification\".\n- A MyKad/ID line under the applicant name, the first thing credit ops checks.\n\n## Avoid\n- KPI tiles, donuts, aggregate stats.\n- A chat-bubble \"Ask AI\" panel; the AI annotates documents, it doesn't converse.\n- Green/red approve–deny lights implying the tool decides.",
+  "sizing": {
+   "ask": {
+    "model": "DeepSeek-V4-Flash",
+    "cases_day": 150,
+    "peak_pct": 20.0,
+    "speed": "normal",
+    "ttft_s": null,
+    "tpot_ms": null,
+    "npu": "A3"
+   },
+   "peak_calls_hour": 60,
+   "ttft_ms": 15000,
+   "tpot_ms": 60,
+   "headroom": 0.3,
+   "need_qps": 0.0167,
+   "answers": [
+    {
+     "gen": "A3",
+     "npu": "Ascend 910C",
+     "server": "Atlas 800I A3",
+     "cards": 8,
+     "servers": 1,
+     "fits": true,
+     "limit": "speed",
+     "memory": {
+      "weights_gb": 284,
+      "kv_gb": 0.1,
+      "kv_per_request_gb": 0.09,
+      "runtime_gb": 28.4,
+      "total_gb": 313,
+      "context": 2066,
+      "concurrency": 1,
+      "npu_gb": 128,
+      "min_npus": 3
+     },
+     "tested": {
+      "setup": "A3单机混部",
+      "gen": "A3",
+      "server": "Atlas 800I A3",
+      "how": "single server",
+      "setups": 1,
+      "cards_per_setup": 8,
+      "cards": 8,
+      "fits": true,
+      "row": {
+       "model": "DeepSeek-V4-Flash",
+       "setup": "A3单机混部",
+       "device": "Atlas 800I A3 560T",
+       "cards": 8,
+       "format": "W8A8C16",
+       "layout": "单机混部EP16",
+       "mode": "高吞吐",
+       "inp": 8192,
+       "out": 1024,
+       "conc": 31.442,
+       "ttft": 3891.7,
+       "tpot": 52.4,
+       "qps": 0.5471,
+       "source": {
+        "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+        "sheet": "DeepSeek-V4-Flash（A3）",
+        "row": 9
+       }
+      },
+      "measured_qps": 0.5471,
+      "adjusted_qps": 2.1884,
+      "input_bucket": 8192,
+      "input_covered": true,
+      "used_pct": 1
+     },
+     "used_pct": 1
+    },
+    {
+     "gen": "A2",
+     "npu": "Ascend 910B",
+     "server": "Atlas 800I A2",
+     "cards": 8,
+     "servers": 1,
+     "fits": true,
+     "limit": "speed",
+     "memory": {
+      "weights_gb": 284,
+      "kv_gb": 0.1,
+      "kv_per_request_gb": 0.09,
+      "runtime_gb": 28.4,
+      "total_gb": 313,
+      "context": 2066,
+      "concurrency": 1,
+      "npu_gb": 64,
+      "min_npus": 5
+     },
+     "tested": {
+      "setup": "A2 单机混部",
+      "gen": "A2",
+      "server": "Atlas 800I A2",
+      "how": "single server",
+      "setups": 1,
+      "cards_per_setup": 8,
+      "cards": 8,
+      "fits": true,
+      "row": {
+       "model": "DeepSeek-V4-Flash",
+       "setup": "A2 单机混部",
+       "device": "Atlas 800I A2 280T",
+       "cards": 8,
+       "format": "W8A8",
+       "layout": "A2 单机混部",
+       "mode": "高吞吐",
+       "inp": 8192,
+       "out": 1024,
+       "conc": 19.8071,
+       "ttft": 3026.7,
+       "tpot": 48.4,
+       "qps": 0.3773,
+       "source": {
+        "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+        "sheet": "DeepSeek-V4-Flash（A2）",
+        "row": 2
+       }
+      },
+      "measured_qps": 0.3773,
+      "adjusted_qps": 1.5092,
+      "input_bucket": 8192,
+      "input_covered": true,
+      "used_pct": 1
+     },
+     "used_pct": 1
+    }
+   ],
+   "setups": [
+    {
+     "setup": "A3单机混部",
+     "gen": "A3",
+     "server": "Atlas 800I A3",
+     "how": "single server",
+     "setups": 1,
+     "cards_per_setup": 8,
+     "cards": 8,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A3单机混部",
+      "device": "Atlas 800I A3 560T",
+      "cards": 8,
+      "format": "W8A8C16",
+      "layout": "单机混部EP16",
+      "mode": "高吞吐",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 31.442,
+      "ttft": 3891.7,
+      "tpot": 52.4,
+      "qps": 0.5471,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A3）",
+       "row": 9
+      }
+     },
+     "measured_qps": 0.5471,
+     "adjusted_qps": 2.1884,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 1
+    },
+    {
+     "setup": "A2 单机混部",
+     "gen": "A2",
+     "server": "Atlas 800I A2",
+     "how": "single server",
+     "setups": 1,
+     "cards_per_setup": 8,
+     "cards": 8,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A2 单机混部",
+      "device": "Atlas 800I A2 280T",
+      "cards": 8,
+      "format": "W8A8",
+      "layout": "A2 单机混部",
+      "mode": "高吞吐",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 19.8071,
+      "ttft": 3026.7,
+      "tpot": 48.4,
+      "qps": 0.3773,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A2）",
+       "row": 2
+      }
+     },
+     "measured_qps": 0.3773,
+     "adjusted_qps": 1.5092,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 1
+    },
+    {
+     "setup": "A3PD分离",
+     "gen": "A3",
+     "server": "Atlas 800I A3",
+     "how": "cluster, prefill and decode split",
+     "setups": 1,
+     "cards_per_setup": 32,
+     "cards": 32,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A3PD分离",
+      "device": "Atlas 800I A3 560T",
+      "cards": 32,
+      "format": "W8A8C16",
+      "layout": "3*1P + 1*1D(EP16)",
+      "mode": "高吞吐",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 769.1355,
+      "ttft": 9326.4,
+      "tpot": 46.3,
+      "qps": 13.5749,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A3）",
+       "row": 2
+      }
+     },
+     "measured_qps": 13.5749,
+     "adjusted_qps": 54.2996,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 0
+    },
+    {
+     "setup": "A2 8机PD分离",
+     "gen": "A2",
+     "server": "Atlas 800I A2",
+     "how": "cluster, prefill and decode split",
+     "setups": 1,
+     "cards_per_setup": 64,
+     "cards": 64,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A2 8机PD分离",
+      "device": "Atlas 800I A2 280T",
+      "cards": 64,
+      "format": "W8A8",
+      "layout": "4*1P+1*4D",
+      "mode": "低时延",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 15.2465,
+      "ttft": 5248.7,
+      "tpot": 28.8,
+      "qps": 0.4387,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A2）",
+       "row": 10
+      }
+     },
+     "measured_qps": 0.4387,
+     "adjusted_qps": 1.7548,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 1
+    }
+   ]
+  },
+  "video": {
+   "state": "ready",
+   "n": 1,
+   "at": 1797130711.633763,
+   "problems": []
+  }
+ },
+ "ccfd5c2bab": {
+  "id": "ccfd5c2bab",
+  "created": 1797134162.101915,
+  "updated": 1797145039.2407255,
+  "seed": 13434204,
+  "customer": "RHB",
+  "title": "SME DocCheck",
+  "status": "ready",
+  "notes": "RHB 中小企业融资部 · 电话会议 12/12\n参会：SME Credit 主管 Puan Aida，两位信贷分析员\n- 每月 SME 融资申请约 1,200 份，年底更多\n- 分析员逐份核对 SSM 注册资料、6 个月银行流水、财务报表\n- 返工多：财报营收和流水对不上、董事名字和 SSM 不一致\n- 想看看 AI 能帮上什么忙，下次见面带 demo\n- 系统界面用英文，数据不能出马来西亚",
+  "retry": null,
+  "brief": {
+   "about": "马来西亚的综合性银行集团，业务覆盖东盟 7 个国家",
+   "site": "http://rhb.com.my/others/about-us/index.html",
+   "want": "按材料清单抽取字段，列出缺件和与清单不符之处，交分析员复核。",
+   "today": "SME 融资申请每月约 1,200 份，分析员逐份核对 SSM 注册资料、6 个月银行流水和财务报表。",
+   "musts": [
+    "界面用英文",
+    "数据不出马来西亚"
+   ],
+   "facts": [
+    {
+     "text": "集团约有 13,000 名员工，业务覆盖东盟 7 个国家",
+     "url": "http://rhb.com.my/others/about-us/index.html",
+     "title": "Who We Are | RHB Malaysia"
+    },
+    {
+     "text": "马来西亚第四大综合性金融服务集团",
+     "url": "https://rhbgroup.com.sg/rhb/about-us/Corporate-Background",
+     "title": "Corporate Background | RHB Singapore"
+    },
+    {
+     "text": "2017 年 SME 市场份额 9%，全国约 20% 的 SME 是其客户",
+     "url": "https://www.businesstoday.com.my/2018/06/11/rhb-launches-malaysias-first-online-financing-for-smes",
+     "title": "RHB LAUNCHES MALAYSIA’S FIRST ONLINE FINANCING FOR SMES - BusinessToday"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Who We Are | RHB Malaysia",
+     "url": "http://rhb.com.my/others/about-us/index.html"
+    },
+    {
+     "title": "Corporate Background | RHB Singapore",
+     "url": "https://rhbgroup.com.sg/rhb/about-us/Corporate-Background"
+    },
+    {
+     "title": "RHB LAUNCHES MALAYSIA’S FIRST ONLINE FINANCING FOR SMES - BusinessToday",
+     "url": "https://www.businesstoday.com.my/2018/06/11/rhb-launches-malaysias-first-online-financing-for-smes"
+    }
+   ]
+  },
+  "points": [
+   {
+    "key": "customer",
+    "label": "Customer unit",
+    "value": "RHB 中小企业融资部",
+    "guessed": false
+   },
+   {
+    "key": "user",
+    "label": "Users",
+    "value": "信贷分析员",
+    "guessed": false
+   },
+   {
+    "key": "job",
+    "label": "Task",
+    "value": "SME 申请材料初审",
+    "guessed": false
+   },
+   {
+    "key": "input",
+    "label": "Input",
+    "value": "SSM 注册资料、银行流水、财务报表",
+    "guessed": false
+   },
+   {
+    "key": "output",
+    "label": "Output",
+    "value": "缺件清单与不符点标注",
+    "guessed": false
+   },
+   {
+    "key": "wow",
+    "label": "Lead with",
+    "value": "财报流水自动比对",
+    "guessed": false
+   }
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "point": "output",
+    "text": "初审结果给分析员看什么？",
+    "options": [
+     {
+      "label": "缺件清单加不符点标注",
+      "hint": "分析员逐项复核",
+      "value": "缺件清单与不符点标注"
+     },
+     {
+      "label": "逐字段抽取结果对照清单",
+      "hint": "核对原始材料",
+      "value": "字段抽取对照清单"
+     },
+     {
+      "label": "缺件、不符点加风险提示",
+      "hint": "初审即分级",
+      "value": "缺件不符点加风险提示"
+     }
+    ],
+    "answer": 0,
+    "custom": null
+   },
+   {
+    "id": "q2",
+    "point": "wow",
+    "text": "demo 开场先展示哪个结果？",
+    "options": [
+     {
+      "label": "财报营收与流水自动比对",
+      "hint": "返工最多的痛点",
+      "value": "财报流水自动比对"
+     },
+     {
+      "label": "董事姓名与 SSM 自动核对",
+      "hint": "一眼看出不一致",
+      "value": "董事姓名 SSM 核对"
+     },
+     {
+      "label": "一份申请自动出缺件清单",
+      "hint": "整份材料跑通",
+      "value": "自动生成缺件清单"
+     }
+    ],
+    "answer": 0,
+    "custom": null
+   }
+  ],
+  "thread": [
+   {
+    "id": "011af2bb",
+    "role": "user",
+    "kind": "notes",
+    "at": 1797134162.1019428,
+    "text": "RHB 中小企业融资部 · 电话会议 12/12\n参会：SME Credit 主管 Puan Aida，两位信贷分析员\n- 每月 SME 融资申请约 1,200 份，年底更多\n- 分析员逐份核对 SSM 注册资料、6 个月银行流水、财务报表\n- 返工多：财报营收和流水对不上、董事名字和 SSM 不一致\n- 想看看 AI 能帮上什么忙，下次见面带 demo\n- 系统界面用英文，数据不能出马来西亚"
+   },
+   {
+    "id": "fafb3669",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1797134162.1072154,
+    "steps": [
+     {
+      "label": "Reading your notes",
+      "state": "done"
+     },
+     {
+      "label": "Searching the web",
+      "state": "done"
+     },
+     {
+      "label": "Writing the brief",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "617a4ae6",
+    "role": "factory",
+    "kind": "brief",
+    "at": 1797134167.4925332
+   },
+   {
+    "id": "38f6e851",
+    "role": "factory",
+    "kind": "steps",
+    "at": 1797134167.492557,
+    "steps": [
+     {
+      "label": "Searching their priorities",
+      "state": "done"
+     },
+     {
+      "label": "Weighing use cases",
+      "state": "done"
+     }
+    ]
+   },
+   {
+    "id": "a55f60be",
+    "role": "factory",
+    "kind": "text",
+    "at": 1797134219.3268707,
+    "text": "笔记里还没有明确场景，我先查了 RHB 最适合用 AI 的地方。请在右侧选一个，或直接描述你想做的场景。"
+   },
+   {
+    "id": "ceacf986",
+    "role": "user",
+    "kind": "text",
+    "at": 1797134263.8008027,
+    "text": "就演示这个：SME 申请材料初审"
+   },
+   {
+    "id": "550a784f",
+    "role": "factory",
+    "kind": "question",
+    "at": 1797134266.4572966,
+    "question": "q1"
+   },
+   {
+    "id": "c8917728",
+    "role": "factory",
+    "kind": "question",
+    "at": 1797134272.2690353,
+    "question": "q2"
+   },
+   {
+    "id": "48fd9139",
+    "role": "factory",
+    "kind": "text",
+    "at": 1797134295.405705,
+    "text": "演示故事线已在右侧，可以直接生成，也可以告诉我要改哪里。"
+   },
+   {
+    "id": "1a28459c",
+    "role": "factory",
+    "kind": "build",
+    "at": 1797134347.0079558,
+    "text": "开始生成，右侧可以看到进度。"
+   },
+   {
+    "id": "441dd86b",
+    "role": "factory",
+    "kind": "result",
+    "at": 1797135078.0573492,
+    "version": 1,
+    "text": "可以在右侧直接操作体验，里面的数据均为虚构。"
+   }
+  ],
+  "plan": {
+   "title": "SME DocCheck",
+   "for": "for RHB SME Financing",
+   "pitch": "Extracts fields from SME loan documents, flags missing items and mismatches for credit analysts.",
+   "story": {
+    "setting": "A credit analyst at RHB reviews a new SME loan application on a Monday morning.",
+    "hero": "Aiman bin Ismail, application ID SME-2024-001",
+    "plants": [
+     "Financial statement revenue RM 1.2M vs bank statement total RM 0.9M",
+     "Director name on SSM is 'Aiman bin Ismail' but on financial statement is 'Aiman Ismail'",
+     "Bank statements cover only 4 months instead of required 6",
+     "SSM registration document is missing"
+    ],
+    "outcome": "Analyst reviews flagged issues and requests missing documents."
+   },
+   "scenes": [
+    {
+     "title": "Application Received",
+     "shows": "Analyst opens new application SME-2024-001 with uploaded documents.",
+     "ai": null,
+     "lead": false
+    },
+    {
+     "title": "Document Extraction",
+     "shows": "AI extracts key fields from SSM, bank statements, and financial statements.",
+     "ai": "extract_fields",
+     "lead": false
+    },
+    {
+     "title": "Mismatch Detection",
+     "shows": "AI compares revenue and director names across documents, flags discrepancies.",
+     "ai": "compare_documents",
+     "lead": true
+    },
+    {
+     "title": "Review and Action",
+     "shows": "Analyst sees missing SSM and short bank statements, requests them.",
+     "ai": null,
+     "lead": false
+    }
+   ],
+   "docs": [
+    {
+     "key": "ssm_registration",
+     "name": "SSM Registration",
+     "shows": "Company name, registration number, directors, incorporation date"
+    },
+    {
+     "key": "bank_statements",
+     "name": "Bank Statements",
+     "shows": "Monthly transactions, balances, total credits for 4 months"
+    },
+    {
+     "key": "financial_statements",
+     "name": "Financial Statements",
+     "shows": "Revenue, expenses, profit, director name"
+    }
+   ],
+   "data": "5 sample records, 1 with planted problems (hero), 4 clean",
+   "language": "English",
+   "not_included": "Real customer data, external integrations",
+   "ai": [
+    {
+     "key": "extract_fields",
+     "name": "Extract Fields",
+     "what": "Extracts key fields from each document type.",
+     "inputs": [
+      {
+       "name": "document_text",
+       "description": "Text content of the document"
+      },
+      {
+       "name": "document_type",
+       "description": "Type of document: SSM, bank statement, or financial statement"
+      }
+     ],
+     "steps": [
+      {
+       "name": "Extract",
+       "instruction": "Extract the following fields from the document: for SSM: company_name, registration_number, directors (list), incorporation_date; for bank statements: account_holder, statement_period_start, statement_period_end, total_credits; for financial statements: company_name, director_name, revenue, period_end_date. Return JSON."
+      }
+     ],
+     "returns": {
+      "company_name": "string",
+      "directors": "list of strings",
+      "total_credits": "number",
+      "revenue": "number",
+      "period_end_date": "date"
+     },
+     "rules": [],
+     "facts": {},
+     "sample": {
+      "document_text": "For SSM: Company Name: Aiman Trading Sdn Bhd, Registration Number: 123456-X, Directors: Aiman bin Ismail, Incorporation Date: 2010-01-01. For bank statements: Account Holder: Aiman Trading Sdn Bhd, Statement Period: 2024-01-01 to 2024-04-30, Total Credits: RM 900,000. For financial statements: Company Name: Aiman Trading Sdn Bhd, Director Name: Aiman Ismail, Revenue: RM 1,200,000, Period End Date: 2023-12-31.",
+      "document_type": "mixed"
+     }
+    },
+    {
+     "key": "compare_documents",
+     "name": "Compare Documents",
+     "what": "Compares extracted fields across documents and flags mismatches.",
+     "inputs": [
+      {
+       "name": "ssm_data",
+       "description": "Extracted fields from SSM document"
+      },
+      {
+       "name": "bank_data",
+       "description": "Extracted fields from bank statements"
+      },
+      {
+       "name": "financial_data",
+       "description": "Extracted fields from financial statements"
+      }
+     ],
+     "steps": [
+      {
+       "name": "Compare",
+       "instruction": "Compare the following: 1) Revenue from financial statements vs total credits from bank statements (should be within 10% tolerance). 2) Director names from SSM vs financial statements (should match exactly). 3) Bank statement period should cover at least 6 months. 4) Check if SSM document is present. Return a list of issues with descriptions."
+      }
+     ],
+     "returns": {
+      "issues": "list of objects with field, description, severity",
+      "summary": "string"
+     },
+     "rules": [
+      {
+       "label": "Revenue within 10% of bank credits",
+       "kind": "ratio_max",
+       "field": "revenue",
+       "other": "total_credits",
+       "value": 0.1
+      },
+      {
+       "label": "Director names match exactly",
+       "kind": "same",
+       "field": "ssm_director_name",
+       "other": "financial_director_name"
+      },
+      {
+       "label": "Bank statement covers at least 6 months",
+       "kind": "min",
+       "field": "bank_statement_months",
+       "value": 6
+      },
+      {
+       "label": "SSM document present",
+       "kind": "present",
+       "field": "ssm_document"
+      }
+     ],
+     "facts": {
+      "revenue": "number, revenue from financial statements in RM",
+      "total_credits": "number, total credits from bank statements in RM",
+      "ssm_director_name": "string, director name from SSM",
+      "financial_director_name": "string, director name from financial statements",
+      "bank_statement_months": "number, number of months covered by bank statements",
+      "ssm_document": "boolean, whether SSM document is present"
+     },
+     "sample": {
+      "ssm_data": "{\"company_name\": \"Aiman Trading Sdn Bhd\", \"directors\": [\"Aiman bin Ismail\"], \"registration_number\": \"123456-X\"}",
+      "bank_data": "{\"account_holder\": \"Aiman Trading Sdn Bhd\", \"statement_period_start\": \"2024-01-01\", \"statement_period_end\": \"2024-04-30\", \"total_credits\": 900000}",
+      "financial_data": "{\"company_name\": \"Aiman Trading Sdn Bhd\", \"director_name\": \"Aiman Ismail\", \"revenue\": 1200000, \"period_end_date\": \"2023-12-31\"}"
+     }
+    }
+   ],
+   "zh": {
+    "title": "SME 单据核验",
+    "for": "供 RHB SME Financing 使用",
+    "pitch": "从 SME 贷款材料中提取字段，为信审人员标记缺失项与不一致项。",
+    "story": {
+     "setting": "周一上午，RHB 的信审人员正在审核一笔新的 SME 贷款申请。",
+     "hero": "Aiman bin Ismail，申请编号 SME-2024-001",
+     "plants": [
+      "财务报表营收 RM 1.2M，银行流水合计 RM 0.9M",
+      "SSM 上的董事姓名为 'Aiman bin Ismail'，财务报表上为 'Aiman Ismail'",
+      "银行流水仅覆盖 4 个月，要求为 6 个月",
+      "缺少 SSM 注册文件"
+     ],
+     "outcome": "信审人员查看标记出的问题，并要求补充缺失材料。"
+    },
+    "scenes": [
+     {
+      "title": "收到申请",
+      "shows": "信审人员打开新申请 SME-2024-001，查看已上传的材料。",
+      "ai": null,
+      "lead": false
+     },
+     {
+      "title": "材料字段提取",
+      "shows": "AI 从 SSM、银行流水和财务报表中提取关键字段。",
+      "ai": "extract_fields",
+      "lead": false
+     },
+     {
+      "title": "不一致项识别",
+      "shows": "AI 跨材料比对营收和董事姓名，标记差异。",
+      "ai": "compare_documents",
+      "lead": true
+     },
+     {
+      "title": "复核与处理",
+      "shows": "信审人员发现缺少 SSM 文件、银行流水期数不足，要求补充。",
+      "ai": null,
+      "lead": false
+     }
+    ],
+    "docs": [
+     {
+      "key": "ssm_registration",
+      "name": "SSM 注册文件",
+      "shows": "公司名称、注册号、董事、成立日期"
+     },
+     {
+      "key": "bank_statements",
+      "name": "银行流水",
+      "shows": "月度交易、余额、4 个月贷方合计"
+     },
+     {
+      "key": "financial_statements",
+      "name": "财务报表",
+      "shows": "营收、费用、利润、董事姓名"
+     }
+    ],
+    "data": "5 条示例记录，其中 1 条预置问题（主角），4 条无问题",
+    "language": "英文",
+    "not_included": "真实客户数据、外部系统集成"
+   },
+   "card": {
+    "SSM Registration": {
+     "Company Name": "Aiman Trading Sdn Bhd",
+     "Registration Number": "123456-X",
+     "Directors": "Aiman bin Ismail",
+     "Incorporation Date": "2010-01-01",
+     "Registered Address": "No. 12, Jalan Perdagangan 3, Taman Industri, 47100 Puchong, Selangor",
+     "Business Address": "No. 12, Jalan Perdagangan 3, Taman Industri, 47100 Puchong, Selangor",
+     "Company Type": "Sdn Bhd",
+     "Status": "Active",
+     "Paid-up Capital": "RM 500,000",
+     "Financial Year End": "31 December"
+    },
+    "Bank Statements": {
+     "Account Holder": "Aiman Trading Sdn Bhd",
+     "Account Number": "1234567890",
+     "Bank Name": "Maybank",
+     "Branch": "Puchong Jaya",
+     "Statement Period Start": "2024-01-01",
+     "Statement Period End": "2024-04-30",
+     "Total Credits": "RM 900,000",
+     "Total Debits": "RM 850,000",
+     "Closing Balance": "RM 150,000",
+     "Currency": "MYR"
+    },
+    "Financial Statements": {
+     "Company Name": "Aiman Trading Sdn Bhd",
+     "Director Name": "Aiman Ismail",
+     "Revenue": "RM 1,200,000",
+     "Period End Date": "2023-12-31",
+     "Net Profit": "RM 200,000",
+     "Total Assets": "RM 1,500,000",
+     "Total Liabilities": "RM 800,000",
+     "Shareholders' Equity": "RM 700,000",
+     "Auditor": "Fictional Audit Firm",
+     "Currency": "MYR"
+    }
+   }
+  },
+  "build": {
+   "stages": [
+    {
+     "label": "Writing sample documents",
+     "detail": "3 of 3 documents ready",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797134347.0325935,
+     "ended": 1797134377.91386
+    },
+    {
+     "label": "Setting up Agent Studio",
+     "detail": "2 of 2 workflows ready in Customer Demos",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797134377.9442625,
+     "ended": 1797134455.2231557
+    },
+    {
+     "label": "Testing the story",
+     "detail": "AI found 3 of 4 planted problems after one fix",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797134455.2306137,
+     "ended": 1797134465.0439763
+    },
+    {
+     "label": "Fixing the AI",
+     "detail": "2 of 2 workflows ready in Customer Demos",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797134457.058818,
+     "ended": 1797134464.0469873
+    },
+    {
+     "label": "Designing the look",
+     "detail": "A credit analyst's document desk, not a dashboard: three real documents under scrutiny, with the AI's findings clipped to them like a reviewer's margin notes.",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797134465.0510259,
+     "ended": 1797134498.7116065
+    },
+    {
+     "label": "Building and testing",
+     "detail": "58 KB, story walked 4 times",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797134498.7222393,
+     "ended": 1797135063.7343304
+    },
+    {
+     "label": "Final check",
+     "detail": "Story walks with no errors",
+     "state": "done",
+     "progress": 1.0,
+     "started": 1797135063.7450957,
+     "ended": 1797135076.9307845
+    }
+   ],
+   "log": [
+    {
+     "at": 1797134642.388963,
+     "text": "Wrote index.html"
+    },
+    {
+     "at": 1797134682.2630875,
+     "text": "Walked the story in Chrome: found errors; design review: changes needed"
+    },
+    {
+     "at": 1797134685.0767496,
+     "text": "Looked at screenshot 05-findings-with-rule-checks.png"
+    },
+    {
+     "at": 1797134688.2676892,
+     "text": "Looked at screenshot 5-findings-with-rule-checks.png"
+    },
+    {
+     "at": 1797134688.440879,
+     "text": "Looked at screenshot 1-first-screen.png"
+    },
+    {
+     "at": 1797134698.2861001,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134706.1152844,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134713.3091514,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134719.9515848,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134728.5766761,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134733.902335,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134739.4390957,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134744.4943926,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134750.1554863,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134757.9429238,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134769.3385122,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134779.5158646,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134790.6099565,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134799.299007,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134804.0354252,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134815.088588,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134822.2488065,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134839.5404336,
+     "text": "Walked the story in Chrome: found errors"
+    },
+    {
+     "at": 1797134844.961143,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134851.8813694,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134856.335371,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134861.9497101,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797134979.0605607,
+     "text": "Walked the story in Chrome: found errors"
+    },
+    {
+     "at": 1797135004.50394,
+     "text": "Looked at screenshot 6-request-missing-docs.png"
+    },
+    {
+     "at": 1797135015.6468558,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797135024.0572908,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797135028.0713246,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797135034.8592935,
+     "text": "Fixed index.html"
+    },
+    {
+     "at": 1797135063.5101776,
+     "text": "Walked the story in Chrome: no errors"
+    }
+   ]
+  },
+  "versions": [
+   {
+    "n": 1,
+    "note": "First build",
+    "at": 1797135076.9362178,
+    "kb": 58.6,
+    "checked": true
+   }
+  ],
+  "suggestions": [
+   "补充 SSM 文件上传入口",
+   "增加银行流水月份校验",
+   "支持董事姓名模糊匹配"
+  ],
+  "lang": "zh",
+  "research": {
+   "queries": [
+    "RHB annual report strategy priorities",
+    "RHB AI assistant chatbot launched in use",
+    "RHB customer complaints",
+    "RHB backlog manual process staff workload"
+   ],
+   "sources": [
+    {
+     "title": "RH Bophelo Plc (RHB.rw) 2025 Annual Report",
+     "url": "https://africanfinancials.com/document/rw-rhb-2025-ar-00"
+    },
+    {
+     "title": "RH Bophelo Plc (RHB.rw) 2026 Annual Report",
+     "url": "https://africanfinancials.com/document/rw-rhb-2026-ar-00"
+    },
+    {
+     "title": "RHB Bank Berhad - PROGRESS27: RHB’s Next Phase of Growth | I3investor",
+     "url": "https://klse.i3investor.com/web/blog/detail/taresearch/2025-03-10-story-h498676665-RHB_Bank_Berhad_PROGRESS27_RHB_rsquo_s_Next_Phase_of_Growth"
+    },
+    {
+     "title": "RHB Bank Berhad",
+     "url": "https://www.rhbgroup.com/-/media/Assets/Corporate-Website/Document/Annual-Reports/Sustainability-Report/RHB-SR-22.pdf"
+    },
+    {
+     "title": "RHB Bank AI Strategy (2026): Use Cases, Leaders | BankingNewsAI",
+     "url": "https://www.bankingnewsai.com/banks/rhb-banking-group"
+    },
+    {
+     "title": "RHB’s multi-pronged retail transformation in digital acquisition, AI services and flexible home financing",
+     "url": "https://www.theasianbanker.com/updates-and-articles/rhb-s-multi-pronged-retail-transformation-in-digital-acquisition-ai-services-and-flexible-home-financing"
+    },
+    {
+     "title": "Rhaetische Bahn AI chatbot improves customer engagement - Microsoft Switzerland News Center",
+     "url": "https://news.microsoft.com/de-ch/2024/03/11/rhaetische-bahn-ai-chatbot-improves-customer-engagement"
+    },
+    {
+     "title": "RHB Bank Reviews and Complaints | ComplaintsBoard",
+     "url": "https://www.complaintsboard.com/rhb-bank-b119299"
+    },
+    {
+     "title": "Rhb Bank Customer Complaints - ComplaintInfo.com",
+     "url": "https://complaintinfo.com/r-complaints/rhb-bank-customer-complaints.html"
+    },
+    {
+     "title": "RHB Bank Reviews and Complaints - Page 10 | ComplaintsBoard",
+     "url": "https://www.complaintsboard.com/rhb-bank-b119299/page/10"
+    }
+   ],
+   "findings": [
+    {
+     "text": "RHB 在科技部门设立专职 AI 单元，集团范围推广 Copilot，并用 AI 从按揭文件中提取数据",
+     "title": "RHB Bank AI Strategy (2026): Use Cases, Leaders | BankingNewsAI",
+     "url": "https://www.bankingnewsai.com/banks/rhb-banking-group"
+    },
+    {
+     "text": "RHB Ask 内部生成式 AI 聊天机器人 2024 年上线，基于本行政策与操作手册作答",
+     "title": "RHB’s multi-pronged retail transformation in digital acquisition, AI services and flexible home financing",
+     "url": "https://www.theasianbanker.com/updates-and-articles/rhb-s-multi-pronged-retail-transformation-in-digital-acquisition-ai-services-and-flexible-home-financing"
+    },
+    {
+     "text": "AI 信用卡催收语音机器人使催收成本下降 40%",
+     "title": "RHB Bank AI Strategy (2026): Use Cases, Leaders | BankingNewsAI",
+     "url": "https://www.bankingnewsai.com/banks/rhb-banking-group"
+    },
+    {
+     "text": "PROGRESS27 目标 2027 年 ROE 高于 12%、成本收入比 44.8%、GIL 低于 1.3%",
+     "title": "RHB Bank Berhad - PROGRESS27: RHB’s Next Phase of Growth | I3investor",
+     "url": "https://klse.i3investor.com/web/blog/detail/taresearch/2025-03-10-story-h498676665-RHB_Bank_Berhad_PROGRESS27_RHB_rsquo_s_Next_Phase_of_Growth"
+    },
+    {
+     "text": "客户投诉反映同一问题不同客服给出不同答案，客户反复来电",
+     "title": "RHB Bank Reviews and Complaints | ComplaintsBoard",
+     "url": "https://www.complaintsboard.com/rhb-bank-b119299"
+    }
+   ],
+   "considered": [
+    {
+     "title": "客服答复口径统一",
+     "why_not": "RHB Ask 已在做政策问答，属已运行系统"
+    },
+    {
+     "title": "贷后回访记录整理",
+     "why_not": "回访量未见数据，笔记转写价值有限"
+    },
+    {
+     "title": "流水与财报勾稽核对",
+     "why_not": "属材料初审中的单项核对，可并入 4"
+    },
+    {
+     "title": "董事资料与 SSM 比对",
+     "why_not": "仅董事字段比对，频次与工作量偏低"
+    },
+    {
+     "title": "投诉工单分派与回复草拟",
+     "why_not": "公开投诉帖可见，工单量与归属团队不明"
+    }
+   ]
+  },
+  "ideas": [
+   {
+    "title": "SME 申请材料初审",
+    "who": "SME 信贷分析员",
+    "problem": "每月约 1,200 份 SME 融资申请，分析员逐份核对 SSM 资料、6 个月流水和财报。",
+    "what": "按材料清单抽取字段，列出缺件和与清单不符之处，交分析员复核。",
+    "seen": false,
+    "evidence": []
+   },
+   {
+    "title": "SME 申请进度答复",
+    "who": "SME 客户经理",
+    "problem": "客户来电问申请到哪一步、还缺什么材料，客户经理要翻邮件和系统逐项找。",
+    "what": "读取申请记录，按当前审批节点说明进度和待补材料，与系统状态保持一致。",
+    "seen": false,
+    "evidence": []
+   },
+   {
+    "title": "现场尽调笔记转报告",
+    "who": "SME 客户经理",
+    "problem": "实地拜访后手写笔记要重写成尽调报告，格式和必填项常有遗漏。",
+    "what": "把拜访笔记按尽调模板归位，标出缺失项和需要回访确认的描述。",
+    "seen": false,
+    "evidence": []
+   }
+  ],
+  "idea": 0,
+  "docs": [
+   {
+    "key": "ssm_registration",
+    "name": "SSM Registration",
+    "shows": "Company name, registration number, directors, incorporation date",
+    "pdf": true
+   },
+   {
+    "key": "bank_statements",
+    "name": "Bank Statements",
+    "shows": "Monthly transactions, balances, total credits for 4 months",
+    "pdf": true
+   },
+   {
+    "key": "financial_statements",
+    "name": "Financial Statements",
+    "shows": "Revenue, expenses, profit, director name",
+    "pdf": true
+   }
+  ],
+  "workflows": [
+   {
+    "key": "extract_fields",
+    "name": "RHB - SME DocCheck - Extract Fields",
+    "what": "Extracts key fields from each document type.",
+    "id": "ce0f7269-2f1b-4806-ae4c-438b8b21ee2f",
+    "version": "1797134457266",
+    "inputs": [
+     "document_text",
+     "document_type"
+    ],
+    "returns": [
+     "company_name",
+     "directors",
+     "total_credits",
+     "revenue",
+     "period_end_date"
+    ],
+    "rules": [],
+    "ok": true,
+    "secs": 1.2,
+    "space": "Customer Demos",
+    "test_output": "{\"company_name\": \"Aiman Trading Sdn Bhd\", \"directors\": [\"Aiman bin Ismail\"], \"total_credits\": 900000, \"revenue\": 1200000, \"period_end_date\": \"2023-12-31\"}",
+    "usage": [
+     {
+      "node": "node_step1",
+      "in": 2045,
+      "out": 56
+     }
+    ]
+   },
+   {
+    "key": "compare_documents",
+    "name": "RHB - SME DocCheck - Compare Documents",
+    "what": "Compares extracted fields across documents and flags mismatches.",
+    "id": "816953fd-a6ef-42c5-8ada-172b69159861",
+    "version": "1797134458790",
+    "inputs": [
+     "ssm_data",
+     "bank_data",
+     "financial_data"
+    ],
+    "returns": [
+     "issues",
+     "summary",
+     "verdict",
+     "checks"
+    ],
+    "rules": [
+     "Revenue within 10% of bank credits",
+     "Director names match exactly",
+     "Bank statement covers at least 6 months",
+     "SSM document present"
+    ],
+    "ok": true,
+    "secs": 5.1,
+    "space": "Customer Demos",
+    "test_output": "{\"issues\": [{\"field\": \"Revenue vs Bank Credits\", \"description\": \"Revenue from financial statements (RM 1,200,000) differs from total credits in bank statements (RM 900,000) by 33.3%, exceeding the 10% tolerance.\", \"severity\": \"high\"}, {\"field\": \"Director Name\", \"description\": \"Director name in SSM (Aiman bin Ismail) does not exactly match financial statements (Aiman Ismail).\", \"severity\": \"high\"}, {\"field\": \"Bank Statement Period\", \"description\": \"Bank statement covers only 4 months (01 Jan 2024 to 30 Apr 2024), which is less than the required 6 months.\", \"severity\": \"high\"}, {\"field\": \"Financial Statements Period\", \"description\": \"Financial statements are for the year ended 31 December 2023, while bank statements cover January to April 2024. The periods do not align, making the revenue comparison potentially misleading.\", \"severity\": \"medium\"}], \"summary\": \"Three rule-based issues were found: revenue mismatch exceeding 10% tolerance, director name mismatch, and insufficient bank statement period. Additionally, the financial statements and bank statements cover different periods, which may affect the reliability of the revenue comparison.\", \"checks\": [{\"id\": \"R1\", \"rule\": \"Revenue within 10% of bank credits\", \"result\": \"fail\", \"evidence\": \"1.33 (max 0.1)\", \"draw\": {\"show\": \"bar\", \"value\": 1.3333, \"limit\": 0.1, \"side\": \"max\", \"parts\": [\"1200000\", \"900000\"]}}, {\"id\": \"R2\", \"rule\": \"Director names match exactly\", \"result\": \"fail\", \"evidence\": \"Aiman bin Ismail vs Aiman Ismail\", \"draw\": {\"show\": \"compare\", \"a\": \"Aiman bin Ismail\", \"b\": \"Aiman Ismail\"}}, {\"id\": \"R3\", \"rule\": \"Bank statement covers at least 6 months\", \"result\": \"fail\", \"evidence\": \"4 (min 6)\", \"draw\": {\"show\": \"bar\", \"value\": 4.0, \"limit\": 6.0, \"side\": \"min\"}}, {\"id\": \"R4\", \"rule\": \"SSM document present\", \"result\": \"pass\", \"evidence\": \"True\", \"draw\": {\"show\": \"status\"}}], \"verdict\": \"needs_action\"}",
+    "usage": [
+     {
+      "node": "node_facts",
+      "in": 2083,
+      "out": 70
+     },
+     {
+      "node": "node_step1",
+      "in": 2143,
+      "out": 298
+     }
+    ]
+   }
+  ],
+  "measure": {
+   "steps": 2,
+   "calls": 3,
+   "in_avg": 2090,
+   "in_max": 2143,
+   "out_avg": 141,
+   "tokens": 6695,
+   "how": "build test run",
+   "at": 1797134464.0469818
+  },
+  "story_test": {
+   "plants": [
+    {
+     "text": "Financial statement revenue RM 1.2M vs bank statement total RM 0.9M",
+     "found": true
+    },
+    {
+     "text": "Director name on SSM is 'Aiman bin Ismail' but on financial statement is 'Aiman Ismail'",
+     "found": true
+    },
+    {
+     "text": "Bank statements cover only 4 months instead of required 6",
+     "found": true
+    },
+    {
+     "text": "SSM registration document is missing",
+     "found": false
+    }
+   ],
+   "fixed": true,
+   "at": 1797134465.0439713
+  },
+  "design": "# SME DocCheck — Design Direction\n\n## Idea\nA credit analyst's document desk, not a dashboard: three real documents under scrutiny, with the AI's findings clipped to them like a reviewer's margin notes.\n\n## Layout\n1280×800 fixed three-pane shell. **Left rail 260px, the only dark surface:** applicant block, application ID in mono, then three document rows with status (Extracted / 2 flags / Missing). **Centre 660px:** document viewer on paper-white, page thumbs above, field values highlighted in place with superscript flag markers. **Right 360px:** Findings ledger, full height, scrolling; each entry stacks the conflicting values. Scenes 1–4 are states of one shell, never new pages — the rail fills, centre switches document, ledger grows. `→` advances; scene 3 focuses the revenue entry.\n\n## The moment\nRevenue entry: financial-statement value above bank-statement value, JetBrains Mono, right-aligned on the decimal, an amber vertical rule between them carrying the signed delta. Above it, the director-name pair as two near-identical strings with the differing token highlighted per character. Amber hairline, one counter chip. No modal, no banner — the numbers are the alarm.\n\n## Brand and colour\nRHB is blue-and-red; I believe deep blue ≈ `#003A70`, red ≈ `#ED1C24` — unverified, confirm against brand assets. Blue for rail and primary action. Red only for the single blocking *Missing* state and the mark, so red always means stop. Amber `#B26B00` for mismatches. Neutrals: ink `#101418`, hairline `#E3E0DA`, paper `#FAF8F5`, white panels.\n\n## Type\nIBM Plex Sans — engineered, corporate. 13px labels/status, 15px body, 17px document headings, 22px applicant name, 28px delta. JetBrains Mono 13–15px for IDs, RM amounts and table figures, tabular, decimal-aligned.\n\n## Details\n1. Documents named as analysts say them: \"SSM — Section 14\", \"Bank statement\", \"Audited FS\"; each statement names its issuing bank.\n2. Six-cell month strip on the bank-statement row — filled per covered month, so short coverage reads instantly.\n3. The name diff preserves \"bin\": the flagged token is the missing patronymic link, annotated \"as per SSM\".\n4. Amounts in RM, tabular, two decimals, aligned on the decimal point.\n5. \"Request documents\" composes a checklist to the SME in the same pane, closing the story.\n\n## Avoid\n1. Stat tiles and donut charts — nothing counted that an analyst wouldn't count by hand.\n2. A grey extracted-fields table divorced from the page; every value shows its source.\n3. Chat bubbles, avatars, robot icons, \"AI is thinking\" shimmer — the AI is a margin annotator, never a character.",
+  "sizing": {
+   "ask": {
+    "model": "DeepSeek-V4-Flash",
+    "cases_day": 1000,
+    "peak_pct": 20.0,
+    "speed": "fast",
+    "ttft_s": 10.0,
+    "tpot_ms": 50.0,
+    "npu": "A3"
+   },
+   "peak_calls_hour": 600,
+   "ttft_ms": 5000,
+   "tpot_ms": 30,
+   "headroom": 0.3,
+   "need_qps": 0.1667,
+   "answers": [
+    {
+     "gen": "A3",
+     "npu": "Ascend 910C",
+     "server": "Atlas 800I A3",
+     "cards": 16,
+     "servers": 2,
+     "fits": true,
+     "limit": "speed",
+     "memory": {
+      "weights_gb": 284,
+      "kv_gb": 0.2,
+      "kv_per_request_gb": 0.1,
+      "runtime_gb": 28.4,
+      "total_gb": 313,
+      "context": 2284,
+      "concurrency": 2,
+      "npu_gb": 128,
+      "min_npus": 3
+     },
+     "tested": {
+      "setup": "A3单机混部",
+      "gen": "A3",
+      "server": "Atlas 800I A3",
+      "how": "single server",
+      "setups": 2,
+      "cards_per_setup": 8,
+      "cards": 16,
+      "fits": true,
+      "row": {
+       "model": "DeepSeek-V4-Flash",
+       "setup": "A3单机混部",
+       "device": "Atlas 800I A3 560T",
+       "cards": 8,
+       "format": "W8A8C16",
+       "layout": "单机混部EP16",
+       "mode": "低时延",
+       "inp": 8192,
+       "out": 1024,
+       "conc": 1.0,
+       "ttft": 1054.3,
+       "tpot": 22.7,
+       "qps": 0.0413,
+       "source": {
+        "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+        "sheet": "DeepSeek-V4-Flash（A3）",
+        "row": 10
+       }
+      },
+      "measured_qps": 0.0413,
+      "adjusted_qps": 0.1652,
+      "input_bucket": 8192,
+      "input_covered": true,
+      "used_pct": 50
+     },
+     "used_pct": 50
+    },
+    {
+     "gen": "A2",
+     "npu": "Ascend 910B",
+     "server": "Atlas 800I A2",
+     "cards": 16,
+     "servers": 2,
+     "fits": true,
+     "limit": "speed",
+     "memory": {
+      "weights_gb": 284,
+      "kv_gb": 0.2,
+      "kv_per_request_gb": 0.1,
+      "runtime_gb": 28.4,
+      "total_gb": 313,
+      "context": 2284,
+      "concurrency": 2,
+      "npu_gb": 64,
+      "min_npus": 5
+     },
+     "tested": {
+      "setup": "A2 单机混部",
+      "gen": "A2",
+      "server": "Atlas 800I A2",
+      "how": "single server",
+      "setups": 2,
+      "cards_per_setup": 8,
+      "cards": 16,
+      "fits": true,
+      "row": {
+       "model": "DeepSeek-V4-Flash",
+       "setup": "A2 单机混部",
+       "device": "Atlas 800I A2 280T",
+       "cards": 8,
+       "format": "W8A8",
+       "layout": "A2 单机混部",
+       "mode": "低时延",
+       "inp": 8192,
+       "out": 1024,
+       "conc": 1.0,
+       "ttft": 1428.4,
+       "tpot": 21.6,
+       "qps": 0.0426,
+       "source": {
+        "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+        "sheet": "DeepSeek-V4-Flash（A2）",
+        "row": 3
+       }
+      },
+      "measured_qps": 0.0426,
+      "adjusted_qps": 0.1704,
+      "input_bucket": 8192,
+      "input_covered": true,
+      "used_pct": 49
+     },
+     "used_pct": 49
+    }
+   ],
+   "setups": [
+    {
+     "setup": "A3单机混部",
+     "gen": "A3",
+     "server": "Atlas 800I A3",
+     "how": "single server",
+     "setups": 2,
+     "cards_per_setup": 8,
+     "cards": 16,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A3单机混部",
+      "device": "Atlas 800I A3 560T",
+      "cards": 8,
+      "format": "W8A8C16",
+      "layout": "单机混部EP16",
+      "mode": "低时延",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 1.0,
+      "ttft": 1054.3,
+      "tpot": 22.7,
+      "qps": 0.0413,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A3）",
+       "row": 10
+      }
+     },
+     "measured_qps": 0.0413,
+     "adjusted_qps": 0.1652,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 50
+    },
+    {
+     "setup": "A2 单机混部",
+     "gen": "A2",
+     "server": "Atlas 800I A2",
+     "how": "single server",
+     "setups": 2,
+     "cards_per_setup": 8,
+     "cards": 16,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A2 单机混部",
+      "device": "Atlas 800I A2 280T",
+      "cards": 8,
+      "format": "W8A8",
+      "layout": "A2 单机混部",
+      "mode": "低时延",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 1.0,
+      "ttft": 1428.4,
+      "tpot": 21.6,
+      "qps": 0.0426,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A2）",
+       "row": 3
+      }
+     },
+     "measured_qps": 0.0426,
+     "adjusted_qps": 0.1704,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 49
+    },
+    {
+     "setup": "A3PD分离",
+     "gen": "A3",
+     "server": "Atlas 800I A3",
+     "how": "cluster, prefill and decode split",
+     "setups": 1,
+     "cards_per_setup": 32,
+     "cards": 32,
+     "fits": true,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A3PD分离",
+      "device": "Atlas 800I A3 560T",
+      "cards": 32,
+      "format": "W8A8C16",
+      "layout": "3*1P + 1*1D(EP16)",
+      "mode": "低时延",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 15.61,
+      "ttft": 3727.4,
+      "tpot": 24.2,
+      "qps": 0.5471,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A3）",
+       "row": 3
+      }
+     },
+     "measured_qps": 0.5471,
+     "adjusted_qps": 2.1884,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 8
+    },
+    {
+     "setup": "A2 8机PD分离",
+     "gen": "A2",
+     "server": "Atlas 800I A2",
+     "how": "cluster, prefill and decode split",
+     "setups": 1,
+     "cards_per_setup": 64,
+     "cards": 64,
+     "fits": false,
+     "row": {
+      "model": "DeepSeek-V4-Flash",
+      "setup": "A2 8机PD分离",
+      "device": "Atlas 800I A2 280T",
+      "cards": 64,
+      "format": "W8A8",
+      "layout": "4*1P+1*4D",
+      "mode": "高吞吐",
+      "inp": 8192,
+      "out": 1024,
+      "conc": 744.5202,
+      "ttft": 33663.3,
+      "tpot": 42.1,
+      "qps": 9.7077,
+      "source": {
+       "file": "DeepSeek-V4解决方案出口基线-0615.xlsx",
+       "sheet": "DeepSeek-V4-Flash（A2）",
+       "row": 9
+      }
+     },
+     "measured_qps": 9.7077,
+     "adjusted_qps": 38.8308,
+     "input_bucket": 8192,
+     "input_covered": true,
+     "used_pct": 0
+    }
+   ]
+  },
+  "video": {
+   "state": "ready",
+   "n": 1,
+   "at": 1797145039.239748,
+   "problems": []
+  }
+ }
+}

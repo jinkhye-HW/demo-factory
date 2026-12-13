@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valuation Report — Public Bank</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    line-height: 1.35;
+    background: #fff;
+    position: relative;
+  }
+  .page {
+    width: 182mm;
+    margin: 0 auto;
+    position: relative;
+    padding-bottom: 6mm;
+  }
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 110pt;
+    font-weight: bold;
+    color: rgba(120, 120, 120, 0.10);
+    letter-spacing: 12px;
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  .content { position: relative; z-index: 1; }
+
+  /* Letterhead */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px double #003a70;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+  }
+  .bank-brand { display: flex; align-items: flex-start; gap: 10px; }
+  .logo-mark {
+    width: 34px; height: 34px;
+    border: 2.5px solid #003a70;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 15pt;
+    color: #003a70;
+    flex: 0 0 auto;
+  }
+  .bank-name {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15pt;
+    font-weight: bold;
+    color: #003a70;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+  .bank-sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.5pt;
+    color: #444;
+    letter-spacing: 0.4px;
+    margin-top: 2px;
+  }
+  .lh-right {
+    text-align: right;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.5pt;
+    color: #333;
+    line-height: 1.4;
+  }
+  .lh-right strong { color: #003a70; }
+
+  /* Doc title band */
+  .doc-title {
+    text-align: center;
+    margin: 10px 0 2px;
+  }
+  .doc-title h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13pt;
+    letter-spacing: 2px;
+    color: #003a70;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .doc-title .subtitle {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    color: #555;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .rule-thin { border: 0; border-top: 1px solid #003a70; margin: 6px 0 10px; }
+
+  /* Meta table */
+  table.meta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-bottom: 10px;
+  }
+  table.meta td { padding: 2.5px 4px; vertical-align: top; }
+  table.meta td.lbl {
+    width: 32%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  table.meta td.val { font-weight: bold; }
+
+  h2.section {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #003a70;
+    border-bottom: 1px solid #9bb3cc;
+    padding-bottom: 2px;
+    margin: 14px 0 6px;
+  }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  table.data th, table.data td {
+    border: 1px solid #b8c4d2;
+    padding: 4px 6px;
+    vertical-align: top;
+    text-align: left;
+  }
+  table.data th {
+    background: #eaf0f6;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #003a70;
+    width: 38%;
+    font-weight: bold;
+  }
+  table.data td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .highlight-box {
+    border: 1.5px solid #003a70;
+    background: #f4f8fc;
+    padding: 8px 12px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .highlight-box .hb-label {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #003a70;
+  }
+  .highlight-box .hb-value {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16pt;
+    font-weight: bold;
+    color: #003a70;
+  }
+
+  .declaration {
+    font-size: 8.5pt;
+    color: #333;
+    text-align: justify;
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  /* Signature area */
+  .sign-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    gap: 20px;
+  }
+  .sign-block { width: 46%; font-size: 9pt; }
+  .sign-line {
+    border-bottom: 1px solid #333;
+    height: 34px;
+    margin-bottom: 4px;
+  }
+  .sign-block .role {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .sign-block .name { font-weight: bold; }
+
+  /* Stamp */
+  .stamp {
+    position: absolute;
+    right: 6mm;
+    bottom: 34mm;
+    width: 46mm;
+    height: 46mm;
+    border: 2.5px solid rgba(0, 58, 112, 0.55);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: rgba(0, 58, 112, 0.65);
+    font-family: Arial, Helvetica, sans-serif;
+    transform: rotate(-14deg);
+    z-index: 2;
+  }
+  .stamp .s-top { font-size: 6.5pt; letter-spacing: 1px; font-weight: bold; }
+  .stamp .s-mid { font-size: 8.5pt; font-weight: bold; margin: 3px 0; letter-spacing: 0.5px; }
+  .stamp .s-line { width: 70%; border-top: 1px solid rgba(0, 58, 112, 0.5); margin: 3px 0; }
+  .stamp .s-bot { font-size: 6pt; letter-spacing: 0.8px; }
+
+  .footer {
+    margin-top: 16px;
+    border-top: 1px solid #9bb3cc;
+    padding-top: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 6.8pt;
+    color: #666;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .page-num {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 7.5pt;
+    color: #555;
+    text-align: right;
+    margin-top: 4px;
+  }
+  .small-note { font-size: 8pt; color: #555; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+
+<div class="page content">
+
+  <!-- LETTERHEAD -->
+  <div class="letterhead">
+    <div class="bank-brand">
+      <div class="logo-mark">PB</div>
+      <div>
+        <div class="bank-name">PUBLIC BANK</div>
+        <div class="bank-sub">PROPERTY VALUATION &amp; CREDIT ASSESSMENT UNIT</div>
+      </div>
+    </div>
+    <div class="lh-right">
+      <strong>Valuation Report</strong><br>
+      Ref: PB-VAL/RF-2025-0347<br>
+      Date of Issue: 10 April 2025<br>
+      Page 1 of 2
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <div class="doc-title">
+    <h1>Property Valuation Report</h1>
+    <div class="subtitle">Prepared for Mortgage Loan Application Assessment</div>
+  </div>
+  <hr class="rule-thin">
+
+  <!-- META -->
+  <table class="meta">
+    <tr>
+      <td class="lbl">Application Reference No.</td>
+      <td class="val">RF-2025-0347</td>
+      <td class="lbl">Report Reference No.</td>
+      <td class="val">PB-VAL/RF-2025-0347</td>
+    </tr>
+    <tr>
+      <td class="lbl">Applicant Name</td>
+      <td class="val">Lim Wei Ming</td>
+      <td class="lbl">Identity Card No.</td>
+      <td class="val">820514-10-5531</td>
+    </tr>
+    <tr>
+      <td class="lbl">Valuation Report Date</td>
+      <td class="val">10 April 2025</td>
+      <td class="lbl">Inspection Date</td>
+      <td class="val">7 April 2025</td>
+    </tr>
+  </table>
+
+  <!-- SECTION A -->
+  <h2 class="section">A. Property Details</h2>
+  <table class="data">
+    <tr>
+      <th>Property Address</th>
+      <td colspan="3">No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor</td>
+    </tr>
+    <tr>
+      <th>Property Type</th>
+      <td>Double-storey terraced house</td>
+      <th>Tenure</th>
+      <td>Freehold</td>
+    </tr>
+    <tr>
+      <th>Land Area / Built-up</th>
+      <td>1,650 sq ft / 2,100 sq ft</td>
+      <th>Year of Completion</th>
+      <td>2012</td>
+    </tr>
+    <tr>
+      <th>Valuation Method</th>
+      <td colspan="3">Comparison Method (Market Approach)</td>
+    </tr>
+  </table>
+
+  <!-- SECTION B -->
+  <h2 class="section">B. Valuation Summary</h2>
+  <div class="highlight-box">
+    <div class="hb-label">Assessed Market Value</div>
+    <div class="hb-value">RM 650,000.00</div>
+  </div>
+  <table class="data">
+    <tr>
+      <th>Valuation Amount (Ringgit Malaysia)</th>
+      <td class="num">RM 650,000.00</td>
+    </tr>
+    <tr>
+      <th>Valuation Report Date</th>
+      <td>10 April 2025</td>
+    </tr>
+    <tr>
+      <th>Validity of Report</th>
+      <td>Six (6) months from date of valuation</td>
+    </tr>
+    <tr>
+      <th>Purpose of Valuation</th>
+      <td>Mortgage financing / loan security assessment</td>
+    </tr>
+  </table>
+
+  <!-- SECTION C -->
+  <h2 class="section">C. Borrower &amp; Financing Particulars</h2>
+  <table class="data">
+    <tr>
+      <th>Applicant Name</th>
+      <td>Lim Wei Ming</td>
+    </tr>
+    <tr>
+      <th>Identity Card Name</th>
+      <td>Lim Wei Min</td>
+    </tr>
+    <tr>
+      <th>Identity Card Number</th>
+      <td>820514-10-5531</td>
+    </tr>
+    <tr>
+      <th>Employer</th>
+      <td>Syarikat Maju Jaya Sdn Bhd</td>
+    </tr>
+    <tr>
+      <th>Monthly Gross Income</th>
+      <td class="num">RM 8,500.00</td>
+    </tr>
+    <tr>
+      <th>EPF Monthly Contribution</th>
+      <td class="num">RM 1,020.00</td>
+    </tr>
+    <tr>
+      <th>Monthly Debt Obligations</th>
+      <td class="num">RM 6,300.00</td>
+    </tr>
+    <tr>
+      <th>Debt Service Ratio (DSR)</th>
+      <td class="num">74%</td>
+    </tr>
+    <tr>
+      <th>Borrower Age</th>
+      <td>62</td>
+    </tr>
+    <tr>
+      <th>Loan Tenure Applied</th>
+      <td>15 years</td>
+    </tr>
+    <tr>
+      <th>Bank Account Number</th>
+      <td>1234567890</td>
+    </tr>
+  </table>
+
+  <!-- SECTION D -->
+  <h2 class="section">D. Supporting Documents Sighted</h2>
+  <table class="data">
+    <tr>
+      <th>Salary Slips</th>
+      <td>January 2025, February 2025, March 2025 — gross RM 8,500.00/month</td>
+    </tr>
+    <tr>
+      <th>EPF Statement</th>
+      <td>Monthly contribution RM 1,020.00</td>
+    </tr>
+    <tr>
+      <th>Sale &amp; Purchase Agreement</th>
+      <td>Borrower name: Lim Wei Ming; Agreement dated 15 March 2025</td>
+    </tr>
+    <tr>
+      <th>Identity Card (copy)</th>
+      <td>Name: Lim Wei Min; IC No. 820514-10-5531</td>
+    </tr>
+    <tr>
+      <th>Valuation Report</th>
+      <td>Property value RM 650,000.00; dated 10 April 2025</td>
+    </tr>
+  </table>
+
+  <!-- DECLARATION -->
+  <div class="declaration">
+    <strong>Valuer's Declaration.</strong> We confirm that the property described herein has been inspected and
+    that the valuation stated reflects our professional opinion of the open market value as at the date of
+    valuation. This report is prepared solely for the purpose stated above and for the internal credit assessment
+    of Public Bank. The report is not to be relied upon by any third party without the prior written consent of
+    the undersigned. All particulars of the borrower and financing have been provided by the applicant and are
+    reproduced here for reference only.
+  </div>
+
+  <!-- SIGNATURES -->
+  <div class="sign-area">
+    <div class="sign-block">
+      <div class="sign-line"></div>
+      <div class="role">Prepared by (Valuer)</div>
+      <div class="name">Tan Chee Keong</div>
+      <div>Registered Valuer No. V-4471</div>
+      <div>Public Bank — Valuation Unit</div>
+    </div>
+    <div class="sign-block">
+      <div class="sign-line"></div>
+      <div class="role">Reviewed by (Credit Officer)</div>
+      <div class="name">Nurul Aisyah binti Rahman</div>
+      <div>Credit Assessment Department</div>
+      <div>Date: 10 April 2025</div>
+    </div>
+  </div>
+
+  <!-- STAMP -->
+  <div class="stamp">
+    <div class="s-top">PUBLIC BANK</div>
+    <div class="s-line"></div>
+    <div class="s-mid">VALUATION<br>UNIT</div>
+    <div class="s-line"></div>
+    <div class="s-bot">VERIFIED • 10 APR 2025</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Public Bank — Property Valuation &amp; Credit Assessment Unit &nbsp;|&nbsp; This document is issued for internal
+    credit assessment purposes only. &nbsp;|&nbsp; Ref: PB-VAL/RF-2025-0347<br>
+    All names, numbers and particulars appearing in this document are fictional and for demonstration purposes only.
+  </div>
+  <div class="page-num">Page 1 of 2</div>
+
+</div>
+</body>
+</html>

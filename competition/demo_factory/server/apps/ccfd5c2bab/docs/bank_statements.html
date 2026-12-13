@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maybank Statement — Aiman Trading Sdn Bhd</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5px;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+    position: relative;
+  }
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 110px;
+    font-weight: 800;
+    color: rgba(0,0,0,0.06);
+    letter-spacing: 12px;
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .page { position: relative; z-index: 1; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #f5a623;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .bank-brand { display: flex; align-items: center; gap: 12px; }
+  .bank-logo {
+    width: 46px; height: 46px;
+    background: #f5a623;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 20px;
+  }
+  .bank-name { font-size: 17px; font-weight: 700; letter-spacing: 0.5px; color: #222; }
+  .bank-sub { font-size: 9px; color: #666; letter-spacing: 1.5px; text-transform: uppercase; }
+  .header-right { text-align: right; font-size: 9px; color: #555; }
+  .header-right strong { color: #222; }
+  .doc-title {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 2px 0;
+    color: #222;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    background: #f7f7f7;
+    border: 1px solid #e0e0e0;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 9.5px;
+  }
+  .meta-bar div { line-height: 1.5; }
+  .meta-bar .label { color: #777; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .meta-bar .value { font-weight: 700; color: #222; }
+  .section-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b07a00;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 3px;
+    margin: 16px 0 8px 0;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  .info-table td { padding: 3px 6px; vertical-align: top; font-size: 9.5px; }
+  .info-table td.k { color: #666; width: 26%; }
+  .info-table td.v { font-weight: 600; color: #1a1a1a; }
+  .summary-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .summary-card {
+    flex: 1;
+    border: 1px solid #e0e0e0;
+    border-top: 3px solid #f5a623;
+    padding: 8px 10px;
+    background: #fcfcfc;
+  }
+  .summary-card .lbl { font-size: 8px; text-transform: uppercase; letter-spacing: 0.6px; color: #777; }
+  .summary-card .amt { font-size: 13px; font-weight: 700; color: #222; margin-top: 2px; }
+  .summary-card.credit { border-top-color: #2e7d32; }
+  .summary-card.debit { border-top-color: #c62828; }
+  .summary-card.balance { border-top-color: #1565c0; }
+  .txn-table th {
+    background: #2b2b2b;
+    color: #fff;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 6px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .txn-table td {
+    padding: 5px 6px;
+    font-size: 9px;
+    border-bottom: 1px solid #ececec;
+    vertical-align: top;
+  }
+  .txn-table tr:nth-child(even) td { background: #fafafa; }
+  .txn-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .txn-table td.credit { color: #2e7d32; }
+  .txn-table td.debit { color: #c62828; }
+  .month-head td {
+    background: #f0e6cc !important;
+    font-weight: 700;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6b4e00;
+    padding: 5px 6px;
+  }
+  .month-total td {
+    background: #f7f7f7 !important;
+    font-weight: 700;
+    font-size: 9px;
+    border-top: 1px solid #ccc;
+    border-bottom: 2px solid #ccc;
+  }
+  .footer-note {
+    margin-top: 16px;
+    font-size: 8px;
+    color: #777;
+    border-top: 1px solid #ddd;
+    padding-top: 8px;
+    line-height: 1.5;
+  }
+  .signature-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    font-size: 9px;
+  }
+  .sig-block { width: 45%; }
+  .sig-line { border-top: 1px solid #333; margin-top: 34px; padding-top: 3px; color: #555; }
+  .stamp {
+    position: absolute;
+    right: 20px;
+    bottom: 60px;
+    border: 2px solid rgba(21,101,192,0.45);
+    color: rgba(21,101,192,0.55);
+    padding: 6px 14px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transform: rotate(-8deg);
+    border-radius: 4px;
+    text-align: center;
+  }
+  .stamp small { display: block; font-size: 7px; letter-spacing: 0.5px; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="bank-brand">
+      <div class="bank-logo">M</div>
+      <div>
+        <div class="bank-name">Maybank</div>
+        <div class="bank-sub">Malayan Banking Berhad</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="doc-title">Statement of Account</div>
+      <div><strong>Puchong Jaya Branch</strong></div>
+      <div>Statement No. 04/2024</div>
+      <div>Issued: 02 May 2024</div>
+    </div>
+  </div>
+
+  <!-- Meta bar -->
+  <div class="meta-bar">
+    <div>
+      <div class="label">Account Holder</div>
+      <div class="value">Aiman Trading Sdn Bhd</div>
+    </div>
+    <div>
+      <div class="label">Account Number</div>
+      <div class="value">1234567890</div>
+    </div>
+    <div>
+      <div class="label">Statement Period</div>
+      <div class="value">01 Jan 2024 – 30 Apr 2024</div>
+    </div>
+    <div>
+      <div class="label">Currency</div>
+      <div class="value">MYR</div>
+    </div>
+  </div>
+
+  <!-- Account details -->
+  <div class="section-title">Account Particulars</div>
+  <table class="info-table">
+    <tr>
+      <td class="k">Account Holder</td>
+      <td class="v">Aiman Trading Sdn Bhd</td>
+      <td class="k">Account Number</td>
+      <td class="v">1234567890</td>
+    </tr>
+    <tr>
+      <td class="k">Bank / Branch</td>
+      <td class="v">Maybank — Puchong Jaya</td>
+      <td class="k">Account Type</td>
+      <td class="v">Current Account</td>
+    </tr>
+    <tr>
+      <td class="k">Statement Period</td>
+      <td class="v">01 Jan 2024 to 30 Apr 2024</td>
+      <td class="k">Currency</td>
+      <td class="v">MYR</td>
+    </tr>
+  </table>
+
+  <!-- Summary -->
+  <div class="section-title">Summary of Transactions</div>
+  <div class="summary-grid">
+    <div class="summary-card credit">
+      <div class="lbl">Total Credits</div>
+      <div class="amt">RM 900,000.00</div>
+    </div>
+    <div class="summary-card debit">
+      <div class="lbl">Total Debits</div>
+      <div class="amt">RM 850,000.00</div>
+    </div>
+    <div class="summary-card balance">
+      <div class="lbl">Closing Balance</div>
+      <div class="amt">RM 150,000.00</div>
+    </div>
+  </div>
+
+  <!-- Transactions -->
+  <div class="section-title">Transaction Details</div>
+  <table class="txn-table">
+    <thead>
+      <tr>
+        <th style="width:12%">Date</th>
+        <th style="width:44%">Description</th>
+        <th style="width:14%">Reference</th>
+        <th style="width:15%; text-align:right">Debit (RM)</th>
+        <th style="width:15%; text-align:right">Credit (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- January -->
+      <tr class="month-head"><td colspan="5">January 2024</td></tr>
+      <tr>
+        <td>05 Jan</td><td>Incoming Transfer — Customer Settlement</td><td>TRF-2401-001</td>
+        <td class="num"></td><td class="num credit">120,000.00</td>
+      </tr>
+      <tr>
+        <td>12 Jan</td><td>Supplier Payment — Raw Materials</td><td>PAY-2401-014</td>
+        <td class="num debit">85,000.00</td><td class="num"></td>
+      </tr>
+      <tr>
+        <td>19 Jan</td><td>Incoming Transfer — Invoice Settlement</td><td>TRF-2401-022</td>
+        <td class="num"></td><td class="num credit">105,000.00</td>
+      </tr>
+      <tr>
+        <td>26 Jan</td><td>Payroll Disbursement</td><td>PRL-2401-031</td>
+        <td class="num debit">60,000.00</td><td class="num"></td>
+      </tr>
+      <tr class="month-total">
+        <td colspan="3">January Total</td>
+        <td class="num">145,000.00</td>
+        <td class="num">225,000.00</td>
+      </tr>
+
+      <!-- February -->
+      <tr class="month-head"><td colspan="5">February 2024</td></tr>
+      <tr>
+        <td>06 Feb</td><td>Incoming Transfer — Customer Settlement</td><td>TRF-2402-003</td>
+        <td class="num"></td><td class="num credit">130,000.00</td>
+      </tr>
+      <tr>
+        <td>14 Feb</td><td>Supplier Payment — Logistics</td><td>PAY-2402-018</td>
+        <td class="num debit">95,000.00</td><td class="num"></td>
+      </tr>
+      <tr>
+        <td>21 Feb</td><td>Incoming Transfer — Invoice Settlement</td><td>TRF-2402-027</td>
+        <td class="num"></td><td class="num credit">90,000.00</td>
+      </tr>
+      <tr>
+        <td>27 Feb</td><td>Payroll Disbursement</td><td>PRL-2402-036</td>
+        <td class="num debit">60,000.00</td><td class="num"></td>
+      </tr>
+      <tr class="month-total">
+        <td colspan="3">February Total</td>
+        <td class="num">155,000.00</td>
+        <td class="num">220,000.00</td>
+      </tr>
+
+      <!-- March -->
+      <tr class="month-head"><td colspan="5">March 2024</td></tr>
+      <tr>
+        <td>07 Mar</td><td>Incoming Transfer — Customer Settlement</td><td>TRF-2403-005</td>
+        <td class="num"></td><td class="num credit">115,000.00</td>
+      </tr>
+      <tr>
+        <td>15 Mar</td><td>Supplier Payment — Raw Materials</td><td>PAY-2403-021</td>
+        <td class="num debit">90,000.00</td><td class="num"></td>
+      </tr>
+      <tr>
+        <td>22 Mar</td><td>Incoming Transfer — Invoice Settlement</td><td>TRF-2403-030</td>
+        <td class="num"></td><td class="num credit">110,000.00</td>
+      </tr>
+      <tr>
+        <td>28 Mar</td><td>Payroll Disbursement</td><td>PRL-2403-039</td>
+        <td class="num debit">60,000.00</td><td class="num"></td>
+      </tr>
+      <tr class="month-total">
+        <td colspan="3">March Total</td>
+        <td class="num">150,000.00</td>
+        <td class="num">225,000.00</td>
+      </tr>
+
+      <!-- April -->
+      <tr class="month-head"><td colspan="5">April 2024</td></tr>
+      <tr>
+        <td>05 Apr</td><td>Incoming Transfer — Customer Settlement</td><td>TRF-2404-002</td>
+        <td class="num"></td><td class="num credit">125,000.00</td>
+      </tr>
+      <tr>
+        <td>12 Apr</td><td>Supplier Payment — Logistics</td><td>PAY-2404-016</td>
+        <td class="num debit">100,000.00</td><td class="num"></td>
+      </tr>
+      <tr>
+        <td>19 Apr</td><td>Incoming Transfer — Invoice Settlement</td><td>TRF-2404-025</td>
+        <td class="num"></td><td class="num credit">105,000.00</td>
+      </tr>
+      <tr>
+        <td>26 Apr</td><td>Payroll Disbursement</td><td>PRL-2404-034</td>
+        <td class="num debit">60,000.00</td><td class="num"></td>
+      </tr>
+      <tr class="month-total">
+        <td colspan="3">April Total</td>
+        <td class="num">160,000.00</td>
+        <td class="num">230,000.00</td>
+      </tr>
+
+      <!-- Grand total -->
+      <tr class="month-total" style="background:#e8e8e8 !important;">
+        <td colspan="3" style="font-size:10px;">Grand Total (Jan – Apr 2024)</td>
+        <td class="num" style="font-size:10px;">610,000.00</td>
+        <td class="num" style="font-size:10px;">900,000.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Closing balance note -->
+  <table class="info-table" style="margin-top:10px;">
+    <tr>
+      <td class="k" style="width:30%;">Opening Balance (01 Jan 2024)</td>
+      <td class="v" style="width:20%;">RM 0.00</td>
+      <td class="k" style="width:30%;">Closing Balance (30 Apr 2024)</td>
+      <td class="v" style="width:20%;">RM 150,000.00</td>
+    </tr>
+  </table>
+
+  <!-- Signature / stamp -->
+  <div class="signature-row">
+    <div class="sig-block">
+      <div class="sig-line">Authorised Signatory — Maybank Puchong Jaya</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line">Date of Issue: 02 May 2024</div>
+    </div>
+  </div>
+
+  <div class="stamp">
+    Maybank Puchong Jaya
+    <small>Verified — Statement of Account</small>
+  </div>
+
+  <div class="footer-note">
+    This statement is computer-generated and is valid without signature. Please examine the entries and notify the
+    branch within 14 days of any discrepancy. This document is issued for the account stated above and is subject
+    to the bank's prevailing terms and conditions. All amounts are in Malaysian Ringgit (MYR).
+    <br>Maybank — Puchong Jaya Branch. Statement reference: STM/04/2024/1234567890.
+  </div>
+
+</div>
+</body>
+</html>

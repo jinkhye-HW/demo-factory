@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CTOS Report — Credit History and Score</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5px;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.45;
+    background: #ffffff;
+  }
+  .page {
+    position: relative;
+    width: 100%;
+    min-height: 269mm;
+    padding: 0;
+  }
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 110px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    color: rgba(0, 0, 0, 0.06);
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+  }
+  /* Letterhead */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #003a70;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+  .letterhead .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    color: #003a70;
+    letter-spacing: 0.5px;
+  }
+  .letterhead .brand .sub {
+    font-size: 9px;
+    color: #555;
+    margin-top: 2px;
+  }
+  .letterhead .brand .tagline {
+    font-size: 8.5px;
+    color: #777;
+    margin-top: 1px;
+    font-style: italic;
+  }
+  .letterhead .doc-meta {
+    text-align: right;
+    font-size: 9px;
+    color: #333;
+  }
+  .letterhead .doc-meta .doc-type {
+    font-size: 13px;
+    font-weight: 700;
+    color: #003a70;
+    letter-spacing: 0.3px;
+  }
+  .letterhead .doc-meta .ref {
+    margin-top: 3px;
+  }
+  .letterhead .doc-meta .ref span {
+    font-weight: 600;
+  }
+  .banner {
+    background: #003a70;
+    color: #fff;
+    font-size: 9px;
+    padding: 3px 8px;
+    margin: 6px 0 10px 0;
+    letter-spacing: 0.4px;
+  }
+  h2 {
+    font-size: 11px;
+    color: #003a70;
+    border-bottom: 1px solid #c9d4e0;
+    padding-bottom: 2px;
+    margin: 14px 0 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+  table.fields td {
+    padding: 3px 6px;
+    vertical-align: top;
+    border-bottom: 1px solid #e6ebf0;
+  }
+  table.fields td.label {
+    width: 34%;
+    color: #444;
+    font-weight: 600;
+    background: #f5f8fb;
+  }
+  table.fields td.value {
+    color: #111;
+  }
+  .two-col {
+    display: flex;
+    gap: 14px;
+  }
+  .two-col > div { flex: 1; }
+  .notice {
+    border: 1px solid #b8c4d0;
+    background: #f9fbfd;
+    padding: 8px 10px;
+    font-size: 9.5px;
+    color: #333;
+    margin-top: 6px;
+  }
+  .notice strong { color: #003a70; }
+  .missing-box {
+    border: 1.5px dashed #a33;
+    background: #fdf6f6;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 10px;
+    color: #5a1a1a;
+  }
+  .missing-box .title {
+    font-weight: 700;
+    font-size: 10.5px;
+    color: #8a1c1c;
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+  }
+  .score-panel {
+    border: 1px solid #c9d4e0;
+    background: #f5f8fb;
+    padding: 10px 12px;
+    margin-top: 6px;
+  }
+  .score-panel .score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .score-panel .score-label {
+    font-size: 10px;
+    color: #444;
+    font-weight: 600;
+  }
+  .score-panel .score-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #003a70;
+  }
+  .score-panel .score-band {
+    font-size: 9px;
+    color: #555;
+    margin-top: 2px;
+  }
+  .score-bar {
+    height: 8px;
+    background: linear-gradient(to right, #c0392b 0%, #e67e22 30%, #f1c40f 55%, #2ecc71 80%, #27ae60 100%);
+    border-radius: 4px;
+    margin: 6px 0 2px 0;
+    position: relative;
+  }
+  .score-bar .marker {
+    position: absolute;
+    top: -3px;
+    left: 72%;
+    width: 2px;
+    height: 14px;
+    background: #003a70;
+  }
+  .score-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: #777;
+  }
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #c9d4e0;
+    padding-top: 5px;
+    font-size: 8px;
+    color: #777;
+    display: flex;
+    justify-content: space-between;
+  }
+  .stamp {
+    position: absolute;
+    right: 10mm;
+    bottom: 30mm;
+    border: 2px solid #003a70;
+    color: #003a70;
+    padding: 6px 14px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transform: rotate(-8deg);
+    opacity: 0.75;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .stamp .small {
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+  .signature-block {
+    margin-top: 18px;
+    font-size: 9.5px;
+  }
+  .signature-block .line {
+    border-top: 1px solid #333;
+    width: 55mm;
+    margin-top: 26px;
+    padding-top: 3px;
+    font-size: 9px;
+  }
+  .small-note {
+    font-size: 8.5px;
+    color: #666;
+    margin-top: 4px;
+  }
+  ul.plain {
+    margin: 4px 0 0 0;
+    padding-left: 16px;
+    font-size: 9.5px;
+  }
+  ul.plain li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<div class="watermark">SAMPLE</div>
+
+<div class="page">
+
+  <!-- Letterhead -->
+  <div class="letterhead">
+    <div class="brand">
+      <h1>CTOS</h1>
+      <div class="sub">Credit Reporting Agency</div>
+      <div class="tagline">Credit History &amp; Score Report</div>
+    </div>
+    <div class="doc-meta">
+      <div class="doc-type">CTOS REPORT</div>
+      <div class="ref">Reference No.: <span>CTOS-2024-567890</span></div>
+      <div class="ref">Report Date: <span>15 November 2024</span></div>
+      <div class="ref">Issued For: <span>Hong Leong Bank Berhad</span></div>
+    </div>
+  </div>
+
+  <div class="banner">
+    CONFIDENTIAL — FOR LENDING ASSESSMENT PURPOSES ONLY — NOT FOR PUBLIC DISTRIBUTION
+  </div>
+
+  <!-- Subject particulars -->
+  <h2>1. Subject Particulars</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Subject Name</td>
+      <td class="value">Tan Wei Ming</td>
+      <td class="label">NRIC No.</td>
+      <td class="value">900101-14-5678</td>
+    </tr>
+    <tr>
+      <td class="label">Application ID</td>
+      <td class="value">PL-2024-12345</td>
+      <td class="label">Report Reference No.</td>
+      <td class="value">CTOS-2024-567890</td>
+    </tr>
+    <tr>
+      <td class="label">Address</td>
+      <td class="value" colspan="3">No. 12, Jalan Bukit Bintang, 55100 Kuala Lumpur</td>
+    </tr>
+    <tr>
+      <td class="label">Contact Number</td>
+      <td class="value">+60 12-345 6789</td>
+      <td class="label">Report Date</td>
+      <td class="value">15 November 2024</td>
+    </tr>
+  </table>
+
+  <!-- Credit score -->
+  <h2>2. Credit Score Summary</h2>
+  <div class="score-panel">
+    <div class="score-row">
+      <div>
+        <div class="score-label">CTOS Credit Score</div>
+        <div class="score-band">Band: Good (700 – 749)</div>
+      </div>
+      <div class="score-value">726</div>
+    </div>
+    <div class="score-bar">
+      <div class="marker"></div>
+    </div>
+    <div class="score-scale">
+      <span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>850</span>
+    </div>
+    <div class="small-note">
+      Score computed based on available credit account data as at the report date. A higher score indicates a lower assessed credit risk.
+    </div>
+  </div>
+
+  <!-- Credit history -->
+  <h2>3. Credit History &amp; Account Summary</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Total Credit Facilities</td>
+      <td class="value">4</td>
+      <td class="label">Active Facilities</td>
+      <td class="value">3</td>
+    </tr>
+    <tr>
+      <td class="label">Total Outstanding Balance</td>
+      <td class="value">RM 48,750.00</td>
+      <td class="label">Total Credit Limit</td>
+      <td class="value">RM 120,000.00</td>
+    </tr>
+    <tr>
+      <td class="label">Credit Utilisation</td>
+      <td class="value">40.6%</td>
+      <td class="label">Payment History</td>
+      <td class="value">No adverse records</td>
+    </tr>
+    <tr>
+      <td class="label">Legal / Bankruptcy Records</td>
+      <td class="value">None</td>
+      <td class="label">Trade Reference</td>
+      <td class="value">Satisfactory</td>
+    </tr>
+  </table>
+
+  <table class="fields" style="margin-top:6px;">
+    <tr>
+      <td class="label" style="width:22%;">Facility Type</td>
+      <td class="label" style="width:22%;">Lender</td>
+      <td class="label" style="width:18%;">Limit (RM)</td>
+      <td class="label" style="width:18%;">Outstanding (RM)</td>
+      <td class="label" style="width:20%;">Status</td>
+    </tr>
+    <tr>
+      <td class="value">Housing Loan</td>
+      <td class="value">Financial Institution A</td>
+      <td class="value">80,000.00</td>
+      <td class="value">36,200.00</td>
+      <td class="value">Current</td>
+    </tr>
+    <tr>
+      <td class="value">Credit Card</td>
+      <td class="value">Financial Institution B</td>
+      <td class="value">25,000.00</td>
+      <td class="value">7,850.00</td>
+      <td class="value">Current</td>
+    </tr>
+    <tr>
+      <td class="value">Personal Loan</td>
+      <td class="value">Financial Institution C</td>
+      <td class="value">15,000.00</td>
+      <td class="value">4,700.00</td>
+      <td class="value">Current</td>
+    </tr>
+    <tr>
+      <td class="value">Credit Card</td>
+      <td class="value">Financial Institution D</td>
+      <td class="value">—</td>
+      <td class="value">0.00</td>
+      <td class="value">Closed</td>
+    </tr>
+  </table>
+
+  <!-- Enquiry / application record -->
+  <h2>4. Enquiry Record</h2>
+  <table class="fields">
+    <tr>
+      <td class="label">Enquiry By</td>
+      <td class="value">Hong Leong Bank Berhad</td>
+      <td class="label">Enquiry Date</td>
+      <td class="value">15 November 2024</td>
+    </tr>
+    <tr>
+      <td class="label">Application ID</td>
+      <td class="value">PL-2024-12345</td>
+      <td class="label">Purpose</td>
+      <td class="value">Personal Loan Application</td>
+    </tr>
+    <tr>
+      <td class="label">Enquiry Type</td>
+      <td class="value">Credit Assessment</td>
+      <td class="label">Consent</td>
+      <td class="value">Obtained</td>
+    </tr>
+  </table>
+
+  <!-- Document completeness / missing report -->
+  <h2>5. Document Verification &amp; Completeness</h2>
+  <div class="missing-box">
+    <div class="title">⚠ CTOS Report Not Found in Submitted Documents</div>
+    The CTOS report referenced under Reference No. <strong>CTOS-2024-567890</strong> (Report Date: 15 November 2024)
+    was not located within the document set submitted for Application ID <strong>PL-2024-12345</strong>.
+    The credit history and score details in Sections 2 and 3 above are therefore presented from the agency's
+    record and have not been reconciled against a submitted copy.
+  </div>
+
+  <table class="fields">
+    <tr>
+      <td class="label">Submitted Document Checklist</td>
+      <td class="value">
+        <ul class="plain">
+          <li>Payslip — October 2024 (Employer: ABC Sdn Bhd) — <strong>Received</strong></li>
+          <li>EPF Statement — October 2024 (Employer: XYZ Corp) — <strong>Received</strong></li>
+          <li>CTOS Report — CTOS-2024-567890 — <strong style="color:#8a1c1c;">Not Received</strong></li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Declaration -->
+  <h2>6. Declaration</h2>
+  <div class="notice">
+    This report is issued by CTOS Credit Reporting Agency for the exclusive use of <strong>Hong Leong Bank Berhad</strong>
+    in connection with the credit assessment of the subject named above. The information contained herein is
+    derived from sources believed to be reliable at the report date and is provided without warranty as to
+    completeness or accuracy. This report shall not be reproduced, circulated or disclosed, in whole or in part,
+    to any third party without the prior written consent of the issuing agency.
+  </div>
+
+  <div class="signature-block">
+    <div class="line">Authorised Signatory — CTOS Credit Reporting Agency</div>
+    <div class="small-note">Report Reference: CTOS-2024-567890 &nbsp;|&nbsp; Report Date: 15 November 2024</div>
+  </div>
+
+  <!-- Stamp -->
+  <div class="stamp">
+    CTOS<br>
+    <span class="small">Credit Reporting Agency</span><br>
+    <span class="small">15 NOV 2024</span>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>CTOS Credit Reporting Agency — Confidential Credit Report</span>
+    <span>Ref: CTOS-2024-567890 &nbsp;|&nbsp; Page 1 of 1</span>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Salary Slips — Lim Wei Ming — Public Bank</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    font-size: 9.5pt;
+    color: #1a1a1a;
+    line-height: 1.35;
+    background: #fff;
+    position: relative;
+  }
+  .watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-size: 110pt;
+    font-weight: 800;
+    letter-spacing: 12pt;
+    color: rgba(0, 0, 0, 0.055);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 999;
+    font-family: Arial, sans-serif;
+  }
+  .sheet {
+    position: relative;
+    z-index: 1;
+    padding: 0;
+  }
+  /* ---------- Bank letterhead ---------- */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #c8102e;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: #c8102e;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 15pt;
+    font-family: Georgia, serif;
+    letter-spacing: -1px;
+  }
+  .brand-text .bank-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #c8102e;
+    letter-spacing: 0.5px;
+    line-height: 1.05;
+  }
+  .brand-text .bank-sub {
+    font-size: 7.5pt;
+    color: #555;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .letterhead-right {
+    text-align: right;
+    font-size: 7.5pt;
+    color: #444;
+    line-height: 1.5;
+  }
+  .letterhead-right .co-no { color: #777; }
+
+  /* ---------- Document title ---------- */
+  .doc-title {
+    text-align: center;
+    margin: 8px 0 12px;
+  }
+  .doc-title h1 {
+    font-size: 13pt;
+    margin: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #111;
+    font-weight: 700;
+  }
+  .doc-title .sub {
+    font-size: 8.5pt;
+    color: #666;
+    margin-top: 3px;
+    letter-spacing: 0.6px;
+  }
+
+  /* ---------- Info grid ---------- */
+  .info-block {
+    border: 1px solid #d5d5d5;
+    background: #fafafa;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 26px;
+    font-size: 8.8pt;
+  }
+  .info-block .row { display: flex; }
+  .info-block .lbl { width: 128px; color: #666; flex-shrink: 0; }
+  .info-block .val { font-weight: 600; color: #111; }
+
+  /* ---------- Slip ---------- */
+  .slip {
+    border: 1px solid #bbb;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+  }
+  .slip-head {
+    background: #c8102e;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 12px;
+  }
+  .slip-head .period {
+    font-size: 10.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .slip-head .slipno {
+    font-size: 7.8pt;
+    letter-spacing: 0.5px;
+    opacity: 0.92;
+  }
+  .slip-body { padding: 8px 12px 10px; }
+
+  .emp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 26px;
+    font-size: 8.6pt;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px dashed #ccc;
+  }
+  .emp-grid .row { display: flex; }
+  .emp-grid .lbl { width: 108px; color: #666; flex-shrink: 0; }
+  .emp-grid .val { font-weight: 600; }
+
+  table.pay {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.7pt;
+  }
+  table.pay th {
+    text-align: left;
+    background: #f0f0f0;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    padding: 3px 6px;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #444;
+  }
+  table.pay th.amt, table.pay td.amt {
+    text-align: right;
+    width: 22%;
+    font-variant-numeric: tabular-nums;
+  }
+  table.pay td {
+    padding: 2.5px 6px;
+    border-bottom: 1px solid #eee;
+  }
+  table.pay tr.section td {
+    background: #f7f7f7;
+    font-weight: 700;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #555;
+    padding: 3px 6px;
+  }
+  table.pay tr.total td {
+    border-top: 1.5px solid #333;
+    border-bottom: none;
+    font-weight: 700;
+    background: #fafafa;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  table.pay tr.net td {
+    background: #fff4f5;
+    border-top: 2px solid #c8102e;
+    border-bottom: 2px solid #c8102e;
+    font-weight: 800;
+    font-size: 9.6pt;
+    color: #c8102e;
+    padding: 5px 6px;
+  }
+
+  .slip-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px dashed #ccc;
+    font-size: 7.6pt;
+    color: #666;
+  }
+  .slip-foot .note { max-width: 62%; line-height: 1.45; }
+  .slip-foot .sign {
+    text-align: center;
+    width: 34%;
+  }
+  .slip-foot .sign .line {
+    border-top: 1px solid #888;
+    margin-bottom: 3px;
+    padding-top: 2px;
+    font-style: italic;
+    font-family: Georgia, serif;
+    font-size: 9pt;
+    color: #333;
+  }
+  .slip-foot .sign .cap { font-size: 7pt; letter-spacing: 0.4px; }
+
+  .stamp {
+    display: inline-block;
+    border: 1.5px solid #c8102e;
+    color: #c8102e;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    transform: rotate(-3deg);
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* ---------- Footer ---------- */
+  .doc-footer {
+    margin-top: 14px;
+    border-top: 1px solid #ccc;
+    padding-top: 6px;
+    font-size: 7pt;
+    color: #777;
+    display: flex;
+    justify-content: space-between;
+    line-height: 1.5;
+  }
+  .doc-footer .right { text-align: right; }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+
+<div class="sheet">
+
+  <!-- Letterhead -->
+  <div class="letterhead">
+    <div class="brand">
+      <div class="logo-mark">PB</div>
+      <div class="brand-text">
+        <div class="bank-name">Public Bank</div>
+        <div class="bank-sub">Berhad &nbsp;·&nbsp; Consumer Credit Division</div>
+      </div>
+    </div>
+    <div class="letterhead-right">
+      Public Bank Berhad (Fictional)<br>
+      Consumer Credit Division<br>
+      Menara Public Bank, Jalan Ampang<br>
+      50450 Kuala Lumpur, Malaysia<br>
+      <span class="co-no">Co. No. 000000-X</span>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <div class="doc-title">
+    <h1>Salary Slips — Three (3) Months</h1>
+    <div class="sub">Submitted in support of a housing loan application &nbsp;|&nbsp; For internal credit assessment use only</div>
+  </div>
+
+  <!-- Application info -->
+  <div class="info-block">
+    <div class="row"><span class="lbl">Applicant Name</span><span class="val">Lim Wei Ming</span></div>
+    <div class="row"><span class="lbl">Application Ref. No.</span><span class="val">RF-2025-0347</span></div>
+    <div class="row"><span class="lbl">Identity Card No.</span><span class="val">820514-10-5531</span></div>
+    <div class="row"><span class="lbl">Name per I/C</span><span class="val">Lim Wei Min</span></div>
+    <div class="row"><span class="lbl">Employer</span><span class="val">Syarikat Maju Jaya Sdn Bhd</span></div>
+    <div class="row"><span class="lbl">Bank Account No.</span><span class="val">1234567890</span></div>
+    <div class="row"><span class="lbl">Slip Months</span><span class="val">January 2025 · February 2025 · March 2025</span></div>
+    <div class="row"><span class="lbl">Monthly Gross Salary</span><span class="val">RM 8,500.00</span></div>
+  </div>
+
+  <!-- ============ SLIP 1 ============ -->
+  <div class="slip">
+    <div class="slip-head">
+      <span class="period">Salary Slip — January 2025</span>
+      <span class="slipno">Slip No. SMJ/2025/01-0347</span>
+    </div>
+    <div class="slip-body">
+      <div class="emp-grid">
+        <div class="row"><span class="lbl">Employee Name</span><span class="val">Lim Wei Ming</span></div>
+        <div class="row"><span class="lbl">Employee No.</span><span class="val">EMP-4471</span></div>
+        <div class="row"><span class="lbl">Identity Card No.</span><span class="val">820514-10-5531</span></div>
+        <div class="row"><span class="lbl">Department</span><span class="val">Operations</span></div>
+        <div class="row"><span class="lbl">Designation</span><span class="val">Senior Executive</span></div>
+        <div class="row"><span class="lbl">Date Joined</span><span class="val">01 March 2011</span></div>
+        <div class="row"><span class="lbl">Pay Date</span><span class="val">28 January 2025</span></div>
+        <div class="row"><span class="lbl">Payment Mode</span><span class="val">Bank Transfer</span></div>
+      </div>
+
+      <table class="pay">
+        <tr><th>Description</th><th class="amt">Amount (RM)</th></tr>
+        <tr class="section"><td colspan="2">Earnings</td></tr>
+        <tr><td>Basic Salary</td><td class="amt">7,000.00</td></tr>
+        <tr><td>Fixed Allowance</td><td class="amt">1,500.00</td></tr>
+        <tr class="total"><td>Gross Salary</td><td class="amt">8,500.00</td></tr>
+        <tr class="section"><td colspan="2">Deductions</td></tr>
+        <tr><td>EPF (Employees Provident Fund)</td><td class="amt">1,020.00</td></tr>
+        <tr><td>SOCSO</td><td class="amt">24.75</td></tr>
+        <tr><td>Employment Insurance System (EIS)</td><td class="amt">9.90</td></tr>
+        <tr><td>PCB (Monthly Tax Deduction)</td><td class="amt">245.35</td></tr>
+        <tr class="total"><td>Total Deductions</td><td class="amt">1,300.00</td></tr>
+        <tr class="net"><td>Net Salary</td><td class="amt">7,200.00</td></tr>
+      </table>
+
+      <div class="slip-foot">
+        <div class="note">
+          This is a computer-generated salary slip. EPF contribution is remitted to the Employees Provident Fund in accordance with the prevailing statutory rate.
+        </div>
+        <div class="sign">
+          <div class="line">Syarikat Maju Jaya Sdn Bhd</div>
+          <div class="cap">Authorised Signatory / Company Chop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SLIP 2 ============ -->
+  <div class="slip">
+    <div class="slip-head">
+      <span class="period">Salary Slip — February 2025</span>
+      <span class="slipno">Slip No. SMJ/2025/02-0347</span>
+    </div>
+    <div class="slip-body">
+      <div class="emp-grid">
+        <div class="row"><span class="lbl">Employee Name</span><span class="val">Lim Wei Ming</span></div>
+        <div class="row"><span class="lbl">Employee No.</span><span class="val">EMP-4471</span></div>
+        <div class="row"><span class="lbl">Identity Card No.</span><span class="val">820514-10-5531</span></div>
+        <div class="row"><span class="lbl">Department</span><span class="val">Operations</span></div>
+        <div class="row"><span class="lbl">Designation</span><span class="val">Senior Executive</span></div>
+        <div class="row"><span class="lbl">Date Joined</span><span class="val">01 March 2011</span></div>
+        <div class="row"><span class="lbl">Pay Date</span><span class="val">28 February 2025</span></div>
+        <div class="row"><span class="lbl">Payment Mode</span><span class="val">Bank Transfer</span></div>
+      </div>
+
+      <table class="pay">
+        <tr><th>Description</th><th class="amt">Amount (RM)</th></tr>
+        <tr class="section"><td colspan="2">Earnings</td></tr>
+        <tr><td>Basic Salary</td><td class="amt">7,000.00</td></tr>
+        <tr><td>Fixed Allowance</td><td class="amt">1,500.00</td></tr>
+        <tr class="total"><td>Gross Salary</td><td class="amt">8,500.00</td></tr>
+        <tr class="section"><td colspan="2">Deductions</td></tr>
+        <tr><td>EPF (Employees Provident Fund)</td><td class="amt">1,020.00</td></tr>
+        <tr><td>SOCSO</td><td class="amt">24.75</td></tr>
+        <tr><td>Employment Insurance System (EIS)</td><td class="amt">9.90</td></tr>
+        <tr><td>PCB (Monthly Tax Deduction)</td><td class="amt">245.35</td></tr>
+        <tr class="total"><td>Total Deductions</td><td class="amt">1,300.00</td></tr>
+        <tr class="net"><td>Net Salary</td><td class="amt">7,200.00</td></tr>
+      </table>
+
+      <div class="slip-foot">
+        <div class="note">
+          This is a computer-generated salary slip. EPF contribution is remitted to the Employees Provident Fund in accordance with the prevailing statutory rate.
+        </div>
+        <div class="sign">
+          <div class="line">Syarikat Maju Jaya Sdn Bhd</div>
+          <div class="cap">Authorised Signatory / Company Chop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SLIP 3 ============ -->
+  <div class="slip">
+    <div class="slip-head">
+      <span class="period">Salary Slip — March 2025</span>
+      <span class="slipno">Slip No. SMJ/2025/03-0347</span>
+    </div>
+    <div class="slip-body">
+      <div class="emp-grid">
+        <div class="row"><span class="lbl">Employee Name</span><span class="val">Lim Wei Ming</span></div>
+        <div class="row"><span class="lbl">Employee No.</span><span class="val">EMP-4471</span></div>
+        <div class="row"><span class="lbl">Identity Card No.</span><span class="val">820514-10-5531</span></div>
+        <div class="row"><span class="lbl">Department</span><span class="val">Operations</span></div>
+        <div class="row"><span class="lbl">Designation</span><span class="val">Senior Executive</span></div>
+        <div class="row"><span class="lbl">Date Joined</span><span class="val">01 March 2011</span></div>
+        <div class="row"><span class="lbl">Pay Date</span><span class="val">28 March 2025</span></div>
+        <div class="row"><span class="lbl">Payment Mode</span><span class="val">Bank Transfer</span></div>
+      </div>
+
+      <table class="pay">
+        <tr><th>Description</th><th class="amt">Amount (RM)</th></tr>
+        <tr class="section"><td colspan="2">Earnings</td></tr>
+        <tr><td>Basic Salary</td><td class="amt">7,000.00</td></tr>
+        <tr><td>Fixed Allowance</td><td class="amt">1,500.00</td></tr>
+        <tr class="total"><td>Gross Salary</td><td class="amt">8,500.00</td></tr>
+        <tr class="section"><td colspan="2">Deductions</td></tr>
+        <tr><td>EPF (Employees Provident Fund)</td><td class="amt">1,020.00</td></tr>
+        <tr><td>SOCSO</td><td class="amt">24.75</td></tr>
+        <tr><td>Employment Insurance System (EIS)</td><td class="amt">9.90</td></tr>
+        <tr><td>PCB (Monthly Tax Deduction)</td><td class="amt">245.35</td></tr>
+        <tr class="total"><td>Total Deductions</td><td class="amt">1,300.00</td></tr>
+        <tr class="net"><td>Net Salary</td><td class="amt">7,200.00</td></tr>
+      </table>
+
+      <div class="slip-foot">
+        <div class="note">
+          This is a computer-generated salary slip. EPF contribution is remitted to the Employees Provident Fund in accordance with the prevailing statutory rate.
+        </div>
+        <div class="sign">
+          <div class="line">Syarikat Maju Jaya Sdn Bhd</div>
+          <div class="cap">Authorised Signatory / Company Chop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="doc-footer">
+    <div class="left">
+      Public Bank Berhad (Fictional) &nbsp;·&nbsp; Consumer Credit Division<br>
+      Document reference: RF-2025-0347 / SLIP-3M &nbsp;·&nbsp; Received for credit assessment
+    </div>
+    <div class="right">
+      <span class="stamp">Received — Credit Assessment</span><br>
+      Page 1 of 1
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Financial Statements — Aiman Trading Sdn Bhd</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.45;
+    position: relative;
+  }
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 110pt;
+    font-weight: bold;
+    color: rgba(150, 150, 150, 0.13);
+    letter-spacing: 12px;
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .page { position: relative; z-index: 1; }
+  .letterhead {
+    border-bottom: 3px double #4a2c6d;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .letterhead .firm {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17pt;
+    font-weight: bold;
+    color: #4a2c6d;
+    letter-spacing: 0.5px;
+  }
+  .letterhead .firm-sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    color: #555;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .letterhead .firm-addr {
+    font-size: 8.5pt;
+    color: #444;
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+  .doc-title {
+    text-align: center;
+    margin: 16px 0 4px 0;
+  }
+  .doc-title h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+    color: #222;
+  }
+  .doc-title .sub {
+    font-size: 9.5pt;
+    color: #555;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 10px 0;
+    font-size: 9.5pt;
+  }
+  .meta-table td {
+    padding: 3px 6px;
+    vertical-align: top;
+  }
+  .meta-table td.label {
+    width: 32%;
+    color: #444;
+    font-weight: bold;
+  }
+  .meta-table td.value { width: 68%; }
+  h2.section {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4a2c6d;
+    border-bottom: 1px solid #b9a9cf;
+    padding-bottom: 3px;
+    margin: 18px 0 8px 0;
+  }
+  table.fin {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    margin-bottom: 6px;
+  }
+  table.fin th {
+    background: #efeaf5;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    padding: 6px 8px;
+    border: 1px solid #c9bcd9;
+    color: #3a2355;
+  }
+  table.fin th.amt, table.fin td.amt { text-align: right; }
+  table.fin td {
+    padding: 5px 8px;
+    border: 1px solid #d8cfe4;
+  }
+  table.fin tr.total td {
+    font-weight: bold;
+    background: #f6f3fa;
+    border-top: 2px solid #4a2c6d;
+  }
+  table.fin tr.subtotal td { font-weight: bold; }
+  .note {
+    font-size: 8.5pt;
+    color: #555;
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .declaration {
+    margin-top: 20px;
+    font-size: 9.5pt;
+    border: 1px solid #c9bcd9;
+    background: #faf8fc;
+    padding: 10px 12px;
+  }
+  .declaration p { margin: 0 0 6px 0; }
+  .sign-block {
+    margin-top: 26px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+  }
+  .sign-box {
+    width: 46%;
+    font-size: 9pt;
+  }
+  .sign-line {
+    border-bottom: 1px solid #333;
+    height: 42px;
+    margin-bottom: 4px;
+  }
+  .sign-box .role { font-weight: bold; color: #333; }
+  .sign-box .name { color: #444; }
+  .stamp-area {
+    margin-top: 22px;
+    position: relative;
+    height: 110px;
+  }
+  .stamp {
+    position: absolute;
+    right: 20px;
+    top: 0;
+    width: 150px;
+    height: 150px;
+    border: 3px solid #8a1c1c;
+    border-radius: 50%;
+    color: #8a1c1c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-12deg);
+    opacity: 0.82;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .stamp .st-top { font-size: 7.5pt; letter-spacing: 1px; font-weight: bold; }
+  .stamp .st-mid { font-size: 10pt; font-weight: bold; margin: 3px 0; letter-spacing: 0.5px; }
+  .stamp .st-bot { font-size: 7pt; letter-spacing: 0.5px; }
+  .stamp .st-line { width: 80%; border-top: 1px solid #8a1c1c; margin: 3px 0; }
+  .footer {
+    margin-top: 26px;
+    border-top: 1px solid #b9a9cf;
+    padding-top: 6px;
+    font-size: 7.5pt;
+    color: #666;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+<div class="page">
+
+  <div class="letterhead">
+    <div class="firm">Fictional Audit Firm</div>
+    <div class="firm-sub">Chartered Accountants (Malaysia)</div>
+    <div class="firm-addr">
+      Level 8, Menara Fiktif, Jalan Rekaan 5, 47100 Puchong, Selangor, Malaysia<br>
+      Tel: +60 3-0000 0000 &nbsp;|&nbsp; Fax: +60 3-0000 0001 &nbsp;|&nbsp; www.fictionalaudit.example
+    </div>
+  </div>
+
+  <div class="doc-title">
+    <h1>Financial Statements</h1>
+    <div class="sub">For the financial year ended 31 December 2023</div>
+  </div>
+
+  <table class="meta-table">
+    <tr>
+      <td class="label">Company Name</td>
+      <td class="value">Aiman Trading Sdn Bhd</td>
+    </tr>
+    <tr>
+      <td class="label">Registration Number</td>
+      <td class="value">123456-X</td>
+    </tr>
+    <tr>
+      <td class="label">Director Name</td>
+      <td class="value">Aiman Ismail</td>
+    </tr>
+    <tr>
+      <td class="label">Period End Date</td>
+      <td class="value">31 December 2023</td>
+    </tr>
+    <tr>
+      <td class="label">Reporting Currency</td>
+      <td class="value">MYR (Malaysian Ringgit)</td>
+    </tr>
+    <tr>
+      <td class="label">Auditor</td>
+      <td class="value">Fictional Audit Firm</td>
+    </tr>
+  </table>
+
+  <h2 class="section">Statement of Profit or Loss</h2>
+  <table class="fin">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="amt">Amount (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revenue</td>
+        <td class="amt">1,200,000</td>
+      </tr>
+      <tr>
+        <td>Less: Operating Expenses</td>
+        <td class="amt">(1,000,000)</td>
+      </tr>
+      <tr class="total">
+        <td>Net Profit</td>
+        <td class="amt">200,000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">Statement of Financial Position</h2>
+  <table class="fin">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="amt">Amount (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Total Assets</td>
+        <td class="amt">1,500,000</td>
+      </tr>
+      <tr>
+        <td>Total Liabilities</td>
+        <td class="amt">800,000</td>
+      </tr>
+      <tr class="total">
+        <td>Shareholders' Equity</td>
+        <td class="amt">700,000</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">All amounts are stated in Malaysian Ringgit (MYR) unless otherwise indicated.</div>
+
+  <div class="declaration">
+    <p><strong>Directors' Declaration</strong></p>
+    <p>We, the undersigned, being the directors of Aiman Trading Sdn Bhd, do hereby state that, in our opinion, the accompanying financial statements give a true and fair view of the financial position of the Company as at 31 December 2023 and of its financial performance for the financial year then ended.</p>
+  </div>
+
+  <div class="sign-block">
+    <div class="sign-box">
+      <div class="sign-line"></div>
+      <div class="role">Director</div>
+      <div class="name">Aiman Ismail</div>
+    </div>
+    <div class="sign-box">
+      <div class="sign-line"></div>
+      <div class="role">For and on behalf of the Board</div>
+      <div class="name">Aiman Trading Sdn Bhd</div>
+    </div>
+  </div>
+
+  <div class="stamp-area">
+    <div class="stamp">
+      <div class="st-top">FICTIONAL AUDIT FIRM</div>
+      <div class="st-line"></div>
+      <div class="st-mid">AUDITED</div>
+      <div class="st-line"></div>
+      <div class="st-bot">31 DEC 2023</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Fictional Audit Firm &nbsp;·&nbsp; Chartered Accountants (Malaysia) &nbsp;·&nbsp; This document is a sample and contains fictional information.
+  </div>
+
+</div>
+</body>
+</html>

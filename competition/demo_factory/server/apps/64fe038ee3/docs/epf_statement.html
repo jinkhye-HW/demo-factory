@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EPF Statement — Lim Wei Ming</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.45;
+    position: relative;
+  }
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 120pt;
+    font-weight: 800;
+    color: rgba(0,0,0,0.055);
+    letter-spacing: 12px;
+    pointer-events: none;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  .page { position: relative; z-index: 1; }
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #0a4d8c;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .org-name {
+    font-size: 17pt;
+    font-weight: 800;
+    color: #0a4d8c;
+    letter-spacing: 0.5px;
+  }
+  .org-sub {
+    font-size: 8.5pt;
+    color: #444;
+    margin-top: 2px;
+  }
+  .org-addr {
+    font-size: 8pt;
+    color: #555;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .doc-title {
+    text-align: center;
+    margin: 16px 0 4px;
+  }
+  .doc-title h1 {
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0;
+    text-transform: uppercase;
+    color: #0a4d8c;
+  }
+  .doc-title .sub {
+    font-size: 9pt;
+    color: #555;
+    margin-top: 3px;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    border-top: 1px solid #bbb;
+    border-bottom: 1px solid #bbb;
+    padding: 5px 2px;
+    margin: 12px 0 16px;
+    color: #333;
+  }
+  .meta-bar span strong { color: #0a4d8c; }
+  h2 {
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #0a4d8c;
+    border-left: 4px solid #0a4d8c;
+    padding-left: 8px;
+    margin: 18px 0 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  .info-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #e2e2e2;
+    vertical-align: top;
+  }
+  .info-table td.label {
+    width: 34%;
+    color: #555;
+    font-weight: 600;
+  }
+  .info-table td.value { color: #111; }
+  .contrib-table th {
+    background: #0a4d8c;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 8px;
+    font-size: 9pt;
+    border: 1px solid #0a4d8c;
+  }
+  .contrib-table td {
+    padding: 5px 8px;
+    border: 1px solid #cfd8e3;
+  }
+  .contrib-table tr:nth-child(even) td { background: #f4f7fb; }
+  .contrib-table td.num, .contrib-table th.num { text-align: right; }
+  .contrib-table tr.total td {
+    font-weight: 700;
+    background: #e6eef7;
+    border-top: 2px solid #0a4d8c;
+  }
+  .summary-box {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .summary-cell {
+    flex: 1;
+    border: 1px solid #0a4d8c;
+    border-radius: 3px;
+    padding: 10px 12px;
+    background: #f7fafd;
+  }
+  .summary-cell .k {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #555;
+  }
+  .summary-cell .v {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #0a4d8c;
+    margin-top: 3px;
+  }
+  .note {
+    font-size: 8pt;
+    color: #666;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+  .sign-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 34px;
+    font-size: 9pt;
+  }
+  .sign-block { width: 45%; }
+  .sign-line {
+    border-top: 1px solid #333;
+    margin-top: 42px;
+    padding-top: 4px;
+    color: #333;
+  }
+  .stamp {
+    display: inline-block;
+    border: 2.5px solid #b3202a;
+    color: #b3202a;
+    border-radius: 50%;
+    width: 96px;
+    height: 96px;
+    text-align: center;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.25;
+    padding-top: 22px;
+    transform: rotate(-12deg);
+    opacity: 0.85;
+  }
+  .footer {
+    margin-top: 26px;
+    border-top: 1px solid #bbb;
+    padding-top: 6px;
+    font-size: 7.5pt;
+    color: #777;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+<div class="page">
+
+  <div class="letterhead">
+    <div>
+      <div class="org-name">KUMPULAN SIMPANAN PEKERJA</div>
+      <div class="org-sub">Employees Provident Fund — Member Statement (Demo Issuer)</div>
+    </div>
+    <div class="org-addr">
+      Menara Simpanan, Jalan Kencana 5<br>
+      50450 Kuala Lumpur<br>
+      Statement Ref: EPF/ST/2025/0347
+    </div>
+  </div>
+
+  <div class="doc-title">
+    <h1>Monthly EPF Contribution Statement</h1>
+    <div class="sub">Statement of Account for the Period January 2025 – March 2025</div>
+  </div>
+
+  <div class="meta-bar">
+    <span>Statement No.: <strong>EPF-2025-0347</strong></span>
+    <span>Member No.: <strong>820514-10-5531</strong></span>
+    <span>Date of Issue: <strong>15 April 2025</strong></span>
+  </div>
+
+  <h2>Member Particulars</h2>
+  <table class="info-table">
+    <tr>
+      <td class="label">Member Name</td>
+      <td class="value">LIM WEI MING</td>
+    </tr>
+    <tr>
+      <td class="label">Identity Card No.</td>
+      <td class="value">820514-10-5531</td>
+    </tr>
+    <tr>
+      <td class="label">Employer Name</td>
+      <td class="value">Syarikat Maju Jaya Sdn Bhd</td>
+    </tr>
+    <tr>
+      <td class="label">Employer Registration No.</td>
+      <td class="value">E-2025-0347</td>
+    </tr>
+    <tr>
+      <td class="label">Bank Account No. (for refunds)</td>
+      <td class="value">1234567890</td>
+    </tr>
+    <tr>
+      <td class="label">Statement Period</td>
+      <td class="value">01 January 2025 – 31 March 2025</td>
+    </tr>
+  </table>
+
+  <h2>Contribution Details</h2>
+  <table class="contrib-table">
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th class="num">Employee Share (RM)</th>
+        <th class="num">Employer Share (RM)</th>
+        <th class="num">Total Contribution (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>January 2025</td>
+        <td class="num">510.00</td>
+        <td class="num">510.00</td>
+        <td class="num">1,020.00</td>
+      </tr>
+      <tr>
+        <td>February 2025</td>
+        <td class="num">510.00</td>
+        <td class="num">510.00</td>
+        <td class="num">1,020.00</td>
+      </tr>
+      <tr>
+        <td>March 2025</td>
+        <td class="num">510.00</td>
+        <td class="num">510.00</td>
+        <td class="num">1,020.00</td>
+      </tr>
+      <tr class="total">
+        <td>Total for Period</td>
+        <td class="num">1,530.00</td>
+        <td class="num">1,530.00</td>
+        <td class="num">3,060.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="summary-box">
+    <div class="summary-cell">
+      <div class="k">Monthly EPF Contribution</div>
+      <div class="v">RM 1,020.00</div>
+    </div>
+    <div class="summary-cell">
+      <div class="k">Account Balance (as at 31 March 2025)</div>
+      <div class="v">RM 120,000.00</div>
+    </div>
+  </div>
+
+  <h2>Account Balance Summary</h2>
+  <table class="info-table">
+    <tr>
+      <td class="label">Opening Balance (01 Jan 2025)</td>
+      <td class="value">RM 116,940.00</td>
+    </tr>
+    <tr>
+      <td class="label">Total Contributions (Jan – Mar 2025)</td>
+      <td class="value">RM 3,060.00</td>
+    </tr>
+    <tr>
+      <td class="label">Closing Balance (31 Mar 2025)</td>
+      <td class="value"><strong>RM 120,000.00</strong></td>
+    </tr>
+  </table>
+
+  <p class="note">
+    This statement is issued for information purposes only and reflects contributions credited to the member's
+    account as at the date of issue. Any discrepancy should be reported to the employer or to the nearest branch
+    within thirty (30) days. This is a demonstration document; all names, numbers and particulars are fictional.
+  </p>
+
+  <div class="sign-area">
+    <div class="sign-block">
+      <div class="sign-line">Authorised Signatory<br>Kumpulan Simpanan Pekerja</div>
+    </div>
+    <div class="sign-block" style="text-align:right;">
+      <div class="stamp">KUMPULAN<br>SIMPANAN<br>PEKERJA<br>★ OFFICIAL ★</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Kumpulan Simpanan Pekerja (Demo Issuer) · Statement EPF-2025-0347 · Page 1 of 1 · SAMPLE DOCUMENT
+  </div>
+
+</div>
+</body>
+</html>

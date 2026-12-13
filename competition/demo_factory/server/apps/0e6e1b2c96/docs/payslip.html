@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AmBank Payslip – Nurul Aisyah binti Kamarudin</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5px;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    line-height: 1.45;
+  }
+  .page {
+    position: relative;
+    width: 100%;
+    max-width: 182mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-size: 110px;
+    font-weight: 800;
+    letter-spacing: 12px;
+    color: rgba(0, 0, 0, 0.055);
+    pointer-events: none;
+    z-index: 999;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+  }
+  /* Letterhead */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #b5121b;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 42px;
+    height: 42px;
+    background: #b5121b;
+    color: #fff;
+    font-weight: 800;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+  }
+  .brand-text .name {
+    font-size: 19px;
+    font-weight: 800;
+    color: #b5121b;
+    letter-spacing: 0.5px;
+  }
+  .brand-text .sub {
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .head-right {
+    text-align: right;
+    font-size: 8.5px;
+    color: #555;
+    line-height: 1.5;
+  }
+  .head-right strong { color: #1a1a1a; }
+  /* Title bar */
+  .doc-title {
+    background: #f2f2f2;
+    border-left: 5px solid #b5121b;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-title .conf {
+    font-size: 8px;
+    font-weight: 600;
+    color: #b5121b;
+    letter-spacing: 1px;
+  }
+  /* Info grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    margin-bottom: 12px;
+  }
+  .info-block {
+    border: 1px solid #d8d8d8;
+    border-radius: 3px;
+    padding: 6px 9px;
+  }
+  .info-block h4 {
+    margin: 0 0 4px 0;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b5121b;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 3px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 1.5px 0;
+    font-size: 9.5px;
+  }
+  .kv .k { color: #666; }
+  .kv .v { font-weight: 600; text-align: right; }
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 9.5px;
+  }
+  thead th {
+    background: #b5121b;
+    color: #fff;
+    text-align: left;
+    padding: 5px 7px;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+  }
+  thead th.num, tbody td.num { text-align: right; }
+  tbody td {
+    padding: 4px 7px;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  tbody tr:nth-child(even) td { background: #fafafa; }
+  .section-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #333;
+    margin: 0 0 4px 0;
+    padding-left: 2px;
+  }
+  .total-row td {
+    background: #f2f2f2 !important;
+    font-weight: 700;
+    border-top: 2px solid #b5121b;
+    border-bottom: 2px solid #b5121b;
+    font-size: 10px;
+  }
+  .net-pay {
+    background: #b5121b;
+    color: #fff;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+  .net-pay .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+  }
+  .net-pay .amount {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  /* Footer area */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .note {
+    font-size: 8px;
+    color: #666;
+    line-height: 1.5;
+    border-top: 1px solid #ddd;
+    padding-top: 6px;
+  }
+  .stamp-area {
+    text-align: center;
+    position: relative;
+  }
+  .stamp {
+    display: inline-block;
+    border: 2.5px solid #b5121b;
+    color: #b5121b;
+    border-radius: 50%;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+    margin: 0 auto;
+  }
+  .stamp .s1 { font-size: 8px; }
+  .stamp .s2 { font-size: 11px; margin: 2px 0; }
+  .stamp .s3 { font-size: 7px; }
+  .sign-line {
+    margin-top: 8px;
+    font-size: 8px;
+    color: #444;
+    text-align: center;
+  }
+  .sign-line .line {
+    border-top: 1px solid #333;
+    width: 130px;
+    margin: 0 auto 2px auto;
+    height: 14px;
+  }
+  .page-foot {
+    margin-top: 14px;
+    border-top: 1px solid #ccc;
+    padding-top: 5px;
+    font-size: 7.5px;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ref-tag {
+    font-size: 8.5px;
+    color: #444;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+
+<div class="page">
+
+  <!-- Letterhead -->
+  <div class="letterhead">
+    <div class="brand">
+      <div class="logo-mark">A</div>
+      <div class="brand-text">
+        <div class="name">AmBank</div>
+        <div class="sub">Human Resources · Payroll Services</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <strong>AmBank (M) Berhad</strong><br>
+      Human Resource Division<br>
+      Payroll Processing Centre<br>
+      Kuala Lumpur, Malaysia
+    </div>
+  </div>
+
+  <!-- Title -->
+  <div class="doc-title">
+    <span>Employee Payslip – Monthly</span>
+    <span class="conf">CONFIDENTIAL</span>
+  </div>
+
+  <!-- Employee info -->
+  <div class="info-grid">
+    <div class="info-block">
+      <h4>Employee Details</h4>
+      <div class="kv"><span class="k">Employee Name</span><span class="v">Nurul Aisyah binti Kamarudin</span></div>
+      <div class="kv"><span class="k">Employee No.</span><span class="v">HP-2024-1187</span></div>
+      <div class="kv"><span class="k">MyKad No.</span><span class="v">880312-14-5521</span></div>
+      <div class="kv"><span class="k">Date of Birth</span><span class="v">12 March 1988</span></div>
+      <div class="kv"><span class="k">Department</span><span class="v">Retail Banking Operations</span></div>
+      <div class="kv"><span class="k">Position</span><span class="v">Senior Executive</span></div>
+    </div>
+    <div class="info-block">
+      <h4>Payroll Summary</h4>
+      <div class="kv"><span class="k">Pay Period</span><span class="v">October 2024</span></div>
+      <div class="kv"><span class="k">Pay Date</span><span class="v">25 October 2024</span></div>
+      <div class="kv"><span class="k">Payment Mode</span><span class="v">Bank Transfer</span></div>
+      <div class="kv"><span class="k">Employer</span><span class="v">AmBank</span></div>
+      <div class="kv"><span class="k">EPF No.</span><span class="v">•••• 4471</span></div>
+      <div class="kv"><span class="k">Tax No.</span><span class="v">•••• 8820</span></div>
+    </div>
+  </div>
+
+  <!-- Earnings & Deductions -->
+  <p class="section-label">Earnings &amp; Allowances</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="num">Amount (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Basic Salary</td><td class="num">3,600.00</td></tr>
+      <tr><td>Housing Allowance</td><td class="num">350.00</td></tr>
+      <tr><td>Transport Allowance</td><td class="num">200.00</td></tr>
+      <tr><td>Performance Allowance</td><td class="num">150.00</td></tr>
+      <tr><td>Mobile / Communication Allowance</td><td class="num">100.00</td></tr>
+      <tr class="total-row"><td>Gross Pay</td><td class="num">4,400.00</td></tr>
+    </tbody>
+  </table>
+
+  <p class="section-label">Statutory &amp; Other Deductions</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="num">Amount (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>EPF (Employee Contribution)</td><td class="num">(132.00)</td></tr>
+      <tr><td>SOCSO</td><td class="num">(9.75)</td></tr>
+      <tr><td>EIS</td><td class="num">(3.90)</td></tr>
+      <tr><td>Monthly Tax Deduction (PCB)</td><td class="num">(54.35)</td></tr>
+      <tr class="total-row"><td>Total Deductions</td><td class="num">(200.00)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Net pay -->
+  <div class="net-pay">
+    <span class="label">Net Pay (Monthly)</span>
+    <span class="amount">RM 4,200.00</span>
+  </div>
+
+  <!-- Three-month summary -->
+  <p class="section-label">Three-Month Net Pay Summary</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th class="num">Gross Pay (RM)</th>
+        <th class="num">Deductions (RM)</th>
+        <th class="num">Net Pay (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>August 2024</td><td class="num">4,400.00</td><td class="num">(200.00)</td><td class="num">4,200.00</td></tr>
+      <tr><td>September 2024</td><td class="num">4,400.00</td><td class="num">(200.00)</td><td class="num">4,200.00</td></tr>
+      <tr><td>October 2024</td><td class="num">4,400.00</td><td class="num">(200.00)</td><td class="num">4,200.00</td></tr>
+      <tr class="total-row"><td>Average Net Pay</td><td class="num">4,400.00</td><td class="num">(200.00)</td><td class="num">4,200.00</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Footer -->
+  <div class="footer-grid">
+    <div class="note">
+      <strong>Note:</strong> This payslip is computer-generated and is issued for the stated pay period only.
+      Figures shown reflect the employee's monthly net pay of RM 4,200.00. Any discrepancy should be reported
+      to the Payroll Processing Centre within seven (7) working days. This document is confidential and intended
+      solely for the named employee and authorised parties. Reference: HP-2024-1187.
+    </div>
+    <div class="stamp-area">
+      <div class="stamp">
+        <span class="s1">AmBank</span>
+        <span class="s2">PAYROLL</span>
+        <span class="s3">VERIFIED · HR</span>
+      </div>
+      <div class="sign-line">
+        <div class="line"></div>
+        Authorised Signatory<br>
+        Human Resource Division
+      </div>
+    </div>
+  </div>
+
+  <div class="page-foot">
+    <span>AmBank (M) Berhad · Human Resource Division · Payroll Services</span>
+    <span class="ref-tag">Ref: HP-2024-1187</span>
+  </div>
+
+</div>
+</body>
+</html>

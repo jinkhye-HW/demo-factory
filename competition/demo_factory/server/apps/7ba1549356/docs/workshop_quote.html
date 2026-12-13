@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Workshop Repair Quotation — Bengkel Jaya Auto Sdn Bhd</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    line-height: 1.45;
+    background: #ffffff;
+  }
+  .page {
+    position: relative;
+    width: 100%;
+    max-width: 182mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-38deg);
+    font-size: 110pt;
+    font-weight: 800;
+    letter-spacing: 12px;
+    color: rgba(120, 120, 120, 0.10);
+    z-index: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+  }
+  .content { position: relative; z-index: 1; }
+
+  /* Letterhead */
+  .letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #0b3d6b;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .lh-left { display: flex; gap: 12px; align-items: flex-start; }
+  .logo {
+    width: 54px; height: 54px;
+    border: 2px solid #0b3d6b;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15pt; color: #0b3d6b;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .lh-name { font-size: 15pt; font-weight: 800; color: #0b3d6b; letter-spacing: 0.3px; }
+  .lh-sub { font-size: 8.5pt; color: #444; margin-top: 2px; }
+  .lh-right { text-align: right; font-size: 8.5pt; color: #333; line-height: 1.5; }
+  .lh-right strong { color: #0b3d6b; }
+
+  .doc-title-bar {
+    background: #0b3d6b;
+    color: #fff;
+    text-align: center;
+    padding: 7px 0;
+    font-size: 12.5pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 12px 0 4px;
+  }
+  .doc-sub {
+    text-align: center;
+    font-size: 8.5pt;
+    color: #555;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Section headings */
+  h2 {
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0b3d6b;
+    border-bottom: 1px solid #b9c9d8;
+    padding-bottom: 3px;
+    margin: 16px 0 8px;
+  }
+
+  /* Info grid */
+  table.info {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  table.info td {
+    padding: 3px 6px;
+    vertical-align: top;
+  }
+  table.info td.label {
+    width: 34%;
+    color: #555;
+    font-weight: 600;
+  }
+  table.info td.value { color: #111; }
+  .two-col { display: flex; gap: 18px; }
+  .two-col > div { flex: 1; }
+
+  /* Items table */
+  table.items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-top: 4px;
+  }
+  table.items thead th {
+    background: #e8eef4;
+    color: #0b3d6b;
+    border: 1px solid #b9c9d8;
+    padding: 6px 8px;
+    text-align: left;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  table.items tbody td {
+    border: 1px solid #cfd8e0;
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  table.items tbody tr:nth-child(even) td { background: #f7f9fb; }
+  .num { text-align: right; white-space: nowrap; }
+  .center { text-align: center; }
+  .item-desc small { display: block; color: #666; font-size: 8.3pt; margin-top: 1px; }
+
+  table.totals {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-top: 8px;
+  }
+  table.totals td { padding: 4px 8px; }
+  table.totals td.tlabel { text-align: right; color: #444; width: 70%; }
+  table.totals td.tval { text-align: right; width: 30%; white-space: nowrap; }
+  table.totals tr.grand td {
+    border-top: 2px solid #0b3d6b;
+    border-bottom: 2px solid #0b3d6b;
+    font-weight: 800;
+    font-size: 11pt;
+    color: #0b3d6b;
+    padding: 7px 8px;
+  }
+
+  /* Declaration */
+  .declaration {
+    font-size: 8.8pt;
+    color: #333;
+    border: 1px solid #cfd8e0;
+    background: #fafbfc;
+    padding: 9px 11px;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  /* Signatures */
+  .sign-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .sign-box { flex: 1; }
+  .sign-line {
+    border-bottom: 1px solid #333;
+    height: 34px;
+  }
+  .sign-label {
+    font-size: 8.5pt;
+    color: #444;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .sign-label strong { color: #111; }
+
+  /* Stamp */
+  .stamp {
+    position: absolute;
+    right: 6mm;
+    bottom: 42mm;
+    width: 52mm;
+    height: 52mm;
+    border: 3px double #b02020;
+    border-radius: 50%;
+    color: #b02020;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transform: rotate(-12deg);
+    opacity: 0.82;
+    font-family: Arial, sans-serif;
+    z-index: 2;
+  }
+  .stamp .s-top { font-size: 7pt; letter-spacing: 1px; font-weight: 700; }
+  .stamp .s-mid { font-size: 9.5pt; font-weight: 800; margin: 3px 0; line-height: 1.15; }
+  .stamp .s-bot { font-size: 6.5pt; letter-spacing: 0.5px; }
+
+  .footer {
+    margin-top: 22px;
+    border-top: 1px solid #b9c9d8;
+    padding-top: 6px;
+    font-size: 7.6pt;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+  }
+  .note-small { font-size: 8pt; color: #666; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE</div>
+
+<div class="page content">
+
+  <!-- LETTERHEAD -->
+  <div class="letterhead">
+    <div class="lh-left">
+      <div class="logo">BJA</div>
+      <div>
+        <div class="lh-name">BENGKEL JAYA AUTO SDN BHD</div>
+        <div class="lh-sub">Panel Workshop &middot; Motor Vehicle Repair &amp; Bodywork</div>
+        <div class="lh-sub">Lot 5, Jalan Industri 2, Kawasan Perindustrian Ringan, 43300 Seri Kembangan, Selangor</div>
+        <div class="lh-sub">Tel: 03-8000 0000 &nbsp;|&nbsp; Fax: 03-8000 0001 &nbsp;|&nbsp; Co. Reg. No. 000000-X</div>
+      </div>
+    </div>
+    <div class="lh-right">
+      <strong>QUOTATION NO.</strong><br>
+      QTN/2024/11/0782<br>
+      <strong>Date of Issue</strong><br>
+      05 November 2024
+    </div>
+  </div>
+
+  <div class="doc-title-bar">WORKSHOP REPAIR QUOTATION</div>
+  <div class="doc-sub">Submitted in support of a motor insurance claim &mdash; for assessment and approval</div>
+
+  <!-- CLAIM / VEHICLE DETAILS -->
+  <h2>Claim &amp; Vehicle Particulars</h2>
+  <div class="two-col">
+    <div>
+      <table class="info">
+        <tr><td class="label">Claim Number</td><td class="value">CLM-2024-12345</td></tr>
+        <tr><td class="label">Policyholder Name</td><td class="value">Ahmad bin Abdullah</td></tr>
+        <tr><td class="label">Policyholder ID No.</td><td class="value">800101-10-5678</td></tr>
+        <tr><td class="label">Driving Licence No.</td><td class="value">D1234567</td></tr>
+        <tr><td class="label">Licence Expiry Date</td><td class="value">01 August 2024</td></tr>
+        <tr><td class="label">Policyholder Address</td><td class="value">No. 12, Jalan Seri Damai 3, Taman Seri Damai, 43000 Kajang, Selangor</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="info">
+        <tr><td class="label">Vehicle Registration No.</td><td class="value">WXY 1234</td></tr>
+        <tr><td class="label">Make &amp; Model</td><td class="value">Perodua Myvi 1.3</td></tr>
+        <tr><td class="label">Year of Manufacture</td><td class="value">2018</td></tr>
+        <tr><td class="label">Cert. of Registration No.</td><td class="value">VOC-2018-789012</td></tr>
+        <tr><td class="label">Date of Accident</td><td class="value">01 November 2024</td></tr>
+        <tr><td class="label">Police Report No. / Date</td><td class="value">PR-2024-11-0456 &nbsp;/&nbsp; 03 November 2024</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- REPAIR ITEMS -->
+  <h2>Repair Items &amp; Cost Breakdown</h2>
+  <table class="items">
+    <thead>
+      <tr>
+        <th style="width:6%;">No.</th>
+        <th style="width:48%;">Description of Work / Parts</th>
+        <th style="width:10%;" class="center">Qty</th>
+        <th style="width:18%;" class="num">Unit Price (RM)</th>
+        <th style="width:18%;" class="num">Amount (RM)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td class="item-desc">Front bumper &mdash; replacement and refinishing
+          <small>OEM bumper, paint and labour</small></td>
+        <td class="center">1</td>
+        <td class="num">1,250.00</td>
+        <td class="num">1,250.00</td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td class="item-desc">Bonnet &mdash; panel beating and respray
+          <small>Dent removal, primer, base coat, clear coat</small></td>
+        <td class="center">1</td>
+        <td class="num">980.00</td>
+        <td class="num">980.00</td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td class="item-desc">Right headlamp assembly &mdash; replacement
+          <small>Complete unit with bulb and bracket</small></td>
+        <td class="center">1</td>
+        <td class="num">1,450.00</td>
+        <td class="num">1,450.00</td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td class="item-desc">Radiator and condenser &mdash; replacement
+          <small>Includes coolant refill and pressure test</small></td>
+        <td class="center">1</td>
+        <td class="num">1,620.00</td>
+        <td class="num">1,620.00</td>
+      </tr>
+      <tr>
+        <td class="center">5</td>
+        <td class="item-desc">Front cross member &mdash; straightening
+          <small>Chassis alignment on jig</small></td>
+        <td class="center">1</td>
+        <td class="num">1,100.00</td>
+        <td class="num">1,100.00</td>
+      </tr>
+      <tr>
+        <td class="center">6</td>
+        <td class="item-desc">Windscreen &mdash; replacement
+          <small>Laminated glass with urethane bonding</small></td>
+        <td class="center">1</td>
+        <td class="num">1,050.00</td>
+        <td class="num">1,050.00</td>
+      </tr>
+      <tr>
+        <td class="center">7</td>
+        <td class="item-desc">Labour &mdash; dismantling, assembly and alignment
+          <small>Body and mechanical labour charges</small></td>
+        <td class="center">1</td>
+        <td class="num">1,050.00</td>
+        <td class="num">1,050.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr><td class="tlabel">Sub-total (Parts &amp; Labour)</td><td class="tval">8,500.00</td></tr>
+    <tr><td class="tlabel">Service Tax</td><td class="tval">0.00</td></tr>
+    <tr class="grand"><td class="tlabel">TOTAL QUOTED AMOUNT</td><td class="tval">RM 8,500.00</td></tr>
+  </table>
+  <div class="note-small">Amount in words: Ringgit Malaysia Eight Thousand Five Hundred Only.</div>
+
+  <!-- DECLARATION -->
+  <div class="declaration">
+    <strong>Workshop Declaration.</strong> We, Bengkel Jaya Auto Sdn Bhd, confirm that the repairs described above
+    relate to the vehicle bearing registration number <strong>WXY 1234</strong> and to claim
+    <strong>CLM-2024-12345</strong>. The prices quoted are based on our current parts and labour rates and are
+    valid for thirty (30) days from the date of issue. This quotation is submitted for the purpose of claim
+    assessment and does not constitute an invoice. Work will commence only upon written approval from the insurer
+    or the policyholder.
+  </div>
+
+  <!-- SIGNATURES -->
+  <div class="sign-row">
+    <div class="sign-box">
+      <div class="sign-line"></div>
+      <div class="sign-label">
+        <strong>For Bengkel Jaya Auto Sdn Bhd</strong><br>
+        Name: Lim Chee Keong<br>
+        Designation: Workshop Manager<br>
+        Date: 05 November 2024
+      </div>
+    </div>
+    <div class="sign-box">
+      <div class="sign-line"></div>
+      <div class="sign-label">
+        <strong>Acknowledged by Policyholder</strong><br>
+        Name: Ahmad bin Abdullah<br>
+        NRIC: 800101-10-5678<br>
+        Date: ____________________
+      </div>
+    </div>
+  </div>
+
+  <!-- STAMP -->
+  <div class="stamp">
+    <div class="s-top">BENGKEL JAYA AUTO SDN BHD</div>
+    <div class="s-mid">PANEL<br>WORKSHOP</div>
+    <div class="s-bot">SERI KEMBANGAN &middot; SELANGOR</div>
+  </div>
+
+  <div class="footer">
+    <span>Quotation No. QTN/2024/11/0782 &nbsp;&middot;&nbsp; Claim CLM-2024-12345 &nbsp;&middot;&nbsp; Vehicle WXY 1234</span>
+    <span>Page 1 of 1</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- How Demo Factory is built: one still for the video (make_video.py screenshots it at 1920x1080). -->
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+  body { margin: 0; width: 1920px; height: 1080px; display: grid; place-content: center; gap: 70px;
+         background: linear-gradient(180deg, #fff 0%, #fbeef0 100%); color: #1d1d22;
+         font-family: "HarmonyOS Sans", "Noto Sans CJK SC", sans-serif; }
+  h1 { margin: 0; text-align: center; font-size: 54px; font-weight: 700; letter-spacing: .02em; }
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .box { box-sizing: border-box; width: 310px; padding: 30px 26px; border-radius: 22px; background: #fff; border: 2px solid #ead8db;
+         box-shadow: 0 10px 30px rgba(207, 59, 77, .08); display: flex; flex-direction: column; gap: 14px; }
+  .box.key { border-color: #CF3B4D; }
+  .tag { white-space: nowrap; font-size: 18px; font-weight: 700; color: #CF3B4D; letter-spacing: .04em; }
+  .name { font-size: 36px; font-weight: 700; line-height: 1.2; }
+  .what { font-size: 25px; line-height: 1.6; color: #4a4a55; }
+  .arrow { width: 56px; display: grid; place-items: center; color: #CF3B4D; font-size: 44px; }
+  .end { background: #1d1d22; border-color: #1d1d22; color: #fff; }
+  .end .what { color: #c9c9cf; }
+</style></head><body>
+  <h1>演示工厂的架构</h1>
+  <div class="flow">
+    <div class="box"><div class="tag">输入</div><div class="name">会议纪要</div><div class="what">中文或英文<br>不用整理格式</div></div>
+    <div class="arrow">→</div>
+    <div class="box key"><div class="tag">openJiuwen SDK</div><div class="name">演示工厂</div><div class="what">联网调研 · 场景建议<br>故事线 · 示例文档<br>DeepSeek-V4.1-Flash</div></div>
+    <div class="arrow">→</div>
+    <div class="box key"><div class="tag">openJiuwen Agent Studio</div><div class="name">AI 工作流</div><div class="what">自动创建并发布<br>大模型节点<br>规则代码节点<br>用主线案例实测</div></div>
+    <div class="arrow">→</div>
+    <div class="box"><div class="tag">构建智能体</div><div class="name">演示应用</div><div class="what">写界面、接工作流<br>在 Chrome 里逐步走查</div></div>
+    <div class="arrow">→</div>
+    <div class="box end"><div class="tag">输出</div><div class="name">可运行的演示</div><div class="what">分享链接 · 演示视频<br>本地部署测算</div></div>
+  </div>
+</body></html>
